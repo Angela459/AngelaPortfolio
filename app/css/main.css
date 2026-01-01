@@ -3513,6 +3513,49 @@ a:hover, a:focus {
   border-radius: 20px;
 }
 
+/* Layout Gallery Styles */
+.layout-gallery {
+  margin: 30px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.layout-gallery .layout-image-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.layout-gallery .layout-image-link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.layout-gallery .layout-image-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Project Video Styles */
+.project-video {
+  margin: 30px 0;
+}
+
+.project-video video {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 8px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  display: block;
+  background-color: #000;
+}
+
 /* Project Slideshow Styles */
 .project-slideshow {
   position: relative;

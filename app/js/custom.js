@@ -39,6 +39,22 @@ function debounce(func, wait, immediate) {
   };
 }
 
+// Function to close project details panel and stop all videos
+function closeProjectPanel(panel) {
+  if (!panel) return;
+  
+  // Stop all videos in the panel
+  const videos = panel.querySelectorAll('video');
+  videos.forEach(video => {
+    video.pause();
+    video.currentTime = 0; // Reset to beginning
+  });
+  
+  // Close the panel
+  panel.classList.remove('active');
+  document.body.classList.remove('overflow-hidden');
+}
+
 // Initialize all event listeners
 function initEventListeners() {
   // Showreel trigger click
@@ -68,10 +84,7 @@ function initEventListeners() {
   panelCloseButtons.forEach(button => {
     button.addEventListener('click', function() {
       const detailPanel = this.closest('.project-details-panel');
-      if (detailPanel) {
-        detailPanel.classList.remove('active');
-        document.body.classList.remove('overflow-hidden');
-      }
+      closeProjectPanel(detailPanel);
     });
   });
   
@@ -107,10 +120,7 @@ function initEventListeners() {
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const activePanel = document.querySelector('.project-details-panel.active');
-      if (activePanel) {
-        activePanel.classList.remove('active');
-        document.body.classList.remove('overflow-hidden');
-      }
+      closeProjectPanel(activePanel);
     }
   });
 }
@@ -426,6 +436,30 @@ function initMagnificPopup() {
         beforeOpen: function() { document.body.classList.add('overflow-hidden'); },
         close: function() { document.body.classList.remove('overflow-hidden'); }
       }
+    });
+    
+    // Initialize layout gallery images with Magnific Popup
+    $('.layout-gallery').each(function() {
+      $(this).magnificPopup({
+        delegate: '.layout-image-link',
+        type: 'image',
+        gallery: {
+          enabled: true,
+          navigateByImgClick: true,
+          preload: [0, 1]
+        },
+        image: {
+          titleSrc: function(item) {
+            return item.el.find('img').attr('alt');
+          }
+        },
+        mainClass: 'mfp-fade',
+        removalDelay: 300,
+        callbacks: {
+          beforeOpen: function() { document.body.classList.add('overflow-hidden'); },
+          close: function() { document.body.classList.remove('overflow-hidden'); }
+        }
+      });
     });
   }
 }
@@ -765,6 +799,36 @@ document.addEventListener("DOMContentLoaded", function() {
         // Initialize slideshow and gallery in this panel
         initSlideshows();
         initGalleryPreviews();
+        
+        // Re-initialize Magnific Popup for layout galleries in this panel
+        setTimeout(function() {
+          if ($.magnificPopup) {
+            $(detailPanel).find('.layout-gallery').each(function() {
+              if (!$(this).data('magnificPopup')) {
+                $(this).magnificPopup({
+                  delegate: '.layout-image-link',
+                  type: 'image',
+                  gallery: {
+                    enabled: true,
+                    navigateByImgClick: true,
+                    preload: [0, 1]
+                  },
+                  image: {
+                    titleSrc: function(item) {
+                      return item.el.find('img').attr('alt');
+                    }
+                  },
+                  mainClass: 'mfp-fade',
+                  removalDelay: 300,
+                  callbacks: {
+                    beforeOpen: function() { document.body.classList.add('overflow-hidden'); },
+                    close: function() { document.body.classList.remove('overflow-hidden'); }
+                  }
+                });
+              }
+            });
+          }
+        }, 100);
       }
     });
   });
