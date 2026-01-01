@@ -2508,6 +2508,8 @@ form .inputs-description {
   position: relative;
   text-align: left;
   margin-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
 }
 .features__item:last-of-type {
   margin-bottom: 0;
@@ -2515,11 +2517,14 @@ form .inputs-description {
 @media only screen and (min-width: 768px) {
   .features__item {
     margin-bottom: 0;
+    height: 100%;
   }
 }
 
 .features__image {
   display: block;
+  flex-shrink: 0;
+  margin-bottom: 0;
 }
 
 .features__title {
@@ -2527,6 +2532,8 @@ form .inputs-description {
   letter-spacing: -0.1rem;
   color: #1a1a1a;
   margin-top: 2.2rem;
+  margin-bottom: 0;
+  flex-shrink: 0;
 }
 .features__title.light {
   color: #ffffff;
@@ -2535,6 +2542,8 @@ form .inputs-description {
 .features__text {
   margin-top: 1.4rem;
   color: #444444;
+  flex-grow: 1;
+  margin-bottom: 0;
 }
 .features__text.light {
   color: rgba(255, 255, 255, 0.7);

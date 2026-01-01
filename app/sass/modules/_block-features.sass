@@ -2,6 +2,8 @@
   position: relative
   text-align: left
   margin-bottom: 5rem
+  display: flex
+  flex-direction: column
   &:last-of-type
     margin-bottom: 0
   +MQ(M)
@@ -11,6 +13,7 @@
   display: block
   width: auto
   height: auto
+  flex-shrink: 0
 
 .features__title
   font: normal 400 2.4rem/1.2 $title-font
@@ -23,5 +26,6 @@
 .features__text
   margin-top: 1.4rem
   color: $text-base
+  flex-grow: 1
   &.light
     color: $text-light-base

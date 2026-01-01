@@ -636,6 +636,11 @@ function initSlideshows() {
     
     if (!container || slides.length === 0) return;
     
+    // Clear existing dots to avoid duplicates
+    if (controls) {
+      controls.innerHTML = '';
+    }
+    
     // Create dot controls
     slides.forEach((_, index) => {
       const dot = document.createElement('button');
