@@ -657,6 +657,33 @@ function copyProjectLink(projectId) {
   });
 }
 
+// Reset slideshow to first slide
+function resetSlideshow(slideshow) {
+  const container = slideshow.querySelector('.slideshow-container');
+  const controls = slideshow.querySelector('.slide-controls');
+  
+  if (container) {
+    container.style.transform = 'translateX(0%)';
+  }
+  
+  // Reset dots to first
+  if (controls) {
+    const dots = controls.querySelectorAll('.slide-dot');
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === 0);
+    });
+  }
+}
+
+// Reset all slideshows in a panel
+function resetPanelSlideshows(panel) {
+  if (!panel) return;
+  const slideshows = panel.querySelectorAll('.project-slideshow');
+  slideshows.forEach(slideshow => {
+    resetSlideshow(slideshow);
+  });
+}
+
 // Initialize slideshows
 function initSlideshows() {
   const slideshows = document.querySelectorAll('.project-slideshow');
@@ -669,6 +696,9 @@ function initSlideshows() {
     const nextBtn = slideshow.querySelector('.slide-next');
     
     if (!container || slides.length === 0) return;
+    
+    // Reset to first slide
+    container.style.transform = 'translateX(0%)';
     
     // Clear existing dots to avoid duplicates
     if (controls) {
@@ -796,9 +826,21 @@ document.addEventListener("DOMContentLoaded", function() {
         detailPanel.classList.add('active');
         document.body.classList.add('overflow-hidden');
         
+        // Reset all slideshows in this panel to first slide before initialization
+        setTimeout(() => {
+          resetPanelSlideshows(detailPanel);
+        }, 10);
+        
         // Initialize slideshow and gallery in this panel
         initSlideshows();
         initGalleryPreviews();
+        
+        // Re-initialize Mermaid diagrams in this panel
+        setTimeout(function() {
+          if (typeof mermaid !== 'undefined') {
+            mermaid.init(undefined, detailPanel.querySelectorAll('.mermaid'));
+          }
+        }, 100);
         
         // Re-initialize Magnific Popup for layout galleries in this panel
         setTimeout(function() {

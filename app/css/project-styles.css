@@ -187,3 +187,34 @@
     transform: translateY(0);
   }
 }
+
+/* GitHub Link Button */
+.project-full-details a[href*="github.com"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #24292e;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.project-full-details a[href*="github.com"]:hover {
+  background-color: #2f363d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.project-full-details a[href*="github.com"]:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.project-full-details a[href*="github.com"] i {
+  font-size: 1.2rem;
+}
