@@ -811,6 +811,36 @@ function initGalleryPreviews() {
   });
 }
 
+// Only WeMai needs Mermaid. Keep the homepage independent of the diagram CDN.
+let mermaidReady;
+async function showProjectDiagram(panel) {
+  const diagram = panel.querySelector('.mermaid[hidden]');
+  if (!diagram || diagram.hasAttribute('aria-busy')) return;
+  diagram.setAttribute('aria-busy', 'true');
+  try {
+    if (!mermaidReady) {
+      mermaidReady = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+        script.onload = () => resolve(window.mermaid);
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    const mermaid = await mermaidReady;
+    mermaid.initialize({ startOnLoad: false, theme: 'default' });
+    const { svg } = await mermaid.render('diagram-' + panel.id, diagram.textContent.trim());
+    diagram.innerHTML = svg;
+    diagram.hidden = false;
+  } catch (error) {
+    // The same architecture is described in text below the diagram.
+    mermaidReady = undefined;
+    console.warn('Could not render project diagram', error);
+  } finally {
+    diagram.removeAttribute('aria-busy');
+  }
+}
+
 // DOM ready - add slideshows and gallery initialization
 document.addEventListener("DOMContentLoaded", function() {
   // ... existing initialization code ...
@@ -835,12 +865,7 @@ document.addEventListener("DOMContentLoaded", function() {
         initSlideshows();
         initGalleryPreviews();
         
-        // Re-initialize Mermaid diagrams in this panel
-        setTimeout(function() {
-          if (typeof mermaid !== 'undefined') {
-            mermaid.init(undefined, detailPanel.querySelectorAll('.mermaid'));
-          }
-        }, 100);
+        showProjectDiagram(detailPanel);
         
         // Re-initialize Magnific Popup for layout galleries in this panel
         setTimeout(function() {

@@ -3307,6 +3307,16 @@ a:hover, a:focus {
 }
 
 /* Project Details Panel Styles */
+/* Keep lazy media in closed sections out of the initial page load. */
+.inner:not(.animate-in) .project-container,
+.project-details-panel:not(.active) {
+  content-visibility: hidden;
+}
+
+.inner:not(.animate-in) .media__image {
+  background-image: none;
+}
+
 .project-details-panel {
   position: fixed;
   top: 0;

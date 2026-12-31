@@ -560,7 +560,7 @@ Click the button below.
                   <!-- Project Video -->
                   <h4>Introduction Video</h4>
                   <div class="project-video">
-                    <video controls playsinline preload="none" poster="app/img/video-posters/1.jpg">
+                    <video controls playsinline loading="lazy" preload="none" poster="app/img/video-posters/1.jpg">
                       <source src="app/videos/dream-pirate.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
@@ -670,7 +670,7 @@ Its core theme centers on growth—no pure heroes; childhood fantasies and adult
                   <!-- Project Video -->
                   <h4>Introduction Video</h4>
                   <div class="project-video">
-                    <video controls playsinline preload="none" poster="app/img/video-posters/2.jpg">
+                    <video controls playsinline loading="lazy" preload="none" poster="app/img/video-posters/2.jpg">
                       <source src="app/videos/inverted-ring.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
@@ -776,7 +776,7 @@ Its core theme centers on growth—no pure heroes; childhood fantasies and adult
                   <!-- Project Video -->
                   <h4>Introduction Video</h4>
                   <div class="project-video">
-                    <video controls playsinline preload="none" poster="app/img/video-posters/3.jpg">
+                    <video controls playsinline loading="lazy" preload="none" poster="app/img/video-posters/3.jpg">
                       <source src="app/videos/beat-slash-block.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
@@ -873,7 +873,7 @@ Its core theme centers on growth—no pure heroes; childhood fantasies and adult
                   <!-- Project Video -->
                   <h4>Introduction Video</h4>
                   <div class="project-video">
-                    <video controls playsinline preload="none" poster="app/img/video-posters/4.jpg">
+                    <video controls playsinline loading="lazy" preload="none" poster="app/img/video-posters/4.jpg">
                       <source src="app/videos/wakeuprpg.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
@@ -976,7 +976,7 @@ Its core theme centers on growth—no pure heroes; childhood fantasies and adult
                   <!-- Project Video -->
                   <h4>Introduction Video</h4>
                   <div class="project-video">
-                    <video controls playsinline preload="none" poster="app/img/video-posters/5.jpg">
+                    <video controls playsinline loading="lazy" preload="none" poster="app/img/video-posters/5.jpg">
                       <source src="app/videos/vampire-survivors.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
@@ -1056,7 +1056,7 @@ Its core theme centers on growth—no pure heroes; childhood fantasies and adult
                   <!-- Project Video -->
                   <h4>Introduction Video</h4>
                   <div class="project-video">
-                    <video controls playsinline preload="none" poster="app/img/video-posters/6.jpg">
+                    <video controls playsinline loading="lazy" preload="none" poster="app/img/video-posters/6.jpg">
                       <source src="app/videos/eastern-architecture.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
@@ -1133,7 +1133,7 @@ Its core theme centers on growth—no pure heroes; childhood fantasies and adult
                   <!-- Project Video -->
                   <h4>Introduction Video</h4>
                   <div class="project-video">
-                    <video controls playsinline preload="none" poster="app/img/video-posters/7.jpg">
+                    <video controls playsinline loading="lazy" preload="none" poster="app/img/video-posters/7.jpg">
                       <source src="app/videos/starrytimer.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
@@ -1220,7 +1220,7 @@ Its core theme centers on growth—no pure heroes; childhood fantasies and adult
                     <p style="margin-bottom: 1.5rem;">MaiBot is an open-source anthropomorphic AI chatbot designed to provide human-like interaction experiences in group chats. Built on a multi-model collaborative architecture, it combines natural language processing with biomimetic thinking and planning to make conversations more natural and warm. MaiBot focuses on anthropomorphism—understanding emotions, remembering conversations, and developing personality. It's designed as a virtual companion that can make mistakes, learn, and grow, rather than a perfect tool. Key features include natural dialogue style, emotion perception and expression, persistent memory system, dynamic personality evolution, emoji support, and learning group-specific slang.</p>
                     
                     <h5 style="font-size: 1.3rem; font-weight: 600; margin: 1.5rem 0 1rem; color: #212121;">System Architecture</h5>
-                    <div class="mermaid" style="margin: 2rem 0;">
+                    <div class="mermaid" style="margin: 2rem 0;" hidden>
 graph TD
     A[main.py] --> B[wx_Listener.py]
     A --> C[mq_Producer.py]
@@ -1246,7 +1246,7 @@ graph TD
                   <!-- Project Video -->
                   <h4>Introduction Video</h4>
                   <div class="project-video">
-                    <video controls playsinline preload="none" poster="app/img/video-posters/8.jpg">
+                    <video controls playsinline loading="lazy" preload="none" poster="app/img/video-posters/8.jpg">
                       <source src="app/videos/wemai.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
@@ -1369,12 +1369,6 @@ graph TD
   <script src="app/js/libs.min.js" defer></script>
   <script src="app/js/gallery-init.js" defer></script>
   <script src="app/js/custom.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      mermaid.initialize({ startOnLoad: true, theme: 'default' });
-    });
-  </script>
   <!-- Load Scripts End -->
 
   <!-- Project Sharing Scripts Start -->
