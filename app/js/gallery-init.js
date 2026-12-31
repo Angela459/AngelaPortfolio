@@ -281,19 +281,6 @@
     }
   }
 
-  // Register service worker for offline capabilities if supported
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function() {
-      navigator.serviceWorker.register('/service-worker.js').then(
-        function(registration) {
-          console.log('ServiceWorker registration successful with scope: ', registration.scope);
-        },
-        function(err) {
-          console.log('ServiceWorker registration failed: ', err);
-        }
-      );
-    });
-  }
 })();
 
 /**
@@ -307,15 +294,6 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Check if URL has project parameter and open correct panel
   handleUrlParameters();
-  
-  // Add stylesheet link to head if not already present
-  if (!document.querySelector('link[href="css/project-styles.css"]')) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.type = 'text/css';
-    link.href = 'css/project-styles.css';
-    document.head.appendChild(link);
-  }
 });
 
 /**

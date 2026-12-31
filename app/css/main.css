@@ -2999,15 +2999,6 @@ form .inputs-description {
 
 /* Main CSS File with performance optimizations */
 
-/* Font Optimization */
-@font-face {
-  font-family: 'YourMainFont';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap; /* Improves text rendering */
-  src: url('../fonts/your-main-font.woff2') format('woff2');
-}
-
 /* Global styles optimized for rendering */
 :root {
   --primary-color: #9854c5;
@@ -3029,7 +3020,7 @@ html, body {
 }
 
 body {
-  font-family: 'YourMainFont', Arial, sans-serif;
+  font-family: Arial, sans-serif;
   color: var(--text-color);
   line-height: 1.6;
   overflow-x: hidden;
