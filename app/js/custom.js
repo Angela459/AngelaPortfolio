@@ -42,6 +42,7 @@ function debounce(func, wait, immediate) {
 // Function to close project details panel and stop all videos
 function closeProjectPanel(panel) {
   if (!panel) return;
+  panel.querySelectorAll('.project-slideshow').forEach(el => slideshowControllers.get(el)?.stop());
   
   // Stop all videos in the panel
   const videos = panel.querySelectorAll('video');
@@ -151,9 +152,6 @@ window.addEventListener("load", function() {
 
   // Initialize ParticlesJS if present
   initParticlesJS();
-
-  // Initialize event listeners
-  initEventListeners();
 });
 
 // Initialize Typed.js
@@ -657,135 +655,96 @@ function copyProjectLink(projectId) {
   });
 }
 
-// Reset slideshow to first slide
-function resetSlideshow(slideshow) {
+// Keep one set of controls per gallery, even after the panel is reopened.
+const slideshowControllers = new WeakMap();
+
+function initSlideshows(panel) {
+  panel.querySelectorAll('.layout-gallery img').forEach(img => { img.fetchPriority = 'low'; });
+  panel.querySelectorAll('.project-slideshow').forEach(slideshow => {
+    if (!slideshowControllers.has(slideshow)) {
+      slideshowControllers.set(slideshow, createSlideshow(slideshow));
+    }
+    slideshowControllers.get(slideshow).show(0);
+  });
+}
+
+function createSlideshow(slideshow) {
   const container = slideshow.querySelector('.slideshow-container');
+  const images = Array.from(container.querySelectorAll('.slide img'));
   const controls = slideshow.querySelector('.slide-controls');
-  
-  if (container) {
-    container.style.transform = 'translateX(0%)';
-  }
-  
-  // Reset dots to first
-  if (controls) {
-    const dots = controls.querySelectorAll('.slide-dot');
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === 0);
-    });
-  }
-}
+  let current = 0;
+  let timer;
+  let request = 0;
+  let paused = false;
 
-// Reset all slideshows in a panel
-function resetPanelSlideshows(panel) {
-  if (!panel) return;
-  const slideshows = panel.querySelectorAll('.project-slideshow');
-  slideshows.forEach(slideshow => {
-    resetSlideshow(slideshow);
-  });
-}
+  function stop() {
+    clearTimeout(timer);
+    request++;
+  }
 
-// Initialize slideshows
-function initSlideshows() {
-  const slideshows = document.querySelectorAll('.project-slideshow');
-  
-  slideshows.forEach(slideshow => {
-    const container = slideshow.querySelector('.slideshow-container');
-    const slides = slideshow.querySelectorAll('.slide');
-    const controls = slideshow.querySelector('.slide-controls');
-    const prevBtn = slideshow.querySelector('.slide-prev');
-    const nextBtn = slideshow.querySelector('.slide-next');
-    
-    if (!container || slides.length === 0) return;
-    
-    // Reset to first slide
-    container.style.transform = 'translateX(0%)';
-    
-    // Clear existing dots to avoid duplicates
-    if (controls) {
-      controls.innerHTML = '';
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && images.length > 1) {
+      timer = setTimeout(() => show(current + 1), 5000);
     }
-    
-    // Create dot controls
-    slides.forEach((_, index) => {
-      const dot = document.createElement('button');
-      dot.classList.add('slide-dot');
-      if (index === 0) dot.classList.add('active');
-      dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-      dot.addEventListener('click', () => goToSlide(index));
-      controls.appendChild(dot);
-    });
-    
-    // Set up initial state
-    let currentSlide = 0;
-    
-    // Function to go to a specific slide
-    function goToSlide(index) {
-      if (index < 0) index = slides.length - 1;
-      if (index >= slides.length) index = 0;
-      
-      container.style.transform = `translateX(-${index * 100}%)`;
-      currentSlide = index;
-      
-      // Update dots
-      const dots = controls.querySelectorAll('.slide-dot');
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentSlide);
-      });
+  }
+
+  function prepare(index, priority) {
+    const image = images[index];
+    image.fetchPriority = priority;
+    image.loading = 'eager';
+    image.closest('.slide').classList.add('requested');
+    return image;
+  }
+
+  async function show(index) {
+    stop();
+    const id = request;
+    const next = (index + images.length) % images.length;
+    const image = prepare(next, 'high');
+    // Slow connections should never advance to an empty frame.
+    try {
+      await image.decode();
+    } catch {
+      if (!image.naturalWidth) return;
     }
-    
-    // Set up navigation
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        goToSlide(currentSlide - 1);
-      });
-    }
-    
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        goToSlide(currentSlide + 1);
-      });
-    }
-    
-    // Auto-advance slides every 5 seconds
-    let slideInterval = setInterval(() => {
-      goToSlide(currentSlide + 1);
-    }, 5000);
-    
-    // Pause auto-advance on hover
-    slideshow.addEventListener('mouseenter', () => {
-      clearInterval(slideInterval);
-    });
-    
-    slideshow.addEventListener('mouseleave', () => {
-      slideInterval = setInterval(() => {
-        goToSlide(currentSlide + 1);
-      }, 5000);
-    });
-    
-    // Handle touch events for swipe
-    let touchStartX = 0;
-    let touchEndX = 0;
-    
-    container.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, {passive: true});
-    
-    container.addEventListener('touchend', e => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, {passive: true});
-    
-    function handleSwipe() {
-      const swipeThreshold = 50;
-      if (touchEndX < touchStartX - swipeThreshold) {
-        // Swipe left, go to next slide
-        goToSlide(currentSlide + 1);
-      } else if (touchEndX > touchStartX + swipeThreshold) {
-        // Swipe right, go to previous slide
-        goToSlide(currentSlide - 1);
-      }
-    }
+    if (id !== request) return;
+    current = next;
+    container.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+    prepare((current + 1) % images.length, 'low');
+    schedule();
+  }
+
+  const dots = images.map((_, index) => {
+    const dot = document.createElement('button');
+    dot.className = 'slide-dot';
+    dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+    dot.addEventListener('click', () => show(index));
+    controls.appendChild(dot);
+    return dot;
   });
+  slideshow.querySelector('.slide-prev').addEventListener('click', () => show(current - 1));
+  slideshow.querySelector('.slide-next').addEventListener('click', () => show(current + 1));
+  slideshow.addEventListener('mouseenter', () => {
+    paused = true;
+    clearTimeout(timer);
+  });
+  slideshow.addEventListener('mouseleave', () => {
+    paused = false;
+    if (slideshow.closest('.project-details-panel.active')) schedule();
+  });
+
+  let touchStartX;
+  container.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  container.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  return { show, stop };
 }
 
 // Initialize static gallery image previews
@@ -856,13 +815,8 @@ document.addEventListener("DOMContentLoaded", function() {
         detailPanel.classList.add('active');
         document.body.classList.add('overflow-hidden');
         
-        // Reset all slideshows in this panel to first slide before initialization
-        setTimeout(() => {
-          resetPanelSlideshows(detailPanel);
-        }, 10);
-        
         // Initialize slideshow and gallery in this panel
-        initSlideshows();
+        initSlideshows(detailPanel);
         initGalleryPreviews();
         
         showProjectDiagram(detailPanel);

@@ -81,9 +81,14 @@ for (const path of assets) {
     if (path.endsWith('.mp4')) video(path);
   } else if (/^app\/img\/(works|video-posters)\/.*\.(jpg|png)$/i.test(path)) {
     const target = path.replace(/\.\w+$/, '.webp');
+    // Slides are displayed in a 400–500px frame. Keep full detail for enlarged layouts.
+    const slide = /^app\/img\/works\/[^/]+\/[^/]+$/.test(path);
     const width = path.includes('/video-posters/') ? 1280 : 2560;
-    encode(path, target, ['-frames:v', '1', '-vf', "scale='min(iw," + width + ")':-2",
-      '-c:v', 'libwebp', '-quality', '88']);
+    const scale = slide
+      ? "scale='min(iw,1920)':'min(ih,1200)':force_original_aspect_ratio=decrease"
+      : "scale='min(iw," + width + ")':-2";
+    encode(path, target, ['-frames:v', '1', '-vf', scale,
+      '-c:v', 'libwebp', '-quality', slide ? '84' : '88']);
     html = html.replaceAll(path, target);
   } else if (/\.(css|js|eot|ttf|woff2?|svg|ico|webmanifest|png|jpe?g)$/i.test(path)) {
     copy(path);
