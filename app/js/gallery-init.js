@@ -300,34 +300,18 @@ document.addEventListener('DOMContentLoaded', function() {
  * Check if URL contains project parameter and open the appropriate panel
  */
 function handleUrlParameters() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const projectId = urlParams.get('project');
-  
-  if (projectId) {
-    // Wait a bit for DOM to be fully loaded
-    setTimeout(() => {
-      // First navigate to the works section
-      const worksSection = document.getElementById('works');
-      if (worksSection) {
-        const worksTrigger = document.getElementById('works-trigger');
-        if (worksTrigger) {
-          worksTrigger.click();
-        }
-        
-        // Then open the specific project panel
-        setTimeout(() => {
-          const detailPanel = document.getElementById(`details-${projectId}`);
-          if (detailPanel) {
-            detailPanel.classList.add('active');
-            document.body.classList.add('overflow-hidden');
-            
-            // Scroll to the panel
-            detailPanel.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 1000); // Wait for works section to load
-      }
-    }, 500);
-  }
+  const projectId = new URLSearchParams(location.search).get('project');
+  if (!projectId) return;
+
+  // Open through the normal controls so a localized deep link also starts
+  // its slideshow and diagram. Match only the portfolio's real project IDs.
+  const link = Array.from(document.querySelectorAll('.project-detail-link'))
+    .find(button => button.dataset.project === projectId);
+  if (!link) return;
+  setTimeout(() => {
+    document.getElementById('works-trigger').click();
+    link.click();
+  }, 500);
 }
 
 /**
@@ -357,7 +341,7 @@ function setupLinkCopy() {
       
       if (linkElement) {
         copyToClipboard(linkElement.textContent);
-        showCopyNotification('Link copied to clipboard!');
+        showCopyNotification();
       }
     });
   });
@@ -367,7 +351,7 @@ function setupLinkCopy() {
   directLinks.forEach(link => {
     link.addEventListener('click', function() {
       copyToClipboard(this.textContent);
-      showCopyNotification('Link copied to clipboard!');
+      showCopyNotification();
     });
   });
 }
@@ -386,8 +370,7 @@ function setupSocialSharing() {
       
       if (projectPanel) {
         const title = projectPanel.querySelector('h3').textContent;
-        const baseUrl = window.location.origin + window.location.pathname;
-        const url = `${baseUrl}?project=${projectId}`;
+        const url = getProjectLink(projectId);
         const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`;
         window.open(linkedInUrl, 'share-linkedin', 'width=580,height=520');
       }
@@ -404,8 +387,7 @@ function setupSocialSharing() {
       
       if (projectPanel) {
         const title = projectPanel.querySelector('h3').textContent;
-        const baseUrl = window.location.origin + window.location.pathname;
-        const url = `${baseUrl}?project=${projectId}`;
+        const url = getProjectLink(projectId);
         const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
         window.open(twitterUrl, 'share-twitter', 'width=550,height=450');
       }
@@ -421,8 +403,7 @@ function setupSocialSharing() {
       const projectPanel = document.getElementById(`project-${projectId}`);
       
       if (projectPanel) {
-        const baseUrl = window.location.origin + window.location.pathname;
-        const url = `${baseUrl}?project=${projectId}`;
+        const url = getProjectLink(projectId);
         const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
         window.open(facebookUrl, 'share-facebook', 'width=580,height=520');
       }
@@ -439,9 +420,8 @@ function setupSocialSharing() {
       
       if (projectPanel) {
         const title = projectPanel.querySelector('h3').textContent;
-        const baseUrl = window.location.origin + window.location.pathname;
-        const url = `${baseUrl}?project=${projectId}`;
-        const whatsAppUrl = `https://wa.me/?text=${encodeURIComponent('Check out this project: ' + title + ' ' + url)}`;
+        const url = getProjectLink(projectId);
+        const whatsAppUrl = `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`;
         window.open(whatsAppUrl, 'share-whatsapp', 'width=580,height=520');
       }
     });
@@ -455,7 +435,7 @@ function addCopyNotification() {
   if (!document.querySelector('.copy-notification')) {
     const notificationDiv = document.createElement('div');
     notificationDiv.className = 'copy-notification';
-    notificationDiv.textContent = 'Link copied to clipboard!';
+    notificationDiv.setAttribute('role', 'status');
     document.body.appendChild(notificationDiv);
   }
 }
@@ -464,10 +444,10 @@ function addCopyNotification() {
  * Show notification when link is copied
  * @param {string} message - The message to display in the notification
  */
-function showCopyNotification(message) {
+function showCopyNotification() {
   const notification = document.querySelector('.copy-notification');
   if (notification) {
-    notification.textContent = message;
+    notification.textContent = document.documentElement.lang === 'zh-CN' ? '链接已复制' : 'Link copied to clipboard!';
     notification.classList.add('show');
     
     setTimeout(() => {
@@ -531,39 +511,34 @@ function addSharingToProject(projectId) {
  * Social media sharing functions
  */
 function shareOnLinkedIn(projectId) {
-  const baseUrl = window.location.origin + window.location.pathname;
-  const projectUrl = `${baseUrl}?project=${projectId}`;
+  const projectUrl = getProjectLink(projectId);
   const title = document.querySelector(`#project-${projectId} h3`).textContent;
   const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(projectUrl)}&title=${encodeURIComponent(title)}`;
   window.open(shareUrl, 'share-linkedin', 'width=580,height=520');
 }
 
 function shareOnTwitter(projectId) {
-  const baseUrl = window.location.origin + window.location.pathname;
-  const projectUrl = `${baseUrl}?project=${projectId}`;
+  const projectUrl = getProjectLink(projectId);
   const title = document.querySelector(`#project-${projectId} h3`).textContent;
   const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(projectUrl)}`;
   window.open(shareUrl, 'share-twitter', 'width=550,height=450');
 }
 
 function shareOnFacebook(projectId) {
-  const baseUrl = window.location.origin + window.location.pathname;
-  const projectUrl = `${baseUrl}?project=${projectId}`;
+  const projectUrl = getProjectLink(projectId);
   const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(projectUrl)}`;
   window.open(shareUrl, 'share-facebook', 'width=580,height=520');
 }
 
 function shareOnWhatsApp(projectId) {
-  const baseUrl = window.location.origin + window.location.pathname;
-  const projectUrl = `${baseUrl}?project=${projectId}`;
+  const projectUrl = getProjectLink(projectId);
   const title = document.querySelector(`#project-${projectId} h3`).textContent;
   const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${title}\n${projectUrl}`)}`;
   window.open(shareUrl, 'share-whatsapp', 'width=580,height=520');
 }
 
 function copyProjectLink(projectId) {
-  const baseUrl = window.location.origin + window.location.pathname;
-  const projectUrl = `${baseUrl}?project=${projectId}`;
+  const projectUrl = getProjectLink(projectId);
   navigator.clipboard.writeText(projectUrl).then(() => {
     const notification = document.querySelector(`[data-project="${projectId}"]`).nextElementSibling;
     notification.style.display = 'block';

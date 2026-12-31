@@ -39,6 +39,15 @@ function debounce(func, wait, immediate) {
   };
 }
 
+// Preserve the language and any other query parameters in project links.
+function setCurrentProject(projectId) {
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  const url = new URL(location.href);
+  if (projectId) url.searchParams.set('project', projectId);
+  else url.searchParams.delete('project');
+  history.replaceState(history.state, '', url);
+}
+
 // Function to close project details panel and stop all videos
 function closeProjectPanel(panel) {
   if (!panel) return;
@@ -54,6 +63,7 @@ function closeProjectPanel(panel) {
   // Close the panel
   panel.classList.remove('active');
   document.body.classList.remove('overflow-hidden');
+  setCurrentProject(null);
 }
 
 // Initialize all event listeners
@@ -65,20 +75,6 @@ function initEventListeners() {
       this.classList.toggle('rotate');
     });
   }
-  
-  // Project detail panel triggers
-  const projectDetailLinks = document.querySelectorAll('.project-detail-link');
-  projectDetailLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
-      e.preventDefault();
-      const projectId = this.getAttribute('data-project');
-      const detailPanel = document.getElementById(`details-${projectId}`);
-      if (detailPanel) {
-        detailPanel.classList.add('active');
-        document.body.classList.add('overflow-hidden');
-      }
-    });
-  });
   
   // Project detail panel close buttons
   const panelCloseButtons = document.querySelectorAll('.panel-close');
@@ -117,9 +113,9 @@ function initEventListeners() {
   // Add new initialization calls
   initShareButtons();
   
-  // Close panel with escape key
+  // Let the lightbox or a fullscreen video handle its own Escape first.
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
+    if (e.key === 'Escape' && !document.fullscreenElement && !document.querySelector('.mfp-wrap')) {
       const activePanel = document.querySelector('.project-details-panel.active');
       closeProjectPanel(activePanel);
     }
@@ -154,11 +150,13 @@ window.addEventListener("load", function() {
   initParticlesJS();
 });
 
-// Initialize Typed.js
+// Reuse the translated word list without leaving an old cursor or timer behind.
+let headlineTyping;
 function initTyped() {
   const animatedHeadline = document.querySelector(".animated-headline");
   if (animatedHeadline && typeof Typed !== 'undefined') {
-    new Typed('#typed', {
+    headlineTyping?.destroy();
+    headlineTyping = new Typed('#typed', {
       stringsElement: '#typed-strings',
       loop: true,
       typeSpeed: 80,
@@ -167,6 +165,34 @@ function initTyped() {
     });
   }
 }
+
+function slideLabel(index) {
+  return document.documentElement.lang === 'zh-CN' ? `转到第 ${index + 1} 张` : `Go to slide ${index + 1}`;
+}
+
+function localizeLightbox() {
+  const defaults = window.jQuery?.magnificPopup?.defaults;
+  if (!defaults) return;
+  const zh = document.documentElement.lang === 'zh-CN';
+  defaults.tClose = zh ? '关闭（Esc）' : 'Close (Esc)';
+  defaults.tLoading = zh ? '加载中…' : 'Loading…';
+  defaults.gallery.tPrev = zh ? '上一张（左方向键）' : 'Previous (Left arrow key)';
+  defaults.gallery.tNext = zh ? '下一张（右方向键）' : 'Next (Right arrow key)';
+  defaults.gallery.tCounter = zh ? '第 %curr% 张，共 %total% 张' : '%curr% of %total%';
+  defaults.image.tError = zh ? '无法加载图片。' : 'The image could not be loaded.';
+}
+
+document.addEventListener('portfolio:languagechange', () => {
+  if (headlineTyping) initTyped();
+  localizeLightbox();
+  document.querySelectorAll('.slide-controls').forEach(controls => {
+    controls.querySelectorAll('.slide-dot').forEach((dot, i) => {
+      dot.setAttribute('aria-label', slideLabel(i));
+    });
+  });
+  const panel = document.querySelector('.project-details-panel.active');
+  if (panel) showProjectDiagram(panel);
+});
 
 // Initialize ParticlesJS backgrounds
 function initParticlesJS() {
@@ -424,6 +450,7 @@ document.addEventListener("DOMContentLoaded", function() {
 // Initialize Magnific Popup
 function initMagnificPopup() {
   if ($.magnificPopup) {
+    localizeLightbox();
     $('#showreel-trigger').magnificPopup({
       type: 'iframe',
       mainClass: 'mfp-fade',
@@ -719,7 +746,7 @@ function createSlideshow(slideshow) {
   const dots = images.map((_, index) => {
     const dot = document.createElement('button');
     dot.className = 'slide-dot';
-    dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+    dot.setAttribute('aria-label', slideLabel(index));
     dot.addEventListener('click', () => show(index));
     controls.appendChild(dot);
     return dot;
@@ -773,9 +800,11 @@ function initGalleryPreviews() {
 // Only WeMai needs Mermaid. Keep the homepage independent of the diagram CDN.
 let mermaidReady;
 async function showProjectDiagram(panel) {
-  const diagram = panel.querySelector('.mermaid[hidden]');
-  if (!diagram || diagram.hasAttribute('aria-busy')) return;
+  const diagram = panel.querySelector('.mermaid');
+  const language = document.documentElement.lang;
+  if (!diagram || diagram.lang === language || diagram.hasAttribute('aria-busy')) return;
   diagram.setAttribute('aria-busy', 'true');
+  const source = panel.querySelector('#diagram-source').textContent.trim();
   try {
     if (!mermaidReady) {
       mermaidReady = new Promise((resolve, reject) => {
@@ -788,31 +817,37 @@ async function showProjectDiagram(panel) {
     }
     const mermaid = await mermaidReady;
     mermaid.initialize({ startOnLoad: false, theme: 'default' });
-    const { svg } = await mermaid.render('diagram-' + panel.id, diagram.textContent.trim());
+    const { svg } = await mermaid.render('diagram-' + panel.id + '-' + language, source);
     diagram.innerHTML = svg;
+    diagram.lang = language;
     diagram.hidden = false;
   } catch (error) {
     // The same architecture is described in text below the diagram.
+    diagram.hidden = true;
     mermaidReady = undefined;
     console.warn('Could not render project diagram', error);
   } finally {
     diagram.removeAttribute('aria-busy');
+    if (language !== document.documentElement.lang && panel.classList.contains('active')) {
+      showProjectDiagram(panel);
+    }
   }
 }
 
 // DOM ready - add slideshows and gallery initialization
 document.addEventListener("DOMContentLoaded", function() {
-  // ... existing initialization code ...
-  
   // Initialize project detail panels when opened
   const projectDetailLinks = document.querySelectorAll('.project-detail-link');
   projectDetailLinks.forEach(link => {
-    link.addEventListener('click', function() {
+    link.addEventListener('click', function(event) {
+      event.preventDefault();
       const projectId = this.getAttribute('data-project');
       const detailPanel = document.getElementById(`details-${projectId}`);
       
       if (detailPanel) {
         detailPanel.classList.add('active');
+        detailPanel.scrollTop = 0;
+        setCurrentProject(projectId);
         document.body.classList.add('overflow-hidden');
         
         // Initialize slideshow and gallery in this panel
