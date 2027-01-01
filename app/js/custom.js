@@ -1,6 +1,6 @@
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
 import { effect, initMotion, scrollBehavior } from './motion.js?v=pop1';
-import { mountGallery } from './gallery-init.js?v=pop1';
+import { mountGallery } from './gallery-init.js?v=pop2';
 
 const home = document.querySelector('#home');
 const detail = document.querySelector('#detail');

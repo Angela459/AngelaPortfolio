@@ -36,6 +36,8 @@ export function mountGallery(shots) {
   gallery.classList.toggle('portrait', portrait);
   screen.prepend(shots);
   let active = 0;
+  let slideIndex = 0;
+  let request = 0;
   let collection = slides;
   let zoomed = false;
   let visible = false;
@@ -59,9 +61,14 @@ export function mountGallery(shots) {
 
   function clock() {
     clearTimeout(timer);
-    if (playing && visible && !document.hidden && !viewer.open) {
-      timer = setTimeout(() => show(active + 1, false), 6500);
+    if (!playing || !visible || document.hidden || viewer.open || screen.hasAttribute('aria-busy')) return;
+    if (!portrait && !navigator.connection?.saveData) {
+      // Fetch only the next slide while a visitor is watching the automatic slideshow.
+      const next = slides[wrap(slideIndex + 1, slides.length)];
+      next.fetchPriority = 'low';
+      next.loading = 'eager';
     }
+    timer = setTimeout(() => show(slideIndex + 1, false), 6500);
   }
 
   function setPlaying(enabled) {
@@ -88,28 +95,47 @@ export function mountGallery(shots) {
     stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
   }
 
+  async function presentSlide(index, direction) {
+    const source = slides[index];
+    const ticket = ++request;
+    slideIndex = index;
+    source.fetchPriority = 'high';
+    source.loading = 'eager';
+    // Keep the previous frame until this one is ready. A fast second click supersedes it.
+    if (!source.naturalWidth && source.decode) {
+      screen.setAttribute('aria-busy', 'true');
+      try {
+        await source.decode();
+      } catch {
+        // Let the browser show the localized text alternative on an image error.
+      }
+    }
+    if (signal.aborted || ticket !== request) return;
+    screen.removeAttribute('aria-busy');
+    slides.forEach((slide, i) => {
+      const side = i === wrap(index - 1, slides.length) ? 'left' :
+        i === wrap(index + 1, slides.length) ? 'right' : '';
+      slide.hidden = i !== index && !(portrait && side);
+      slide.setAttribute('aria-hidden', String(i !== index));
+      slide.className = i === index ? 'central' : side;
+      dots.children[i].setAttribute('aria-pressed', String(i === index));
+    });
+    counter.textContent = count(index, slides.length);
+    if (!viewer.open) {
+      effect(source, [
+        { opacity: .8, transform: 'translateX(' + (3 * direction) + '%) scale(.985)' },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 265, easing: 'ease-out' });
+    }
+    clock();
+  }
+
   function show(index, manual = true) {
     if (manual) setPlaying(false);
     const direction = index >= active ? 1 : -1;
     active = wrap(index, collection.length);
     const source = collection[active];
-    if (collection === slides) {
-      slides.forEach((slide, i) => {
-        const side = i === wrap(active - 1, slides.length) ? 'left' :
-          i === wrap(active + 1, slides.length) ? 'right' : '';
-        slide.hidden = i !== active && !(portrait && side);
-        slide.setAttribute('aria-hidden', String(i !== active));
-        slide.className = i === active ? 'central' : side;
-        dots.children[i].setAttribute('aria-pressed', String(i === active));
-      });
-      counter.textContent = count(active, slides.length);
-      if (!viewer.open) {
-        effect(source, [
-          { opacity: .42, transform: 'translateX(' + (8 * direction) + '%) scale(.96)' },
-          { opacity: 1, transform: 'none' }
-        ], { duration: 310, easing: 'ease-out' });
-      }
-    }
+    if (collection === slides) presentSlide(active, direction);
     if (viewer.open) {
       expand(false);
       viewer.querySelector('.viewer-count').textContent = count(active, collection.length);
@@ -131,7 +157,7 @@ export function mountGallery(shots) {
     expand(false);
     image.removeAttribute('src');
     collection = slides;
-    active = slides.findIndex(slide => slide.classList.contains('central'));
+    active = slideIndex;
   }
 
   slides.forEach((slide, i) => {
@@ -189,6 +215,7 @@ export function mountGallery(shots) {
   }
 
   // At full size allow natural touch scrolling and click-and-drag panning with a mouse.
+  on(image, 'load', () => { if (viewer.open && zoomed) expand(true); });
   on(image, 'dragstart', event => event.preventDefault());
   on(image, 'pointerdown', event => {
     moved = false;
@@ -225,6 +252,7 @@ export function mountGallery(shots) {
       viewer.close();
       resetViewer();
     }
+    screen.removeAttribute('aria-busy');
     shots.remove();
     dots.replaceChildren();
     auto.remove();

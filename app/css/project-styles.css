@@ -77,6 +77,29 @@
   cursor: zoom-in;
   padding: clamp(10px,1.32vw,24px);
 }
+.waiting-cat {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20%;
+}
+.screen[aria-busy]:not(:has(.central)) .waiting-cat {
+  display: block;
+  animation: hello 1.5s ease-in-out infinite;
+}
+.screen[aria-busy]::after {
+  content: "";
+  position: absolute;
+  bottom: .35em;
+  left: 10%;
+  width: 24%;
+  height: .22em;
+  border-radius: 20px;
+  background: var(--cream);
+  animation: progress .85s ease-in-out infinite alternate;
+}
+@keyframes progress { to { transform: translateX(225%); } }
 .project-shots {
   width: 100%;
   display: grid;
@@ -310,6 +333,7 @@ html:has(#viewer[open]) { overflow: hidden; }
   .project-section h2 { font-size: clamp(32px,8.3vw,44px); }
   .watch-heading { flex-wrap: wrap; }
   .watch-heading .text-link { font-size: 14px; }
+
   .project-turn { gap: .4em; font-size: 14px; }
   .next-project b { font-size: clamp(21px,5.9vw,33px); }
   .next-project { max-width: 65%; }
