@@ -1,6 +1,7 @@
+import { initPlay } from './play.js?v=star1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
-import { effect, initMotion, scrollBehavior } from './motion.js?v=pop1';
-import { mountGallery } from './gallery-init.js?v=pop2';
+import { effect, initMotion, scrollBehavior } from './motion.js?v=star1';
+import { mountGallery } from './gallery-init.js?v=star1';
 
 const home = document.querySelector('#home');
 const detail = document.querySelector('#detail');
@@ -16,7 +17,6 @@ let current;
 let disposeGallery;
 let filter = 'all';
 let notice;
-let lastRandom;
 let activeLink;
 
 function findProject(key) {
@@ -85,7 +85,7 @@ function remember(focus) {
   history.replaceState({ ...history.state, filter, focus, top: scrollY }, '', location.href);
 }
 
-function render(card) {
+function render(card, stickerOrigin) {
   if (current === card && (card || !home.hidden)) {
     updateLinks();
     return;
@@ -97,6 +97,7 @@ function render(card) {
   story.replaceChildren();
 
   current = card;
+  play.changePage(card, stickerOrigin);
   home.hidden = Boolean(current);
   detail.hidden = !current;
   document.body.classList.toggle('in-project', !!current);
@@ -138,16 +139,16 @@ function render(card) {
   updateHeader();
 }
 
-function openProject(card) {
-  const fromGrid = !current || history.state?.fromGrid;
+function openProject(card, fromCollection = true, stickerOrigin) {
+  const fromGrid = current ? history.state?.fromGrid : fromCollection;
   if (!current) {
-    remember(card.dataset.slug);
+    remember(fromGrid ? card.dataset.slug : undefined);
     history.pushState({ fromGrid, filter }, '', projectLink(card));
   } else {
     // Paging through projects keeps the Back button one step away from the collection.
     history.replaceState({ fromGrid, filter }, '', projectLink(card));
   }
-  render(card);
+  render(card, stickerOrigin);
   window.scrollTo({ top: 0, behavior: 'instant' });
   story.querySelector('h1').focus({ preventScroll: true });
 }
@@ -216,6 +217,7 @@ async function copy(text, success) {
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 initLanguage();
+const play = initPlay(cards, openProject);
 restore(true);
 initMotion();
 document.addEventListener('languagechange', updateLinks);
@@ -237,16 +239,12 @@ for (const link of [...cards, previous, next]) {
   link.addEventListener('click', event => {
     if (!regularClick(event)) return;
     event.preventDefault();
-    openProject(link === previous ? adjacent(-1) : link === next ? adjacent(1) : link);
+    const project = link === previous ? adjacent(-1) : link === next ? adjacent(1) : link;
+    const badge = link.querySelector('.token');
+    openProject(project, true, badge?.getBoundingClientRect());
   });
 }
 
-document.querySelector('#shuffle').addEventListener('click', () => {
-  const pool = cards.filter(card => !card.hidden && card !== lastRandom);
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  lastRandom = pick;
-  openProject(pick);
-});
 document.querySelector('#share').addEventListener('click', () => {
   copy(projectLink(current), t('Project link copied!', '项目链接已复制！'));
 });

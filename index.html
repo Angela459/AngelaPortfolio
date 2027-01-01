@@ -29,10 +29,15 @@
   <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="app/css/main.css?v=pop1">
   <link rel="stylesheet" href="app/css/project-styles.css?v=pop2">
+  <link rel="stylesheet" href="app/css/play.css?v=star1">
+  <link rel="modulepreload" href="app/js/kinetics.js?v=star1">
+  <link rel="modulepreload" href="app/js/machine.js?v=star1">
+  <link rel="modulepreload" href="app/js/postcard.js?v=star1">
+  <link rel="modulepreload" href="app/js/play.js?v=star1">
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
-  <link rel="modulepreload" href="app/js/gallery-init.js?v=pop2">
-  <link rel="modulepreload" href="app/js/motion.js?v=pop1">
-  <script type="module" src="app/js/custom.js?v=pop2"></script>
+  <link rel="modulepreload" href="app/js/gallery-init.js?v=star1">
+  <link rel="modulepreload" href="app/js/motion.js?v=star1">
+  <script type="module" src="app/js/custom.js?v=star1"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -73,13 +78,33 @@
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12 10 18 20 6"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8A5.5 5.5 0 0 1 12 5A5.5 5.5 0 0 1 22 8C22 14 15 18 12 21Z" stroke="none" fill="currentColor"/></symbol>
+      <symbol id="i-letter" viewBox="0 0 32 30">
+        <g transform="rotate(-10 16 15)">
+          <rect x="2" y="5" width="28" height="21" rx="3.5" fill="#fff7dc" stroke-width="2.3"/>
+          <path d="M4 23 13 15M28 23 19 15M3 8 14 17Q16 19 18 17L29 8" stroke-width="2.1"/>
+          <path d="M16 22C8 18 11 12 16 15C21 11 25 18 16 22Z" fill="#fe6c68" stroke-width="1.6"/>
+        </g>
+      </symbol>
+      <symbol id="i-ball" viewBox="0 0 32 32">
+        <g transform="rotate(-32 16 16)">
+          <circle cx="16" cy="16" r="13" fill="#fff8e9" stroke-width="2.4"/>
+          <path d="M3 16A13 13 0 0 0 29 16Z" fill="#ff796c" stroke-width="2.4"/>
+          <path d="M10 11Q14 6 19 9" stroke="#ee8c67" stroke-width="3"/>
+          <circle cx="16" cy="16" r="3.7" fill="#ffd155" stroke-width="2.1"/>
+        </g>
+      </symbol>
+      <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 9A8.5 8.5 0 1 1 5 17M4 3V10H11"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3V15M6 10L12 16 18 10M3 16V21H21V16"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12H20"/></symbol>
+      <symbol id="i-bin" viewBox="0 0 24 24"><path d="M3 6H21M6 6 7.5 21H16.5L18 6M9 5V3H15V5M12 10V17"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7A5 5 0 0 1 17 7V10M12 14V16"/><rect x="4" y="10" width="16" height="11" rx="2"/></symbol>
     </defs>
   </svg>
 
   <a class="skip-link" href="#works" data-zh="跳到作品">Skip to work</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main" data-zh-aria-label="主导航">
-      <a class="logo" translate="no" href="#home">
+      <a class="logo" id="replay" translate="no" href="#home">
         <svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#sd-snowflake"/></svg>Snowelle
       </a>
       <a class="nav-link" href="#works" data-zh="作品">Work</a>
@@ -92,9 +117,54 @@
   </header>
 
   <main id="home" aria-label="Portfolio" data-zh-aria-label="个人作品集">
-    <section class="hero" aria-labelledby="word">
+    <section class="hero" aria-labelledby="brand-name">
+      <div class="night-sky" aria-hidden="true">
+        <svg viewBox="0 0 1420 810" preserveAspectRatio="xMidYMid slice" fill="#fff5bd">
+          <defs>
+            <pattern id="starfield" width="385" height="285" patternUnits="userSpaceOnUse">
+              <g fill="#fff8e1">
+                <circle cx="11" cy="14" r="3"/><circle cx="344" cy="45" r="2"/>
+                <circle cx="127" cy="182" r="2.8"/><circle cx="195" cy="35" r="2.5"/>
+                <circle cx="248" cy="148" r="3.8"/><circle cx="340" cy="231" r="2.7"/>
+                <circle cx="78" cy="131" r="1.9"/><circle cx="152" cy="255" r="3.1"/>
+              </g>
+              <use href="#sd-star" transform="translate(62 210) scale(.84)"/>
+              <use href="#sd-star" transform="translate(281 84) scale(.52)" fill="#bfbaff"/>
+              <use href="#sd-star" transform="translate(134 61) scale(.86)" fill="#ffcca1"/>
+            </pattern>
+          </defs>
+          <path d="M0 0H1420V810H0Z" fill="url(#starfield)"/>
+          <g class="night-twinkle">
+            <use href="#sd-star" transform="translate(477 118) rotate(9) scale(2)"/>
+            <use href="#sd-star" transform="translate(343 482) rotate(-7) scale(1.32)" fill="#ffe796"/>
+            <use href="#sd-star" transform="translate(860 452) scale(.87)" fill="#ffc0ce"/>
+            <use href="#sd-star" transform="translate(526 674) rotate(6) scale(1.48)"/>
+            <use href="#sd-star" transform="translate(630 88) scale(.72)" fill="#88ffe3"/>
+            <use href="#sd-star" transform="translate(1300 163) scale(2.2)" fill="#ffe796"/>
+            <use href="#sd-star" transform="translate(43 460) scale(1.45)"/>
+          </g>
+          <g class="night-shoot">
+            <path d="M518 123 705 47 520 134Z" fill="#ffdfa3"/>
+            <use href="#sd-star" transform="translate(522 127) rotate(20) scale(1.4)"/>
+          </g>
+        </svg>
+        <svg class="sky-clouds" viewBox="0 0 1440 209" preserveAspectRatio="none">
+          <path d="M-50 66Q4-14 74 20T154 123Q240 94 279 159Q343 103 401 180Q453 146 515 179C538 129 617 118 679 149Q688 62 798 87Q870 6 940 120Q1002 64 1109 133Q1231 161 1232 113Q1256 18 1321 56Q1374 2 1461 29V260H-50Z" fill="#8179ee"/>
+          <path d="M-20 104Q58 41 97 131Q154 109 191 200C278 184 393 179 424 235Q530 167 596 196Q657 131 747 165Q820 118 927 148T1200 157Q1289 85 1353 136Q1412 87 1476 105V271H-20Z" fill="#bba4fb"/>
+        </svg>
+      </div>
       <div class="stage">
-        <h1 id="word" translate="no"><span class="sr-only">Snowelle</span><span aria-hidden="true" style="--n:0" data-letter="S">S</span><span aria-hidden="true" style="--n:1" data-letter="n">n</span><span aria-hidden="true" style="--n:2" data-letter="o">o</span><span aria-hidden="true" style="--n:3" data-letter="w">w</span><span aria-hidden="true" style="--n:4" data-letter="e">e</span><span aria-hidden="true" style="--n:5" data-letter="l">l</span><span aria-hidden="true" style="--n:6" data-letter="l">l</span><span aria-hidden="true" style="--n:7" data-letter="e">e</span></h1>
+        <h1 class="sr-only" id="brand-name" translate="no">Snowelle</h1>
+        <div id="word" role="group" translate="no" aria-labelledby="brand-name">
+          <button type="button" style="--n:0" data-letter="S" aria-label="S · Dream Pirate">S</button>
+          <button type="button" style="--n:1" data-letter="n" aria-label="n · Inverted Ring">n</button>
+          <button type="button" style="--n:2" data-letter="o" aria-label="o · Beat Slash Block">o</button>
+          <button type="button" style="--n:3" data-letter="w" aria-label="w · WakeUpRPG">w</button>
+          <button type="button" style="--n:4" data-letter="e" aria-label="e · Vampire Survivors Clone">e</button>
+          <button type="button" style="--n:5" data-letter="l" aria-label="l · Realm of Eastern Architecture">l</button>
+          <button type="button" style="--n:6" data-letter="l" aria-label="l · StarryTimer">l</button>
+          <button type="button" style="--n:7" data-letter="e" aria-label="e · WeMai">e</button>
+        </div>
         <button type="button" class="mascot" aria-label="Play with the snow cat" data-zh-aria-label="和雪猫玩一会儿">
           <span class="cat-art">
           <svg class="kitten" viewBox="0 0 422 420" aria-hidden="true">
@@ -181,12 +251,33 @@
           <span class="meow" aria-hidden="true" data-zh="喵！">Meow!</span>
           </span>
         </button>
+        <button id="comet" type="button" aria-label="Launch the star" data-zh-aria-label="发射星星" aria-describedby="star-instructions">
+          <img draggable="false" width="160" height="160" src="app/img/stickers/star.svg" alt="">
+          <span class="hand-note" aria-hidden="true">
+            <svg viewBox="0 0 72 47" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+              <path d="M3 40C34 43 49 33 33 24C17 15 29 52 63 7M48 10L65 5 66 21"/>
+            </svg>
+            <span data-zh="拖到字母上！">Drag to a letter!</span>
+          </span>
+        </button>
+        <span class="sr-only" id="star-instructions" data-zh="拖到字母上松手，或点任意字母。键盘用左右键瞄准，回车发射。">Drag onto a letter, or pick a letter directly. Use the arrow keys to aim and Enter to launch.</span>
+        <svg id="orbit" aria-hidden="true" fill="none" stroke-linecap="round">
+          <path class="thread"/><path class="dots"/><path class="comet-trail"/>
+          <g class="dust" fill="#fff9d5" visibility="hidden">
+            <use href="#sd-star"/><use href="#sd-star" fill="#ffa8c2"/>
+            <use href="#sd-star"/><use href="#sd-star" fill="#96ffdd"/>
+            <use href="#sd-star"/><use href="#sd-star" fill="#ffd65e"/>
+            <use href="#sd-star"/><use href="#sd-star" fill="#ffbcdc"/>
+          </g>
+        </svg>
+        <div class="target-name" role="status" hidden></div>
         <div class="lead">
           <p class="intro" data-zh="玩游戏，也做游戏。">I play games. I make them, too.</p>
           <p class="specialties" data-zh="游戏开发 · VR 体验 · 移动应用">Games, VR &amp; mobile apps</p>
           <div class="actions">
             <a class="button" href="#works"><span data-zh="看作品">My work</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-            <button type="button" id="replay"><span class="play-ring"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span><span data-zh="播放字效">Play title</span></button>
+            <button type="button" class="show-capsules" data-spin><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg><span data-zh="扭蛋机">Spin</span></button>
+            <button type="button" class="show-mail" data-post><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="明信片">Postcard</span><small class="post-count" data-count>0/8</small></button>
           </div>
         </div>
       </div>
@@ -211,7 +302,7 @@
             <path fill="#ff765d" d="M6 39 12 5 28 6 19 40ZM27 44 44 14 59 26 36 49ZM40 52 62 43V59L40 60Z"/>
           </svg>
         </h2>
-        <button type="button" id="shuffle"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg><span data-zh="试试手气">Surprise me</span></button>
+        <button type="button" id="shuffle" data-spin><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg><span data-zh="扭个作品">Spin for a project</span></button>
       </div>
       <div class="filters" role="group" aria-label="Filter projects" data-zh-aria-label="筛选作品">
         <button type="button" data-filter="all" aria-pressed="true"><span data-zh="全部">All</span><sup>8</sup></button>
@@ -224,6 +315,7 @@
           <div class="cover">
             <span class="sticker" aria-hidden="true">01</span>
             <img src="app/img/works/1.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/ship.svg">
             <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
           </div>
           <h3 translate="no">Dream Pirate</h3>
@@ -233,6 +325,7 @@
           <div class="cover">
             <span class="sticker" aria-hidden="true">02</span>
             <img src="app/img/works/2.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/cards.svg">
             <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
           </div>
           <h3 translate="no">Inverted Ring</h3>
@@ -242,6 +335,7 @@
           <div class="cover">
             <span class="sticker" aria-hidden="true">03</span>
             <img src="app/img/works/3.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/beat.svg">
             <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
           </div>
           <h3 translate="no">Beat Slash Block</h3>
@@ -251,6 +345,7 @@
           <div class="cover">
             <span class="sticker" aria-hidden="true">04</span>
             <img src="app/img/works/4.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/wake.svg">
             <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
           </div>
           <h3 translate="no">WakeUpRPG</h3>
@@ -260,6 +355,7 @@
           <div class="cover">
             <span class="sticker" aria-hidden="true">05</span>
             <img src="app/img/works/5.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/bat.svg">
             <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
           </div>
           <h3 translate="no">Vampire Survivors Clone</h3>
@@ -269,6 +365,7 @@
           <div class="cover">
             <span class="sticker" aria-hidden="true">06</span>
             <img src="app/img/works/6.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/roof.svg">
             <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
           </div>
           <h3 translate="no">Realm of Eastern Architecture</h3>
@@ -278,6 +375,7 @@
           <div class="cover">
             <span class="sticker" aria-hidden="true">07</span>
             <img src="app/img/works/7.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/time.svg">
             <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
           </div>
           <h3 translate="no">StarryTimer</h3>
@@ -287,12 +385,18 @@
           <div class="cover">
             <span class="sticker" aria-hidden="true">08</span>
             <img src="app/img/works/8.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/mail.svg">
             <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
           </div>
           <h3 translate="no">WeMai</h3>
           <p><span data-zh="微信聊天适配器">WeChat integration</span><span aria-hidden="true"> · </span>2025–26</p>
         </a>
       </div>
+      <button type="button" class="mail-strip" data-post>
+        <span class="mail-heading"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴纸邮局">Sticker post</span> <small data-count>0/8</small></span>
+        <span class="stamp-rail" aria-hidden="true"></span>
+        <span class="make-one"><span data-zh="做张明信片">Make a postcard</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+      </button>
     </section>
 
     <section id="about" class="about" aria-labelledby="about-title">
@@ -349,6 +453,7 @@
     <div class="wrap">
       <div class="project-menu">
         <a class="back" href="#works"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span data-zh="返回作品">Back to work</span></a>
+        <button class="my-stamp" type="button" data-post><img src="app/img/stickers/cat.svg" alt="" width="160" height="160"><span data-zh="贴纸邮局">Sticker post</span><small data-count>0/8</small></button>
         <button type="button" id="share"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span data-zh="复制链接">Copy link</span></button>
       </div>
       <div class="overview">
@@ -402,6 +507,157 @@
       <small translate="no">© Snowelle <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></small>
     </div>
   </footer>
+
+  <dialog id="play-room" aria-label="Snowelle" class="play-room">
+    <div class="play-inner">
+      <button type="button" class="leave-play icon-button" aria-label="Close" data-zh-aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <section class="capsules" hidden aria-labelledby="turn-title">
+        <h2 id="turn-title" data-zh="雪猫扭蛋机">Snow Cat Gacha</h2>
+        <p class="turn-selection"></p>
+        <div class="cabinet">
+          <svg viewBox="0 0 420 504" aria-hidden="true" class="toy" stroke="#252448" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+            <defs>
+              <linearGradient id="glass" x2="0" y2="100%">
+                <stop stop-color="#90e2ef"/><stop offset=".62" stop-color="#dbfbfb"/><stop offset="1" stop-color="#a1d8ee"/>
+              </linearGradient>
+              <linearGradient id="enamel" x2="0" y2="100%">
+                <stop stop-color="#ff7964"/><stop offset="1" stop-color="#f45459"/>
+              </linearGradient>
+              <g id="shell-top" stroke-width="4">
+                <path d="M-37 0A37 37 0 0 1 37 0Q0 14-37 0Z" fill="#fffbef"/>
+                <path d="M-24 -12Q-19 -25-4 -26" stroke="#fff" stroke-width="7"/>
+                <path d="M-35 -3Q-8 7 35 -3" stroke="#e8e0ed" stroke-width="4"/>
+              </g>
+              <g id="shell-bottom" stroke-width="4">
+                <path d="M-37 0A37 37 0 0 0 37 0Q0 14-37 0Z" fill="currentColor"/>
+                <path d="M-27 17Q-17 34 4 29" stroke="#252448" opacity=".18" stroke-width="7"/>
+                <circle cx="0" cy="6" r="7" fill="#fffde9" stroke-width="3.5"/>
+              </g>
+              <clipPath id="globe"><path d="M67 73Q19 107 31 204Q35 265 79 306H342Q386 265 389 204Q402 107 353 73Z"/></clipPath>
+              <clipPath id="chute"><rect x="229" y="352" width="105" height="94" rx="17"/></clipPath>
+            </defs>
+            <ellipse cx="210" cy="478" rx="188" ry="22" fill="#252448" stroke="none" opacity=".33"/>
+            <rect x="72" y="445" width="67" height="40" rx="14" fill="#37324f"/>
+            <rect x="283" y="445" width="67" height="40" rx="14" fill="#37324f"/>
+            <path d="M67 73Q19 107 31 204Q35 265 79 306H342Q386 265 389 204Q402 107 353 73Z" fill="url(#glass)"/>
+            <g clip-path="url(#globe)">
+              <path d="M18 82H390V109Q220 141 19 106Z" stroke="none" fill="#3866a7" opacity=".18"/>
+              <g class="balls"></g>
+              <path d="M56 172Q54 135 75 112M57 195V203M367 121Q378 152 375 177" stroke="white" stroke-width="12" opacity=".85"/>
+              <path d="M74 84H99L345 294H286Z" fill="white" opacity=".13" stroke="none"/>
+              <path d="M31 266Q224 333 389 268L363 316 66 326Z" fill="#252448" opacity=".14" stroke="none"/>
+            </g>
+            <path d="M58 61Q54 8 74 7Q86 5 132 30H289Q334 6 347 8Q363 7 362 65Z" fill="#ff7964"/>
+            <path d="M70 39 75 18 100 34M321 34 345 18 350 39" fill="#fff4d7" stroke="none"/>
+            <path d="M79 29Q210 5 343 29Q377 34 379 81Q210 104 41 81Q41 34 79 29Z" fill="url(#enamel)"/>
+            <path d="M65 54Q77 37 104 37M318 38 333 42" stroke="#ffbea1" stroke-width="7"/>
+            <text x="210" y="73" text-anchor="middle" fill="#fff3d5" stroke="none" font-family="Lilita One, sans-serif" font-size="47">Snowelle</text>
+            <g fill="#ffe881" stroke-width="3.5">
+              <use href="#sd-burst" transform="translate(82 62) scale(.44)"/>
+              <use href="#sd-burst" transform="translate(337 62) scale(.44)"/>
+            </g>
+            <path d="M61 298H359L383 416Q394 465 347 472H73Q25 470 37 416Z" fill="#b73a57"/>
+            <path d="M59 292H360L380 407Q388 448 346 454H74Q31 448 40 407Z" fill="url(#enamel)"/>
+            <rect x="43" y="284" width="334" height="30" rx="14" fill="#ffeea0"/>
+            <path d="M65 294H277M297 294H335" stroke="#fffdf6" stroke-width="6"/>
+            <rect x="218" y="341" width="127" height="113" rx="23" fill="#ffbd58" stroke-width="5"/>
+            <rect x="229" y="352" width="105" height="94" rx="17" fill="#312d53" stroke-width="5"/>
+            <path d="M249 330H286M301 330H316" stroke="#fff7df" stroke-width="7"/>
+            <g clip-path="url(#chute)"><g class="drop-ball"></g></g>
+            <path d="M283 378 283 414M266 400 283 417 300 400" stroke-width="8" stroke="#d4cdfd" class="drop-arrow"/>
+            <circle cx="137" cy="392" r="62" fill="#c04051" stroke="none"/>
+            <circle cx="137" cy="385" r="62" fill="#ffffe8"/>
+            <circle cx="137" cy="385" r="48" fill="#8273e8"/>
+            <path d="M86 350Q122 303 182 343M175 329 184 345 165 345" stroke="#252448" stroke-width="5"/>
+            <g transform="translate(137 385)">
+              <g class="lever">
+                <rect x="-46" y="-12" width="92" height="36" rx="14" fill="#484497"/>
+                <rect x="-47" y="-21" width="94" height="36" rx="14" fill="#ffcc46"/>
+                <path d="M-33 -12H27" stroke-width="6" stroke="#fff6b2"/>
+                <circle cx="0" cy="-2" r="21" fill="#fffbe7" stroke-width="4"/>
+                <path d="M-7 -1Q0 -12 7 -1Q14 10 0 7Q-14 10-7 -1" fill="#ff8271" stroke="none"/>
+                <path d="M-9 -7V-9M0 -10V-12M9 -7V-9" stroke="#ff8271" stroke-width="5"/>
+              </g>
+            </g>
+            <path d="M55 378 64 333M361 386 365 410" stroke="#ffae8a" stroke-width="7"/>
+            <g class="split-ball" visibility="hidden">
+              <use class="top-half" href="#shell-top"/>
+              <use class="lower-half" href="#shell-bottom"/>
+              <image class="inside" x="-46" y="-46" width="92" height="92"/>
+            </g>
+          </svg>
+          <button type="button" class="crank" data-zh-aria-label="转动猫爪旋钮" aria-label="Turn the paw knob"></button>
+        </div>
+        <button type="button" class="turn-once"><span data-zh="扭一个！">Give it a spin!</span><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg></button>
+        <p class="turn-note" data-zh="可以点一下，也可以顺时针拧猫爪。">Tap once or turn the paw clockwise.</p>
+      </section>
+      <section class="prize" hidden aria-labelledby="prize-title">
+        <div class="prize-paper">
+          <div class="prize-picture">
+            <img class="prize-cover" src="app/img/works/1.png" decoding="async" loading="lazy" alt="" width="1024" height="1400">
+            <span class="ticket-letter" aria-hidden="true"></span>
+          </div>
+          <div class="perforation"></div>
+          <div class="ticket-copy">
+            <div class="prize-no" translate="no">Snowelle <span class="prize-num"></span></div>
+            <h2 id="prize-title" translate="no" tabindex="-1">Dream Pirate</h2>
+            <p class="prize-hook"></p>
+            <div class="ticket-foot"><div class="barcode"></div><span class="ticket-earned"></span></div>
+          </div>
+        </div>
+        <img class="prize-stamp" src="app/img/stickers/star.svg" width="160" height="160" alt="">
+        <div class="prize-actions">
+          <a class="button visit" href="#works"><span data-zh="打开作品">Open project</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+          <button type="button" class="post-prize"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴到明信片">Add to postcard</span></button>
+          <button type="button" class="try-again"><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg><span></span></button>
+        </div>
+      </section>
+      <section class="studio" hidden aria-labelledby="post-title">
+        <div class="studio-top">
+          <h2 id="post-title"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴纸邮局">Sticker post</span></h2>
+          <span class="post-tally" data-count>0/8</span>
+        </div>
+        <div class="studio-grid">
+          <div class="desk">
+            <div class="print">
+              <canvas class="postcard" width="1800" height="1200" tabindex="0" aria-label="Arrange your postcard" data-zh-aria-label="布置你的明信片" aria-describedby="post-help key-help"></canvas>
+              <span id="key-help" class="sr-only" data-zh="按空格切换贴纸，方向键移动，加减号调整大小，R 旋转，删除键移除。">Space selects a sticker. Move with arrow keys, resize with plus and minus, rotate with R, remove with Delete.</span>
+            </div>
+            <div class="edit-tools" role="group" aria-label="Sticker tools" data-zh-aria-label="贴纸工具">
+              <button type="button" data-edit="smaller" aria-label="Shrink sticker" data-zh-aria-label="缩小贴纸"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <button type="button" data-edit="larger" aria-label="Enlarge sticker" data-zh-aria-label="放大贴纸"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              <button type="button" data-edit="turn" aria-label="Rotate sticker" data-zh-aria-label="旋转贴纸"><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg></button>
+              <button type="button" data-edit="remove" aria-label="Remove sticker" data-zh-aria-label="移除贴纸"><svg class="icon" aria-hidden="true"><use href="#i-bin"/></svg></button>
+              <button type="button" data-edit="arrange"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg><span data-zh="重排">Shuffle</span></button>
+              <button type="button" data-edit="undo" data-zh="撤销">Undo</button>
+            </div>
+          </div>
+          <div class="supply">
+            <div class="papers" role="group" aria-label="Postcard scenes" data-zh-aria-label="明信片风景">
+              <button type="button" data-paper="day" aria-pressed="true"><span data-zh="晴空">Day</span></button>
+              <button type="button" data-paper="dusk" aria-pressed="false"><span data-zh="晚霞">Sunset</span></button>
+              <button type="button" data-paper="night" aria-pressed="false"><span data-zh="星夜">Night</span></button>
+              <button type="button" data-paper="aurora" aria-pressed="false"><span data-zh="极光">Aurora</span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></button>
+            </div>
+            <div class="palette" role="group" aria-label="Sticker sheet" data-zh-aria-label="可选贴纸"></div>
+            <p class="post-help" id="post-help" data-zh="点一下贴纸，或把它拖到明信片上。集齐八件作品的贴纸解锁极光。">Tap or drag a sticker onto the card. Open all eight projects to unlock Aurora.</p>
+            <label class="post-label" for="lettering" data-zh="给明信片写一句话">Write a message</label>
+            <input id="lettering" name="greeting" type="text" maxlength="32" autocomplete="off">
+            <button type="button" id="save-card" class="button"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-zh="生成明信片">Make postcard</span></button>
+          </div>
+        </div>
+        <div class="printout" hidden>
+          <div class="proof"></div>
+          <p data-zh="PNG 原图 · 1800 × 1200 · 手机上也可以长按图片保存">PNG · 1800 × 1200 · On mobile, press and hold the image to save it.</p>
+          <div class="proof-actions">
+            <button class="edit-again" type="button" data-zh="继续编辑">Keep editing</button>
+            <a class="button download-card" download="Snowelle-postcard.png" href="#post-title"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-zh="下载原图">Download PNG</span></a>
+          </div>
+        </div>
+        <div class="post-notice" role="status"></div>
+      </section>
+    </div>
+  </dialog>
 
   <dialog id="viewer" aria-label="Full-screen gallery" data-zh-aria-label="全屏画廊">
     <div class="viewer-bar">

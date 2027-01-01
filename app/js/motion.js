@@ -29,7 +29,7 @@ function labelControl() {
   const label = reduced ? t('Enable motion', '开启动效') : t('Pause motion', '暂停动效');
   control.setAttribute('aria-label', label);
   control.title = label;
-  replay.setAttribute('aria-label', reduced ? t('Play title and enable motion', '播放字效并开启动效') : t('Play title', '播放字效'));
+  replay.title = t('Home · replay the title', '回到首页 · 重播字效');
 }
 
 function setMotion(allow) {
@@ -70,7 +70,7 @@ function sprinkle(shape, color, size) {
   return node;
 }
 
-function toss(x, y, count, power = 1) {
+export function toss(x, y, count, power = 1) {
   if (reduced || !hero.animate || document.querySelectorAll('.sprinkle').length > 52) return;
   const unit = Math.min(innerWidth / 960, 1.5) ** .5;
   for (let i = 0; i < count; i++) {
@@ -93,7 +93,7 @@ function toss(x, y, count, power = 1) {
   }
 }
 
-function bounce(letter, delay, step, intro = false) {
+export function bounce(letter, delay, step, intro = false) {
   const side = step % 2 ? 1 : -1;
   const height = intro ? '-32%' : '-25%';
   return effect(letter, [
@@ -130,61 +130,19 @@ function playTitle(intro = false) {
   }
 }
 
-// A star bounces from the gamepad over the word, one beat per letter.
-function starJump() {
-  if (reduced || !hero.animate) return;
-  const rect = cat.getBoundingClientRect();
-  const size = Math.min(innerWidth * .051, 72);
-  const star = sprinkle(0, '#fff8a5', size);
-  star.style.filter = 'drop-shadow(2px 3px #44328c)';
-  let x = rect.x + rect.width * .54;
-  let y = rect.y + rect.height * .7;
-  toss(x, y, 14, .8);
-  const frames = [];
-  const point = (left, top, scale) => ({
-    transform: 'translate(' + (left - size / 2) + 'px,' + (top - size / 2) + 'px) scale(' + scale + ')'
-  });
-  frames.push(point(x, y, .3));
-  letters.slice().reverse().forEach((letter, i) => {
-    const b = letter.getBoundingClientRect();
-    const targetX = b.x + b.width / 2;
-    const targetY = b.y + b.height * .47;
-    const apex = Math.min(y, targetY) - size * (i ? 1.12 : .38);
-    frames.push(point((x + targetX) * .5, apex, 1.16), point(targetX, targetY, .86));
-    bounce(letter, 60 + i * 122, i);
-    x = targetX;
-    y = targetY;
-  });
-  frames.push(point(x - size, y - size, .1));
-  const jump = effect(star, frames, { duration: (frames.length - 1) * 61 });
-  jump.onfinish = () => {
-    star.remove();
-    if (hero.getBoundingClientRect().bottom > 0 && !document.querySelector('#home').hidden) toss(x, y, 10, .54);
-  };
-  jump.oncancel = () => star.remove();
+let cheerTimer;
+export function cheer() {
+  cat.classList.add('is-playing');
+  clearTimeout(cheerTimer);
+  cheerTimer = setTimeout(() => cat.classList.remove('is-playing'), 860);
+  effect(cat.querySelector('.cat-art'), [
+    { transform: 'rotate(-6deg)' }, { transform: 'rotate(1deg) scale(1.06,.92)' },
+    { transform: 'translateY(-8%) rotate(-11deg) scale(.98,1.08)' },
+    { transform: 'rotate(-2deg) scale(1.02,.98)' }, { transform: 'rotate(-6deg)' }
+  ], { duration: 690, easing: 'ease-in-out' });
 }
 
 function makeCatInteractive() {
-  let timer;
-  let lastPlay = 0;
-  let combo = 0;
-  cat.addEventListener('click', () => {
-    const now = performance.now();
-    combo = now - lastPlay < 2400 ? (combo + 1) % 3 : 0;
-    const cheer = cat.querySelector('.meow');
-    cheer.textContent = [t('Meow!', '喵！'), '1 UP!', '★ × 3'][combo];
-    cat.classList.add('is-playing');
-    clearTimeout(timer);
-    timer = setTimeout(() => cat.classList.remove('is-playing'), 1300);
-    if (lastPlay && now - lastPlay < 510) return;
-    lastPlay = now;
-    starJump();
-    effect(cat.querySelector('.cat-art'), [
-      { transform: 'rotate(-6deg)' }, { transform: 'rotate(1deg) scale(1.06,.92)' },
-      { transform: 'translateY(-8%) rotate(-11deg) scale(.98,1.08)' },
-      { transform: 'rotate(-2deg) scale(1.02,.98)' }, { transform: 'rotate(-6deg)' }
-    ], { duration: 690, easing: 'ease-in-out' });
-  });
   let frame;
   function look(x, y) {
     if (frame) cancelAnimationFrame(frame);
@@ -202,11 +160,6 @@ function makeCatInteractive() {
          clamp((event.clientY - b.y) / b.height * 1.6 - .58));
   });
   hero.addEventListener('pointerleave', () => look(0, 0));
-  letters.forEach((letter, i) => {
-    letter.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && !reduced) bounce(letter, 0, i);
-    });
-  });
 }
 
 function observeSections() {
@@ -238,9 +191,8 @@ export function initMotion() {
   control.addEventListener('click', toggleMotion);
   document.addEventListener('languagechange', labelControl);
   system.addEventListener?.('change', () => { if (!choice) setMotion(!system.matches); });
-  replay.addEventListener('click', () => {
-    if (reduced) toggleMotion();
-    playTitle();
+  replay.addEventListener('click', event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && !reduced) playTitle();
   });
   makeCatInteractive();
   observeSections();
