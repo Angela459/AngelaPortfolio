@@ -27,11 +27,12 @@
 .magic-glints use:nth-child(even) { animation-delay: -.9s; }
 @keyframes flash-gold { 50% { opacity: .32; } }
 .mage-actor {
+  --charcoal: #211a2a;
   width: 87%;
   aspect-ratio: 1;
   left: 5%;
   bottom: 12.4%;
-  filter: drop-shadow(-1.55cqw 1.15cqw 0 var(--ink));
+  filter: drop-shadow(-1.55cqw 1.15cqw 0 var(--charcoal));
   pointer-events: auto;
   clip-path: inset(0 10% 0 9% round 13%);
 }
@@ -51,7 +52,7 @@
   width: 8%;
   aspect-ratio: 1;
   translate: -50% -50%;
-  background: radial-gradient(circle, #fffbd9 3%, #fff6ac66 22%, transparent 68%);
+  background: radial-gradient(circle, #fffaff 3%, #f2cbff75 22%, transparent 68%);
 }
 .wand-light { left: 77.3%; top: 29.25%; }
 .palm-light { left: 36.1%; top: 41.4%; }
@@ -59,14 +60,14 @@
   content: "";
   position: absolute;
   inset: 7%;
-  background: var(--cream);
+  background: #fffaff;
   clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
   animation: glint 2.65s ease-in-out infinite;
 }
 .skyward .mage-actor:has(.wish.inked) :is(.greeting,.blink,.wand-light) { visibility: hidden; }
 .skyward .mage-actor:has(.wish.inked) :is(.wish,.palm-light) { opacity: 1; }
-.skyward .palm-light { box-shadow: 0 0 4cqw 2.2cqw #ffef9194; border-radius: 50%; }
-.skyward .mage-actor { filter: drop-shadow(-1.5cqw 1cqw 0 var(--ink)) drop-shadow(0 0 1.65cqw #fff6c1cc); }
+.skyward .palm-light { box-shadow: 0 0 4cqw 2.2cqw #eac0ffad; border-radius: 50%; }
+.skyward .mage-actor { filter: drop-shadow(-1.5cqw 1cqw 0 var(--charcoal)) drop-shadow(0 0 1.65cqw #f3dcffcc); }
 .skyward .star-ring { animation: spell-orbit .72s linear infinite; }
 @keyframes spell-orbit { to { stroke-dashoffset: -40; } }
 .skyward .cast-gem { scale: .72; }

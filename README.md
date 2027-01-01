@@ -69,7 +69,7 @@
 ## 文件位置
 
 - `app/img/mage/` 中的透明 WebP 角色图按场景配套使用。首页用 `hello`、`blink` 和 `wish`，旅行册用 `reader` 和 `drowse`，邮局用 `letter` 和 `thanks`，页脚用 `listen`。替换图像时保持同组人物位置一致，并检查 `journey.css` 中眼睛、法杖和掌心的定位。站外分享图是 `app/img/favicon/og-image.png`。
-- 夏雪儿以蓝紫发色、靛蓝斗篷和奶油白滚边为主。描边参照 `--ink`，金饰参照 `--gold`。星夜和极光明信片会自动给角色贴纸加浅色纸边。替换角色图后，同步更新 `index.html` 里所有角色图的 `?v=` 版本号，避免眨眼时闪回旧配色。
+- 夏雪儿的头发用鲜紫色（参照 `#9930F8`），黑斗篷配奶白色宽滚边和紫色细线。法杖和掌心发出淡紫白光。星夜和极光明信片会自动给角色贴纸加浅色纸边。替换角色图后，同步更新 `index.html` 里所有角色图的 `?v=` 版本号，避免眨眼时闪回旧配色。
 - `app/js/journey.js` 处理书页和路线，`flight.js` 处理选站，`spells.js` 处理星星与符文，`motion.js` 处理角色动作和动效偏好。
 - `app/js/custom.js` 处理导航，`gallery-init.js` 处理画廊，`i18n.js` 处理语言。`play.js`、`machine.js`、`kinetics.js`、`postcard.js` 分别处理收藏、扭蛋、物理和明信片。更新模块的缓存版本时同步修改 HTML 中的预加载链接和脚本中的导入地址。
 - `app/css/` 存放页面样式，`app/img/stickers/` 存放贴纸，`app/fonts/snowelle/` 包含本地字体和 OFL 许可。
