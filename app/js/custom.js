@@ -1,7 +1,8 @@
-import { initPlay } from './play.js?v=star1';
+import { initJourney } from './journey.js?v=tome1';
+import { initPlay } from './play.js?v=tome1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
-import { effect, initMotion, scrollBehavior } from './motion.js?v=star1';
-import { mountGallery } from './gallery-init.js?v=star1';
+import { effect, initMotion, scrollBehavior } from './motion.js?v=tome1';
+import { mountGallery } from './gallery-init.js?v=tome1';
 
 const home = document.querySelector('#home');
 const detail = document.querySelector('#detail');
@@ -19,7 +20,22 @@ let filter = 'all';
 let notice;
 let activeLink;
 
+// The link is the single source of truth for the stable public project ID.
+for (const card of cards) {
+  card.dataset.slug = new URL(card.href).searchParams.get('project');
+}
+for (const btn of buttons) {
+  const group = btn.dataset.filter;
+  const count = group === 'all' ? cards.length : cards.filter(card => card.dataset.category === group).length;
+  btn.querySelector('sup').textContent = count;
+  btn.hidden = !count && group !== 'all';
+}
+document.querySelector('.empty-shelf').hidden = cards.length !== 0;
+document.querySelector('.project-turn').hidden = cards.length < 2;
+document.querySelector('.views').hidden = !cards.length;
+
 function findProject(key) {
+  if (!key) return;
   return cards.find(card => [card.dataset.slug, card.dataset.project].includes(key));
 }
 
@@ -35,7 +51,10 @@ function adjacent(offset) {
 }
 
 function updateLinks() {
-  cards.forEach(card => card.href = projectLink(card));
+  for (const card of cards) {
+    card.href = projectLink(card);
+    card.closest('.entry').querySelector('.scene-link').href = card.href;
+  }
   if (current) {
     next.href = projectLink(adjacent(1));
     previous.href = projectLink(adjacent(-1));
@@ -67,18 +86,21 @@ function updateHeader() {
 }
 
 function applyFilter(name, animate = false) {
+  if (!buttons.some(btn => !btn.hidden && btn.dataset.filter === name)) name = 'all';
   filter = name;
   buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === name)));
   let i = 0;
   for (const card of cards) {
     card.hidden = name !== 'all' && name !== card.dataset.category;
-    if (card.hidden || !animate) continue;
+    card.closest('.entry').hidden = card.hidden;
+    if (card.hidden || !animate || journey.reading()) continue;
     effect(card, [
       { transform: 'translateY(20px) rotate(-4deg) scale(.83)', opacity: .2 },
       { transform: 'translateY(-6px) rotate(1deg) scale(1.03)', opacity: 1, offset: .7 },
       { transform: 'none' }
-    ], { delay: i++ * 43, duration: 400, easing: 'ease-out', fill: 'backwards' });
+    ], { delay: Math.min(7, i++) * 43, duration: 400, easing: 'ease-out', fill: 'backwards' });
   }
+  journey.refresh();
 }
 
 function remember(focus) {
@@ -102,29 +124,46 @@ function render(card, stickerOrigin) {
   detail.hidden = !current;
   document.body.classList.toggle('in-project', !!current);
   if (current) {
-    const template = document.getElementById('content-' + current.dataset.slug);
+    const template = current.closest('.entry').querySelector('template');
     const fragment = template.content.cloneNode(true);
     translate(fragment);
     detail.style.setProperty('--accent', getComputedStyle(current).getPropertyValue('--accent'));
-    const shots = fragment.querySelector('.project-shots');
+    let shots = fragment.querySelector('.project-shots');
+    if (!shots) {
+      shots = document.createElement('span');
+      shots.className = 'project-shots';
+    }
     shots.remove();
-    story.append(fragment.querySelector('.project-story'));
+    if (!shots.querySelector('img')) {
+      const cover = current.querySelector('.cover > img:not(.token)').cloneNode();
+      cover.alt = current.querySelector('h3').textContent;
+      shots.append(cover);
+    }
+    const heading = document.createElement('h1');
+    heading.tabIndex = -1;
+    heading.translate = false;
+    heading.textContent = current.querySelector('h3').textContent;
+    const body = fragment.querySelector('.project-story');
+    body.prepend(heading);
+    story.append(body);
     extras.append(fragment);
     disposeGallery = mountGallery(shots);
 
-    const jump = document.createElement('a');
-    jump.className = 'button jump-video';
-    jump.href = '#video';
-    jump.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>' +
-      '<span data-zh="看演示">Watch demo</span>';
-    translate(jump);
-    jump.addEventListener('click', event => {
-      if (!regularClick(event)) return;
-      event.preventDefault();
-      extras.querySelector('video').focus({ preventScroll: true });
-      extras.querySelector('#video').scrollIntoView({ behavior: scrollBehavior() });
-    });
-    story.querySelector('.project-story').append(jump);
+    if (extras.querySelector('#video video')) {
+      const jump = document.createElement('a');
+      jump.className = 'button jump-video';
+      jump.href = '#video';
+      jump.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>' +
+        '<span data-zh="看演示">Watch demo</span>';
+      translate(jump);
+      jump.addEventListener('click', event => {
+        if (!regularClick(event)) return;
+        event.preventDefault();
+        extras.querySelector('video').focus({ preventScroll: true });
+        extras.querySelector('#video').scrollIntoView({ behavior: scrollBehavior() });
+      });
+      story.querySelector('.project-story').append(jump);
+    }
 
     effect(story, [
       { opacity: 0, transform: 'translateY(25px)' }, { opacity: 1, transform: 'none' }
@@ -134,6 +173,8 @@ function render(card, stickerOrigin) {
       { opacity: 1, transform: 'rotate(1deg) scale(1.015)', offset: .74 },
       { transform: 'none' }
     ], { duration: 500, easing: 'ease-out' });
+  } else {
+    journey.refresh();
   }
   updateLinks();
   updateHeader();
@@ -198,6 +239,7 @@ function restore(initial = false) {
   } else if (!initial || card) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+  if (!card) journey.refresh();
   updateHeader();
 }
 
@@ -217,6 +259,7 @@ async function copy(text, success) {
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 initLanguage();
+const journey = initJourney(cards, openProject);
 const play = initPlay(cards, openProject);
 restore(true);
 initMotion();
@@ -240,8 +283,8 @@ for (const link of [...cards, previous, next]) {
     if (!regularClick(event)) return;
     event.preventDefault();
     const project = link === previous ? adjacent(-1) : link === next ? adjacent(1) : link;
-    const badge = link.querySelector('.token');
-    openProject(project, true, badge?.getBoundingClientRect());
+    const badge = !current && journey.reading() ? project.closest('.entry').querySelector('.cutout') : link.querySelector('.token');
+    if (project) openProject(project, true, badge?.getBoundingClientRect());
   });
 }
 

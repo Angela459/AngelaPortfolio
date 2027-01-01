@@ -1,5 +1,5 @@
 import { t } from './i18n.js?v=pop1';
-import { effect, motionEnabled } from './motion.js?v=star1';
+import { effect, motionEnabled } from './motion.js?v=tome1';
 
 const gallery = document.querySelector('.gallery');
 const screen = gallery.querySelector('.screen');
@@ -28,6 +28,8 @@ export function mountGallery(shots) {
   const slides = [...shots.querySelectorAll('img')];
   const boards = [...document.querySelectorAll('.board img')];
   const portrait = slides[0].height > slides[0].width;
+  const single = slides.length < 2;
+  gallery.classList.toggle('single', single);
   const auto = document.createElement('button');
   auto.type = 'button';
   auto.className = 'icon-button slideshow';
@@ -41,7 +43,7 @@ export function mountGallery(shots) {
   let collection = slides;
   let zoomed = false;
   let visible = false;
-  let playing = motionEnabled();
+  let playing = !single && motionEnabled();
   let timer;
   let dragging;
   let moved = false;
@@ -72,7 +74,7 @@ export function mountGallery(shots) {
   }
 
   function setPlaying(enabled) {
-    playing = enabled;
+    playing = !single && enabled;
     labels();
     clock();
   }
@@ -133,6 +135,7 @@ export function mountGallery(shots) {
   function show(index, manual = true) {
     if (manual) setPlaying(false);
     const direction = index >= active ? 1 : -1;
+    viewer.classList.toggle('single', collection.length === 1);
     active = wrap(index, collection.length);
     const source = collection[active];
     if (collection === slides) presentSlide(active, direction);

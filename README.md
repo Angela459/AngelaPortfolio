@@ -1,38 +1,73 @@
 # Snowelle
 
-[中文作品集](https://snowelleportfolio.github.io/?lang=zh) · [English portfolio](https://snowelleportfolio.github.io/?lang=en)
+[中文作品集](https://snowelleportfolio.github.io/?lang=zh) · [English portfolio](https://snowelleportfolio.github.io/?lang=en) · [作品旅行册](https://snowelleportfolio.github.io/?lang=zh#works)
 
-网站由 HTML、CSS、原生 JavaScript 和 SVG 构成。首页的雪猫和字效可以互动，右上角的暂停按钮可以停止装饰动画和图片轮播。
+## 新增、删除和排序作品
+
+所有作品都在 [index.html](index.html) 的 `.project-grid` 内。一个 `<article class="entry">` 到对应的 `</article>` 是一件完整作品。
+
+- **新增**　复制一个区块，或使用下面的最小示例。把 `href="?project=my-project"` 改成唯一、稳定的短名，填写标题、分类、中英文文案和素材路径。如果复制了旧项目，请移除新副本的 `data-project`，这个字段是原项目的历史网址别名。
+- **删除**　移除该作品的整个区块。收藏和明信片会忽略已移除的作品。原网址会回到首页。
+- **排序**　移动整个区块，保持链接里的短名不变。序号、上一件和下一件、分类计数、星轨、扭蛋池和收藏总数都会重算。无需修改首页字母或脚本。
+
+短名使用小写英文、数字与连字符。建议定好后保留，因为分享链接、明信片和收藏进度都用它识别作品。保留原作品的 `data-project` 可继续支持过去分享的链接。角色与星星贴纸使用独立的标识，不占用项目短名。
+
+### 最小示例
+
+把封面放到仓库里，再把下面的路径和尺寸换成自己的。只有封面也能发布。没有设置独立贴纸、书页截图或视频时，旅行册会使用封面，自动隐藏不适用的按钮。
+
+```html
+<article class="entry">
+  <a class="project-card sky" data-category="games" href="?project=my-project" style="--lean:-3deg">
+    <div class="cover">
+      <span class="sticker" aria-hidden="true"></span>
+      <img src="app/img/works/my-project/cover.jpg" width="1024" height="1400" alt="" loading="lazy">
+      <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+    </div>
+    <h3 translate="no">My Project</h3>
+    <p class="kind"><span data-zh="叙事游戏">Narrative game</span><span aria-hidden="true"> · </span>2026</p>
+    <p class="teaser" data-zh="你会把这封信交给谁？">Who gets the letter?</p>
+  </a>
+  <template>
+    <div class="project-story">
+      <p data-zh="这里写项目背景和你负责的工作。">Describe the project and your contribution.</p>
+    </div>
+  </template>
+</article>
+```
+
+### 给书页添加细节
+
+| 想修改的地方 | 修改方式 |
+| --- | --- |
+| 分类 | `data-category` 可选 `games`、`vr`、`apps`。空分类自动隐藏。添加其他分类时，在 `.filters` 中加一个同名 `data-filter` 按钮。 |
+| 主题色 | `project-card` 后的颜色类可选 `sky`、`peach`、`grape`、`melon`、`lime`、`honey`、`pink`、`sea`。 |
+| 立体书纸景 | 在作品链接上选填 `data-scene`。可以复用 `sail`、`deck`、`beat`、`sun`、`eclipse`、`garden`、`orbit`、`airmail`，也可省略。 |
+| 贴纸 | 在封面容器里添加 `<img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/ship.svg">`，替换成你的方形透明插图。 |
+| 截图 | 参照已有作品，在该区块的 `template` 内加入 `span.project-shots`。每张图填写原始宽高和双语替代文字。书页横图单张显示，竖图最多展示三张。 |
+| 预览顺序 | 作品链接上可写 `data-preview="2"` 或 `data-preview="1,4,3"`，数字从 1 开始。未列出的截图会按原顺序跟上，详情页画廊的顺序不变。 |
+| 视频和展板 | 参考已有模板的 `section.watch`、`section.boards`。没有对应素材时移除整段。视频放到 `app/videos/` 并通过 Git LFS 提交。 |
+| 双语 | 英文写在文本节点里，对应中文写在同一元素的 `data-zh`、`data-zh-alt` 或 `data-zh-aria-label` 里。 |
 
 ## 互动玩法
 
-- 首页的八个字母分别对应八件作品。拖动星星瞄准，松开发射，也可以直接点字母。聚焦星星后，用左右方向键选择，回车发射，Esc 取消。
-- 点击雪猫可随机揭晓一件作品。扭蛋机支持顺时针转动猫爪或点击启动。作品墙的扭蛋只抽取当前分类，两种随机入口都优先选择还没有收集的作品。
-- 直接打开详情同样可以收集贴纸。点击详情页的贴纸或首页的「明信片」进入贴纸邮局。点选或拖入贴纸，写好留言，生成明信片后可下载 1800 × 1200 的 PNG。集齐八枚即可使用极光背景。
-- 画布获得焦点后，可按空格切换贴纸，方向键移动，加减号缩放，R 旋转，Delete 移除。贴纸进度和构图保存在当前浏览器，留言只存在当前页面，图片在本机生成。
+- **施法**　拖动第一屏的星星，瞄准任意字母后松手。点击字母可直接施法，点击夏雪儿随机施法。星星获得焦点后可用左右键瞄准、回车发射、Esc 取消。法术只影响视觉和旅途中的符文，作品始终可以直接浏览。
+- **旅行册**　随滚动打开立体书。点击夏雪儿飞到下一站，上下拖她选择目的地，松手出发。也可用上下方向键、Home、End 选择，回车确认，Esc 取消。路线跟随当前分类。切到「速览」可改为紧凑的封面网格。
+- **翻页与贴纸**　点击「翻一张」或横向滑动截图，点图片或标题打开详情。点按或拖走贴纸即可收藏，打开作品详情也会自动收藏。扭蛋机会优先抽未收集的作品，旅行册里的扭蛋只从当前分类里抽。
+- **明信片**　点已收集的贴纸或进入贴纸邮局即可制作。集齐当前全部作品的贴纸后可用极光背景。画布获得焦点后按空格切换贴纸，方向键移动，加减号缩放，R 旋转，Delete 移除。图片在本机生成，可下载 1800 × 1200 PNG。
+- **偏好**　语言、动效、当前法术、浏览模式、收藏和贴纸布局保存在当前浏览器，明信片留言仅留在当前页面。页面跟随系统的减少动态效果偏好，也可以用右上角按钮暂停动效。
 
-## 本地预览
+## 本地预览与发布
 
-在仓库根目录执行以下命令，然后打开 [本地首页](http://127.0.0.1:8000/)。
+在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，打开 [本地首页](http://127.0.0.1:8000/)。预览无需安装前端依赖。若本地视频只有 LFS 指针，运行 `git lfs pull` 获取原件。
 
-```powershell
-python -m http.server 8000 --bind 127.0.0.1
-```
+`npm test` 检查项目链接、双语资料、发布资源、星星轨迹和扭蛋规则。向 `main` 推送后，[GitHub Actions](https://github.com/SnowellePortfolio/snowelleportfolio.github.io/actions) 自动生成书页预览、详情图片和视频，再发布到 GitHub Pages。原件不会被改写。
 
-浏览页面无需安装前端依赖。视频原件存储在 Git LFS 中。如果本地只有指针文件，运行 `git lfs pull` 后即可播放。
+本地构建需要 Node.js、Git LFS、FFmpeg 和 FFprobe。先把新素材加入 Git，确保 `_site` 目录尚不存在，然后运行 `npm run build`。
 
-## 修改内容
+## 文件位置
 
-- `index.html` 包含作品封面和每个项目的详情模板。英文直接写在文本节点中，中文放在对应的 `data-zh`、`data-zh-alt` 和 `data-zh-aria-label` 属性中。
-- 新链接读取封面的 `data-slug`，旧链接读取 `data-project`。保留后者可以让早前分享出去的网址继续使用。
-- `app/css/main.css` 控制首页、作品墙和动效，`app/css/project-styles.css` 控制详情页和画廊。
-- `app/js/` 中的 custom、gallery-init、motion 和 i18n 分别负责导航、画廊、动画和语言。修改模块的缓存版本时，同时更新 HTML 中的预加载地址和 JavaScript 中的导入地址。
-- `app/css/play.css` 控制互动界面。play 连接首页和收藏，kinetics 处理星星轨迹与碰撞，machine 控制扭蛋机，postcard 绘制和导出明信片。
-- `app/img/stickers/` 存放贴纸插图。调整作品顺序时，请同步更新字母按钮的标签、作品卡内的贴纸，以及 `app/js/play.js` 中的双语短介绍。
-- `app/fonts/snowelle/` 包含本地字体和对应的 OFL 许可。ZCOOL KuaiLe 只包含标题用字，其他汉字会回退到系统字体。
-
-## 检查与发布
-
-在本地运行 `npm test` 可检查旧项目链接、双语内容、资源路径、贴纸配对、星星轨迹、抽取规则和扭蛋碰撞。推送至 `main` 后，[GitHub Actions](https://github.com/SnowellePortfolio/snowelleportfolio.github.io/actions) 会先运行检查，再将图片转换为 WebP、处理视频、部署到 GitHub Pages。原始媒体不会被改写。
-
-如需在本地生成发布文件，先安装 Git LFS、FFmpeg 和 FFprobe，确保 `_site` 目录尚不存在，然后运行 `npm run build`。
+- `app/img/mage/` 存放 SnowelleModel 渲染帧图集和 MyDesktopPet 角色与符文素材。待机、挥手、鞠躬图集每行 6 帧，每帧 640 × 640。建模文件和桌宠程序无需发布。
+- `app/js/journey.js` 处理书页和路线，`flight.js` 处理选站，`spells.js` 处理星星与符文，`motion.js` 处理角色动作和动效偏好。
+- `app/js/custom.js` 处理导航，`gallery-init.js` 处理画廊，`i18n.js` 处理语言。`play.js`、`machine.js`、`kinetics.js`、`postcard.js` 分别处理收藏、扭蛋、物理和明信片。更新模块的缓存版本时同步修改 HTML 中的预加载链接和脚本中的导入地址。
+- `app/css/` 存放页面样式，`app/img/stickers/` 存放贴纸，`app/fonts/snowelle/` 包含本地字体和 OFL 许可。

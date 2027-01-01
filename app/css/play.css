@@ -1,4 +1,4 @@
-/* Eight letters, eight souvenirs. The trajectory is drawn in stage coordinates. */
+/* Each letter holds a spell. The trajectory is drawn in stage coordinates. */
 #word [data-letter] {
   font: inherit;
   letter-spacing: inherit;
@@ -28,7 +28,7 @@
 }
 [data-letter="S"] .pin, [data-letter="l"] .pin { top: 8%; }
 [data-letter]:nth-of-type(even) .pin { right: -.9cqw; }
-[data-letter].won .pin { opacity: 1; transform: rotate(12deg); }
+[data-letter][aria-pressed=true] .pin { opacity: 1; transform: rotate(12deg); }
 [data-letter].target .pin { opacity: 1; transform: translateY(-19%) rotate(-14deg) scale(1.3); }
 
 #comet {
@@ -108,11 +108,12 @@
   pointer-events: none;
   animation: tag-in .23s var(--spring);
 }
-.target-name img { width: 2em; }
+.target-name .rune { width: 2em; }
 @keyframes tag-in { from { scale: .89; opacity: 0; } }
 .firing .target-name { display: none; }
 
 .actions { gap: 2.45cqw; }
+.actions .button { transition: transform .28s var(--spring); }
 .actions .button { padding: .92em 1.36em; }
 .actions button { position: relative; min-height: 44px; gap: .34em; white-space: nowrap; }
 .actions button .icon { width: 1.48em; height: 1.48em; }
@@ -151,8 +152,6 @@
   .hand-note svg { transform: scaleX(-1); margin: 0 auto .2em 9%; width: 8cqw; }
   .hand-note span { background: var(--cream); border-radius: .74em; box-shadow: 0 2px var(--ink); padding: .28em .5em; text-align: center; text-wrap: balance; }
   .hand-note:lang(en) span { max-width: 23cqw; }
-  .rays .sound, .rays .twinkle:nth-of-type(2) { display: none; }
-  .mascot .meow { left: 16%; }
   .pin { width: 6.2cqw; }
   .target-name { font-size: 14px; }
   .dots { stroke-dasharray: 1 10; }
@@ -204,8 +203,6 @@
 .skyward #comet:focus-visible, .skyward #word button:focus-visible { outline-color: var(--cream); }
 .skyward .stage.aiming .pin { opacity: 1; transform: rotate(8deg); }
 .skyward .stage.aiming .target .pin { transform: translateY(-15%) rotate(-9deg) scale(1.2); }
-.skyward .mascot .meow { background: #fff6b1; }
-.skyward .mascot .meow::after { background: #fff6b1; }
 @media (max-width: 720px) {
   .sky-clouds { bottom: -8%; height: 18%; }
 }
@@ -261,8 +258,8 @@
 .mail-heading { font-size: 1.2em; }
 .mail-heading small { font-size: .65em; }
 .make-one { text-decoration: underline; text-underline-offset: .24em; }
-.stamp-rail { flex: 1; display: flex; max-width: 54%; min-width: 0; }
-.slot { width: 12.5%; filter: grayscale(1); opacity: .24; transform: rotate(7deg); transition: transform .3s var(--spring); }
+.stamp-rail { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11.2%,3.6em),1fr)); justify-items: center; max-width: 54%; min-width: 0; }
+.slot { width: min(100%,3.8em); aspect-ratio: 1; object-fit: contain; filter: grayscale(1); opacity: .24; transform: rotate(7deg); transition: transform .3s var(--spring); }
 .slot:nth-child(odd) { transform: rotate(-10deg); }
 .slot.won { filter: none; opacity: 1; }
 .my-stamp { position: relative; z-index: 2; white-space: nowrap; gap: .55em; }
@@ -617,7 +614,7 @@ html:has(.play-room[open]) { overflow: hidden; }
 .palette { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; }
 .palette button { position: relative; width: 100%; aspect-ratio: 1; padding: 1px; border-radius: .72em; background: #ffe8c3; }
 .palette button.locked { background: #ece8e2; }
-.palette img { width: 100%; transition: transform .32s var(--spring); }
+.palette img { width: 100%; aspect-ratio: 1; object-fit: contain; transition: transform .32s var(--spring); }
 .locked img { opacity: .46; filter: saturate(.5); }
 .palette .icon { position: absolute; bottom: 2%; right: 1%; width: 1.19em; height: 1.19em; padding: .16em; background: var(--ink); color: var(--cream); border-radius: .42em; }
 .post-help { font: 480 15px/1.42 var(--text); color: #554e66; }

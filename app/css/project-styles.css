@@ -77,14 +77,14 @@
   cursor: zoom-in;
   padding: clamp(10px,1.32vw,24px);
 }
-.waiting-cat {
+.waiting-gem {
   display: none;
   position: absolute;
   inset: 0;
   margin: auto;
   width: 20%;
 }
-.screen[aria-busy]:not(:has(.central)) .waiting-cat {
+.screen[aria-busy]:not(:has(.central)) .waiting-gem {
   display: block;
   animation: hello 1.5s ease-in-out infinite;
 }
@@ -346,3 +346,5 @@ html:has(#viewer[open]) { overflow: hidden; }
   .next-project { max-width: 62%; }
   .next-project b { font-size: 20px; }
 }
+
+.gallery.single .gallery-controls, #viewer.single > :is(.prev,.next) { display: none; }

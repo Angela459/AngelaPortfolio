@@ -1,5 +1,5 @@
-import { motionEnabled } from './motion.js?v=star1';
-import { clamp } from './kinetics.js?v=star1';
+import { motionEnabled } from './motion.js?v=tome1';
+import { clamp } from './kinetics.js?v=tome1';
 import { preference, t } from './i18n.js?v=pop1';
 
 const scenes = {
@@ -135,7 +135,7 @@ export function paintScene(ctx, scene) {
     star(x, y, r, paper);
   }
 
-  // Hand-stamped masthead and a perforated paw stamp.
+  // Hand-stamped masthead and a perforated star stamp.
   ctx.save();
   ctx.translate(69, 165);
   ctx.rotate(-.096);
@@ -161,8 +161,9 @@ export function paintScene(ctx, scene) {
     dot(71, i, 7, paper);
   }
   box(-59, -70, 118, 140, night ? '#8471ea' : '#ff705f');
-  path('M-27 5Q-9-21-1-18Q12-20 29 6Q47 38 1 33Q-41 39-27 5', paper);
-  for (const [x, y] of [[-33, -23], [0, -40], [33, -23]]) dot(x, y, 12, paper);
+  path('M0-54Q6-21 45-8Q9 3 0 36Q-9 3-45-8Q-6-21 0-54Z', sun, paper, 5);
+  path('M0-33 18-8 0 17-18-8Z', '#b682ff', ink, 3);
+  path('M-1-26-11-10-1-13Z', paper);
   path('M-37 51H37', null, paper, 5);
   ctx.rotate(-.32);
   ctx.globalAlpha = .74;
@@ -205,8 +206,8 @@ export function makePostcard(root, items, seen, visit) {
   const tools = [...root.querySelectorAll('[data-edit]')];
   const buttons = new Map();
   const free = [
-    { id: 'cat', badge: document.querySelector('.my-stamp img').cloneNode(), name: ['Snow cat', '雪猫'] },
-    { id: 'star', badge: document.querySelector('#comet img'), name: ['Lucky star', '幸运星'] }
+    { id: '@mage', badge: document.querySelector('.my-stamp img').cloneNode(), name: ['Snowelle', '夏雪儿'] },
+    { id: '@star', badge: document.querySelector('#comet img'), name: ['Lucky star', '幸运星'] }
   ];
   const art = new Map([...free, ...items].map(item => [item.id, item]));
   const available = id => art.has(id) && (art.get(id).name || seen.has(art.get(id)));
@@ -219,13 +220,13 @@ export function makePostcard(root, items, seen, visit) {
   };
   let scene = 'day';
   let layers = [
-    { id: 'cat', x: 278, y: 462, size: 310, angle: -10 },
-    { id: 'star', x: 918, y: 268, size: 186, angle: 11 }
+    { id: '@mage', x: 278, y: 462, size: 310, angle: -10 },
+    { id: '@star', x: 918, y: 268, size: 186, angle: 11 }
   ];
   let selected, drag, pop, frame, custom = false;
   let ready = false;
   let opened = false;
-  const unlocked = () => seen.size === items.length;
+  const unlocked = () => items.length > 0 && seen.size === items.length;
   const tell = (en, zh) => notice.textContent = t(en, zh);
 
   function fit(s) {
@@ -238,16 +239,19 @@ export function makePostcard(root, items, seen, visit) {
   }
 
   function state() {
-    return JSON.stringify({ scene, layers });
+    return JSON.stringify({ version: 2, scene, layers });
   }
 
   function restore(json) {
     const stored = JSON.parse(json);
     if (!stored || !Array.isArray(stored.layers)) return;
     if (Object.hasOwn(scenes, stored.scene) && (stored.scene !== 'aurora' || unlocked())) scene = stored.scene;
-    layers = stored.layers.slice(0, placements.length).filter(s =>
-      s && available(s.id) && [s.x, s.y, s.size, s.angle].every(Number.isFinite)
-    ).map(({ id, x, y, size, angle }) => fit({ id, x, y, size, angle }));
+    // Keep pre-spellbook drafts while leaving all project names available.
+    const previous = new Map([['cat', '@mage'], ['star', '@star'], ['mage', '@mage']]);
+    layers = stored.layers.slice(0, placements.length)
+      .map(s => !stored.version && previous.has(s?.id) ? { ...s, id: previous.get(s.id) } : s)
+      .filter(s => s && available(s.id) && [s.x, s.y, s.size, s.angle].every(Number.isFinite))
+      .map(({ id, x, y, size, angle }) => fit({ id, x, y, size, angle }));
   }
 
   try { restore(preference(draftKey)); } catch { /* Ignore incomplete drafts. */ }
@@ -600,10 +604,12 @@ export function makePostcard(root, items, seen, visit) {
   function open(item) {
     opened = true;
     notice.textContent = '';
+    find('[data-paper="aurora"]').hidden = !items.length;
     if (!custom) input.value = t('Wish you were here!', '今天也要开心呀！');
     help.textContent = unlocked()
       ? t('Aurora unlocked! Tap a sticker or drag it onto the postcard.', '极光已解锁！轻点贴纸，或直接把它拖上明信片。')
-      : t('Tap or drag a sticker onto the card. Open all eight projects to unlock Aurora.', '点一下贴纸，或把它拖到明信片上。集齐八件作品的贴纸解锁极光。');
+      : !items.length ? t('Tap a sticker or drag it onto the postcard.', '轻点贴纸，或直接把它拖上明信片。')
+      : t('Tap or drag a sticker onto the card. Collect every project sticker to unlock Aurora.', '点一下贴纸，或把它拖到明信片上。集齐作品贴纸可解锁极光。');
     for (const [part, btn] of buttons) {
       const locked = !available(part.id);
       btn.classList.toggle('locked', locked);

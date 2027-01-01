@@ -34,6 +34,7 @@ export function pickProject(pool, seen, previous, random = Math.random) {
 export const ballRadius = 32;
 
 export function seedBalls(ids) {
+  if (!ids.length) return [];
   return Array.from({ length: 12 }, (_, i) => {
     const row = Math.floor(i / 4);
     const col = i % 4;
@@ -44,6 +45,13 @@ export function seedBalls(ids) {
       vx: 0, vy: 0, angle: (i * 137.5 + 17) % 360 - 180, spin: 0
     };
   });
+}
+
+// Twelve visible shells represent a catalogue of any length.
+export function reserveCapsule(balls, winner, random = Math.random) {
+  const slot = balls.find(ball => ball.id === winner) || balls[Math.floor(random() * balls.length)];
+  if (slot) slot.id = winner;
+  return slot;
 }
 
 function walls(ball) {

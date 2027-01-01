@@ -5,36 +5,52 @@ import { posix } from 'node:path';
 import test from 'node:test';
 
 const html = readFileSync('index.html', 'utf8');
-const cards = [...html.matchAll(/<a [^>]*data-project="([^"]+)"[^>]*data-slug="([^"]+)"[^>]*>/g)];
-const projects = new Map([...html.matchAll(/<template id="content-([^"]+)">([\s\S]*?)<\/template>/g)]
-  .map(([, slug, content]) => [slug, content]));
+const articles = [...html.matchAll(/<article class="entry">([\s\S]*?)<\/article>/g)].map(m => m[1]);
 const assets = new Set([...html.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g)].map(match => match[1]));
+const legacy = new Map([
+  ['business-insight', 'dream-pirate'], ['kittle-panel', 'inverted-ring'],
+  ['zerobmb', 'beat-slash-block'], ['ivpn', 'wakeuprpg'],
+  ['project-5', 'vampire-survivors'], ['project-6', 'eastern-architecture'],
+  ['project-7', 'starrytimer'], ['project-8', 'wemai']
+]);
 
-test('each cover has a project and preserves shared links from the old site', () => {
-  const legacy = new Map([
-    ['business-insight', 'dream-pirate'], ['kittle-panel', 'inverted-ring'],
-    ['zerobmb', 'beat-slash-block'], ['ivpn', 'wakeuprpg'],
-    ['project-5', 'vampire-survivors'], ['project-6', 'eastern-architecture'],
-    ['project-7', 'starrytimer'], ['project-8', 'wemai']
-  ]);
-  const links = new Map(cards.map(([, key, slug]) => [key, slug]));
-  for (const [key, slug] of legacy) assert.equal(links.get(key), slug);
-  assert.equal(links.size, cards.length);
-  assert.deepEqual(new Set(links.values()), new Set(projects.keys()));
-  for (const [tag, , slug] of cards) assert.ok(tag.includes('href="?project=' + slug + '"'), tag);
-});
-
-test('project templates include bilingual media and deferred video', () => {
-  for (const [slug, content] of projects) {
-    assert.match(content, /<p data-zh="[^"]+">[^<]+<\/p>/, slug);
-    assert.match(content, /<video controls playsinline preload="none" poster="app\/img\/video-posters\//, slug);
-    assert.ok(content.includes('src="app/videos/' + slug + '.mp4"'), slug);
-    assert.match(content, /href="https:\/\/((?:www\.)?youtube\.com|youtu\.be)\//, slug);
-    const screenshots = [...content.matchAll(/<img [^>]+>/g)];
-    assert.ok(screenshots.length > 0, slug);
-    for (const [img] of screenshots) {
+test('each article has an independent, unique link, its cover, and a bilingual story', () => {
+  const keys = new Set();
+  assert.equal([...html.matchAll(/<a class="project-card\b/g)].length, articles.length);
+  const categories = new Set([...html.matchAll(/data-filter="([^"]+)"/g)].map(m => m[1]));
+  for (const article of articles) {
+    const card = article.match(/<a class="project-card\b[^>]*>/)?.[0];
+    assert.ok(card, 'Missing project link');
+    const slug = card.match(/href="\?project=([a-z0-9-]+)"/)?.[1];
+    const alias = card.match(/data-project="([^"]+)"/)?.[1];
+    assert.ok(slug, card);
+    const scene = card.match(/data-scene="([^"]+)"/)?.[1];
+    if (scene) assert.ok(html.includes('id="paper-' + scene + '"'), scene);
+    assert.ok(categories.has(card.match(/data-category="([^"]+)"/)?.[1]), card);
+    for (const id of [slug, alias].filter(Boolean)) {
+      assert.ok(!keys.has(id), 'A project or sticker already uses ' + id);
+      keys.add(id);
+    }
+    if (legacy.has(alias)) assert.equal(legacy.get(alias), slug);
+    for (const [key, original] of legacy) {
+      if (slug === original) assert.equal(alias, key, 'Preserve the shared URL for ' + slug);
+    }
+    assert.match(article, /<div class="cover">[\s\S]*?class="sticker"[\s\S]*?<img src="app\/img\//, slug);
+    assert.match(article, /<h3 translate="no">[^<]+<\/h3>/, slug);
+    assert.match(article, /class="kind"/, slug);
+    if (article.includes('class="teaser"')) assert.match(article, /class="teaser" data-zh="[^"]+">[^<]+<\/p>/);
+    const story = article.match(/<template>([\s\S]+?)<\/template>/)?.[1];
+    assert.ok(story, slug);
+    assert.match(story, /class="project-story"/, slug);
+    assert.match(story, /<p data-zh="[^"]+">[^<]+<\/p>/, slug);
+    for (const [img] of story.matchAll(/<img [^>]+>/g)) {
       assert.match(img, / alt="[^"]+" data-zh-alt="[^"]+"/, img);
-      assert.ok(img.includes('src="app/img/works/' + slug + '/'), img);
+      assert.match(img, /width="\d+" height="\d+"/, img);
+    }
+    if (story.includes('<video')) {
+      assert.match(story, /<video controls playsinline preload="none" poster="app\/img\//, slug);
+      assert.match(story, /id="video"/, slug);
+      assert.match(story, /src="app\/videos\/[^"]+\.mp4"/, slug);
     }
   }
 });
@@ -67,19 +83,22 @@ test('the static build can find every module, image, font and icon', () => {
 const physics = await import('data:text/javascript;base64,' +
   readFileSync('app/js/kinetics.js').toString('base64'));
 
-test('each letter and its collectible correspond to the right project, including repeated letters', () => {
-  const letters = [...html.matchAll(/data-letter="(.)" aria-label="(.) · ([^"]+)"/g)];
-  const titles = [...html.matchAll(/<h3 translate="no">([^<]+)<\/h3>/g)].map(m => m[1]);
-  const stickers = [...html.matchAll(/<img class="token"[^>]*src="([^"]+)"/g)].map(m => m[1]);
+test('the wordmark and the mage work independently from the project catalogue', () => {
+  const letters = [...html.matchAll(/data-letter="(.)" aria-label="(.)"/g)];
   assert.equal(letters.map(m => m[1]).join(''), 'Snowelle');
-  assert.equal(letters.length, cards.length);
-  assert.deepEqual(letters.map(m => m[3]), titles);
   for (const [, letter, label] of letters) assert.equal(letter, label);
-  assert.equal(stickers.length, cards.length);
-  assert.equal(new Set(stickers).size, cards.length);
-  for (const file of [...stickers, 'app/img/stickers/cat.svg', 'app/img/stickers/star.svg']) {
-    assert.ok(assets.has(file), file);
-    assert.match(readFileSync(file, 'utf8'), /viewBox="0 0 160 160"/);
+  const spells = readFileSync('app/js/spells.js', 'utf8');
+  assert.doesNotMatch(spells, /project-card|data-project|openTicket|pickProject/);
+  assert.doesNotMatch(readFileSync('app/js/play.js', 'utf8'), /data-letter|\/ 08'|['"]\/8['"]/);
+  assert.doesNotMatch(html, /app\/img\/stickers\/cat\.svg|class="kitten"|集齐八件作品|all eight projects/i);
+  for (const name of ['idle.webp', 'wave.webp', 'bow.webp', 'snowelle.webp', 'traveler.png', 'doze.png']) {
+    assert.ok(assets.has('app/img/mage/' + name), name);
+  }
+  assert.ok(assets.has('app/img/stickers/star.svg'));
+  for (const file of assets) {
+    if (/^app\/img\/stickers\/.*\.svg$/.test(file)) {
+      assert.match(readFileSync(file, 'utf8'), /viewBox="0 0 \d+ \d+"/, file);
+    }
   }
 });
 
@@ -98,27 +117,37 @@ test('star trajectories start at the release point and land on the nearest lette
   }
 });
 
-test('the capsule machine prefers uncollected projects and stays in the chosen category', () => {
-  const vr = cards.filter(([tag]) => tag.includes('data-category="vr"'));
-  assert.equal(vr.length, 2);
-  const seen = new Set();
-  let last;
-  for (const pool of [vr, cards]) {
-    while (pool.some(card => !seen.has(card))) {
-      last = physics.pickProject(pool, seen, last, () => .9);
-      assert.ok(pool.includes(last) && !seen.has(last));
-      seen.add(last);
+test('a filtered capsule pool can be empty, a singleton or larger than the chamber', () => {
+  for (const count of [0, 1, 3, 9, 12, 14, 21, 57]) {
+    const cards = Array.from({ length: count }, (_, id) => ({ id }));
+    const subset = cards.filter(card => card.id % 3 === 0);
+    const seen = new Set();
+    let last;
+    for (const pool of [subset, cards]) {
+      while (pool.some(card => !seen.has(card))) {
+        last = physics.pickProject(pool, seen, last, () => .9);
+        assert.ok(pool.includes(last) && !seen.has(last));
+        seen.add(last);
+      }
+      const again = physics.pickProject(pool, seen, last, () => 0);
+      if (pool.length > 1) assert.notEqual(again, last);
+      else assert.equal(again, pool[0]);
     }
-    assert.notEqual(physics.pickProject(pool, seen, last, () => 0), last);
+    assert.equal(seen.size, count);
+    const balls = physics.seedBalls(cards);
+    assert.equal(balls.length, count === 0 ? 0 : 12);
+    for (const card of cards) {
+      const selected = physics.reserveCapsule(balls, card, () => .25);
+      assert.equal(selected.id, card);
+      assert.ok(balls.includes(selected));
+    }
   }
-  assert.equal(seen.size, cards.length);
-  assert.equal(physics.pickProject(vr, seen, vr[0]), vr[1]);
-  assert.equal(physics.pickProject([last], seen, last), last);
 });
 
 test('a turn crosses the angle boundary smoothly and every capsule stays inside the chamber', () => {
   const offset = physics.turnDelta(Math.PI - .06, -Math.PI + .08);
   assert.ok(Math.abs(offset - .14) < 1e-8);
+  const cards = [0, 1, 2, 3];
   const balls = physics.seedBalls(cards);
   assert.deepEqual(new Set(balls.map(ball => ball.id)), new Set(cards));
   balls.forEach((b, i) => { b.vx = 480 * Math.cos(i); b.vy = -340 - 36 * i; });

@@ -8,36 +8,40 @@
   <meta name="theme-color" content="#ffb114">
   <meta name="author" content="Snowelle">
   <link rel="canonical" href="https://snowelleportfolio.github.io/">
-  <link rel="icon" href="app/img/favicon/color-1/favicon.png?v=pop1" type="image/png" sizes="32x32">
-  <link rel="icon" href="app/img/favicon/color-1/icon.svg?v=pop1" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="app/img/favicon/color-1/apple-touch-icon.png?v=pop1">
-  <link rel="manifest" href="app/img/favicon/color-1/manifest.webmanifest?v=pop1">
+  <link rel="icon" href="app/img/favicon/color-1/favicon.png?v=tome1" type="image/png" sizes="32x32">
+  <link rel="icon" href="app/img/favicon/color-1/icon.svg?v=tome1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="app/img/favicon/color-1/apple-touch-icon.png?v=tome1">
+  <link rel="manifest" href="app/img/favicon/color-1/manifest.webmanifest?v=tome1">
   <meta property="og:site_name" content="Snowelle">
   <meta property="og:title" content="Snowelle | Gamer &amp; Developer">
   <meta property="og:description" content="I play games. I make them, too. Explore my games, VR experiences and mobile apps.">
   <meta property="og:url" content="https://snowelleportfolio.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=pop1">
-  <meta property="og:image:alt" content="Snowelle and a white cat with purple headphones and a gamepad">
+  <meta property="og:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=tome1">
+  <meta property="og:image:alt" content="Snowelle, a little mage riding a flying spellbook">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Snowelle | Gamer &amp; Developer">
   <meta name="twitter:description" content="I play games. I make them, too. Explore my games, VR experiences and mobile apps.">
-  <meta name="twitter:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=pop1">
+  <meta name="twitter:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=tome1">
   <link rel="preload" href="app/fonts/snowelle/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="app/css/main.css?v=pop1">
-  <link rel="stylesheet" href="app/css/project-styles.css?v=pop2">
-  <link rel="stylesheet" href="app/css/play.css?v=star1">
-  <link rel="modulepreload" href="app/js/kinetics.js?v=star1">
-  <link rel="modulepreload" href="app/js/machine.js?v=star1">
-  <link rel="modulepreload" href="app/js/postcard.js?v=star1">
-  <link rel="modulepreload" href="app/js/play.js?v=star1">
+  <link rel="stylesheet" href="app/css/main.css?v=tome1">
+  <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
+  <link rel="stylesheet" href="app/css/play.css?v=tome1">
+  <link rel="stylesheet" href="app/css/journey.css?v=tome1">
+  <link rel="modulepreload" href="app/js/spells.js?v=tome1">
+  <link rel="modulepreload" href="app/js/flight.js?v=tome1">
+  <link rel="modulepreload" href="app/js/journey.js?v=tome1">
+  <link rel="modulepreload" href="app/js/kinetics.js?v=tome1">
+  <link rel="modulepreload" href="app/js/machine.js?v=tome1">
+  <link rel="modulepreload" href="app/js/postcard.js?v=tome1">
+  <link rel="modulepreload" href="app/js/play.js?v=tome1">
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
-  <link rel="modulepreload" href="app/js/gallery-init.js?v=star1">
-  <link rel="modulepreload" href="app/js/motion.js?v=star1">
-  <script type="module" src="app/js/custom.js?v=star1"></script>
+  <link rel="modulepreload" href="app/js/gallery-init.js?v=tome1">
+  <link rel="modulepreload" href="app/js/motion.js?v=tome1">
+  <script type="module" src="app/js/custom.js?v=tome1"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -51,13 +55,116 @@
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true" width="0" height="0">
     <defs>
+    <!-- Painted pop-ups use a 200 × 140 frame. A card can reuse any one of them. -->
+    <g id="paper-sail" stroke="#28244a" stroke-width="4.8" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="117" cy="75" r="51" fill="#ffce48" stroke="#fff8ce" stroke-width="6"/>
+      <path d="M16 81 117 88 91 111 27 105Z" fill="#ff725e"/>
+      <path d="M10 80 118 88 116 94 14 87Z" fill="#fff8d7"/>
+      <path d="M21 74 76 10 61 80Z" fill="#fff9e9"/>
+      <path d="M82 33 71 81 109 83Z" fill="#70b3ff"/>
+      <path d="M74 13 42 10 59 29Z" fill="#ff636b"/>
+      <path d="M1 104Q17 95 31 107Q43 115 57 106Q78 92 99 109T140 103L131 139H9Z" fill="#46bddc"/>
+      <path d="M5 124Q21 115 36 125T63 124" stroke="#fff" fill="none"/>
+      <path d="M113 11Q124 9 131 19Q136 7 150 5M151 29Q161 26 168 35Q173 25 185 25" fill="none"/>
+    </g>
+    <g id="paper-deck" stroke="#332143" stroke-width="5" stroke-linejoin="round">
+      <g transform="translate(76 74) rotate(-31)">
+        <rect x="-43" y="-53" width="78" height="103" rx="10" fill="#fff9e4"/>
+        <path d="M-27-26C-39-40-24-44-20-36C-12-47 1-34-11-23L-20-15Z" stroke="none" fill="#ff7176"/>
+      </g>
+      <g transform="translate(123 66) rotate(13)">
+        <rect x="-42" y="-54" width="78" height="108" rx="11" fill="#a499ff"/>
+        <rect x="-34" y="-46" width="62" height="92" rx="6" fill="none" stroke="#fff7ee" stroke-width="4"/>
+        <path d="M-4-31 15-4-4 23-24-4Z" fill="#ffdf54"/>
+      </g>
+      <path d="M13 24 34 33M22 5 39 20" fill="none" stroke="#fc725d" stroke-width="9" stroke-linecap="round"/>
+      <use href="#sd-star" transform="translate(6 72) scale(1.7)" stroke="none" fill="#ffd459"/>
+    </g>
+    <g id="paper-beat" stroke="#29204e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-4 87 21 86 35 59 50 121 74 33 86 80 132 81" fill="none" stroke="white" stroke-width="15"/>
+      <path d="M-4 87 21 86 35 59 50 121 74 33 86 80 132 81" fill="none" stroke="#fc799a" stroke-width="8"/>
+      <path d="M93 27 148 6 156 63C160 83 125 91 125 71C126 62 135 56 145 58L141 30 105 44 109 76C112 95 76 103 77 83Q79 70 98 71Z" fill="#ffe453"/>
+      <path d="M39 9 58 2 46 25 62 23 25 56 36 31 25 32Z" fill="#81f4ed" stroke-width="4"/>
+      <use href="#sd-star" transform="translate(181 22) scale(1.4)" fill="#f77cab" stroke="none"/>
+    </g>
+    <g id="paper-sun" stroke="#30244b" stroke-width="4.7" stroke-linecap="round">
+      <path d="M96 19 124 3M50 29 43 10M21 62 6 55M12 97 0 105M76 19 79 6" stroke="#ff985a" stroke-width="10"/>
+      <circle cx="80" cy="82" r="52" fill="#ffda46"/>
+      <path d="M43 74Q48 66 54 70M75 64Q80 57 86 62M60 82Q69 88 72 76" stroke-width="5" fill="none"/>
+      <path d="M44 85 48 83M86 74 90 72" stroke="#ff8b70" stroke-width="8"/>
+      <path d="M115 98Q139 57 161 79Q195 77 188 114L69 134Q73 93 115 98Z" fill="#fffef2"/>
+      <use href="#sd-star" fill="#ffb245" stroke="none" transform="translate(174 24) scale(1.4)"/>
+    </g>
+    <g id="paper-eclipse" fill="#392e67">
+      <path d="M96 8C-2 1-6 130 88 121Q132 119 143 80C85 106 55 43 96 8Z" fill="#ffcd3d" stroke="#32274c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M118 41Q89 18 72 30Q83 43 81 55Q104 49 123 69Q133 40 160 37Q153 23 166 8Q137 16 118 41Z"/>
+      <path d="M16 58Q2 48-17 53Q-6 59-6 68Q10 65 17 79Q26 64 43 63Q38 54 47 46Q28 42 16 58Z"/>
+      <use href="#sd-star" transform="translate(12 22) scale(1.3)" fill="#a486ec"/>
+      <use href="#sd-star" transform="translate(192 43) scale(1.7)" fill="#ffba2c"/>
+    </g>
+    <g id="paper-garden" stroke="#3b2c48" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="109" cy="71" r="62" stroke="#ffbb92" stroke-width="6" fill="#ff7563"/>
+      <path d="M40 121V75H153V123Z" fill="#ffd484"/>
+      <path d="M50 84V116M63 84V114" fill="none" stroke="#a0413f" stroke-width="7"/>
+      <path d="M5 65Q62 74 98 29Q125 57 180 52L164 75Q90 72 30 89Z" fill="#365e77"/>
+      <path d="M11 69Q48 81 97 62Q139 65 171 57" fill="none" stroke="#7eaca3"/>
+      <path d="M69 60Q89 46 97 33M5 52 6 66M178 40 180 52M96 19 98 30" fill="none"/>
+      <g fill="#ff9cbd" stroke="#fff2ed" stroke-width="3"><path d="M22 30Q53 31 49 11Q28 4 22 30ZM-9 87Q20 80 21 107Q2 115-9 87Z"/></g>
+    </g>
+    <g id="paper-orbit" stroke="#312a60" stroke-width="5" stroke-linejoin="round">
+      <circle cx="87" cy="78" r="55" fill="#9d83ed"/>
+      <path d="M52 52Q67 31 93 34" stroke="#e4d2fe" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M30 83C-28 134 45 103 81 87Q209 25 143 44L136 32C222-3 178 67 92 103C1 144-44 136 26 69Z" fill="#f9be58"/>
+      <path d="M11 25 26 24 34 12 38 27 51 33 36 40 31 57 22 43 6 41 17 35Z" fill="#ffda5c" stroke-width="4"/>
+      <use href="#sd-star" stroke="none" fill="#ba7acd" transform="translate(171 94) scale(1.8)"/>
+    </g>
+    <g id="paper-airmail" stroke="#2b2946" stroke-width="4.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M50 87C6 51-34 124 37 116C67 113 63 54 97 65" stroke-dasharray="4 9" fill="none"/>
+      <path d="M6 10 168 37 116 63 111 111 70 70 27 57Z" fill="#fffdf0"/>
+      <path d="M6 10 116 63 111 111 73 71Z" fill="#7bb8f5"/>
+      <path d="M6 10 79 67 111 111 147 106Z" fill="#fffef5"/>
+      <path d="M81 8 138 18M146 8 164 12" stroke="#ff7667" stroke-width="8"/>
+    </g>
     <g id="sd-star"><path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/></g>
-    <g id="sd-cat">
-    <path d="M19 22Q22 11 45 28Q55 26 63 28Q89 11 88 25L88 46C110 88 8 94 14 47Z" fill="#fffbee" stroke="#1c3b4b" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M22 26L24 39L35 32ZM84 26L72 32L82 38Z" fill="#e37b65"/>
-    <g fill="#1d3a49"><ellipse cx="36" cy="52" rx="3" ry="5"/><ellipse cx="67" cy="52" rx="3" ry="5"/></g>
-    <g fill="#f29b7d"><ellipse cx="28" cy="61" rx="6" ry="3"/><ellipse cx="75" cy="61" rx="6" ry="3"/></g>
-    <path d="M43 60Q48 66 51 58Q55 66 59 60M19 56L6 53M19 63L4 66M84 57L98 55M85 63L98 66" fill="none" stroke="#213951" stroke-linecap="round" stroke-width="2.6"/>
+    <symbol id="i-book" viewBox="0 0 28 26">
+      <path d="M14 6Q10 3 2 4V21Q8 20 14 23Q20 20 26 21V4Q19 3 14 6V23M6 10L10 11M6 14L10 15M18 11L22 10M18 15L22 14"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 26 26">
+      <rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="15" y="3" width="8" height="8" rx="1.5"/>
+      <rect x="3" y="15" width="8" height="8" rx="1.5"/><rect x="15" y="15" width="8" height="8" rx="1.5"/>
+    </symbol>
+    <symbol id="i-wand" viewBox="0 0 32 32">
+      <path d="M5 27 21 11" stroke-width="7"/><path d="M5 27 21 11" stroke="#d4baff" stroke-width="2.7"/>
+      <path d="M18 3 22 6 27 5 26 10 29 14 24 15 21 20 18 15 13 14 16 9Z" fill="#ffe05a"/>
+      <path d="M6 4V10M3 7H9M25 23V29M22 26H28"/>
+    </symbol>
+    <g id="sd-gem" stroke="#2f2444" stroke-width="4" stroke-linejoin="round">
+      <path d="M32 3Q37 23 59 32Q38 40 32 61Q26 39 5 32Q26 24 32 3Z" fill="#ffc648"/>
+      <path d="M32 13 45 32 32 51 19 32Z" fill="#b785ff" stroke-width="2.6"/>
+      <path d="M32 17 24 31 32 29Z" fill="#fff7e1" stroke="none"/>
+    </g>
+    <g id="sd-tome" stroke="#30264b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M31 49Q201 14 320 58Q453 9 609 49L635 126 623 142Q441 102 344 162Q324 184 295 162Q190 107 17 142L5 126Z" fill="#6550ae"/>
+      <path d="M35 47 5 126Q186 94 299 151L342 151Q455 93 635 126L609 47" fill="#9572e3"/>
+      <path d="M32 60 12 120 65 112 75 122 12 133 5 126Z M608 60 628 120 575 112 565 122 628 133 635 126Z" fill="#ffbc52" stroke-width="4"/>
+      <path d="M44 38Q200 8 320 60Q444 5 596 38L616 110Q455 81 324 141L314 141Q200 86 24 110Z" fill="#ffdc9a"/>
+      <path d="M31 96Q205 74 316 129 M609 96Q447 73 324 129M34 83Q186 61 321 116M606 83Q442 61 322 116" fill="none" stroke="#bd875d" stroke-width="3.5"/>
+      <path d="M48 30Q207-8 320 46Q434-8 592 30L606 75Q449 47 320 112Q202 52 34 75Z" fill="#fff7da"/>
+      <path d="M48 29Q206 1 320 53L320 108Q196 51 34 75Z" fill="#fffdf0" stroke="none"/>
+      <path d="M320 49V108M48 29Q206-4 320 49Q436-4 592 29" fill="none"/>
+      <path d="M317 108Q276 67 195 51M323 108Q393 48 505 43" fill="none" stroke="#ecbd80" stroke-width="4"/>
+      <path d="M445 80Q470 73 490 73L519 169 494 155 476 181Z" fill="#fa6d72" stroke-width="5"/>
+      <path d="M471 86 486 137" stroke="#ffca9c" stroke-width="3"/>
+      <path d="M287 137Q321 158 353 137L348 161Q319 187 292 161Z" fill="#ffbd49" stroke-width="5"/>
+      <use href="#sd-gem" transform="translate(297 133) scale(.72)"/>
+    </g>
+    <g id="sd-wing" stroke="#392a50" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+      <path d="M116 78C80 68 21 65 6 11Q4-1 18 6Q49 24 69 24Q116 28 116 78Z" fill="#fffdf2"/>
+      <path d="M34 32Q47 44 63 47Q80 52 91 59M54 52Q66 57 72 59" fill="none" stroke="#ceabda" stroke-width="4"/>
+    </g>
+    <g id="sd-cloud" fill="#fffef5">
+      <path d="M3 77Q2 53 42 56Q49 20 91 29C118-17 200 0 207 49Q239 29 257 60Q292 57 307 80Q308 88 289 88H22Q5 87 3 77Z"/>
+      <rect x="69" y="97" width="140" height="7" rx="3.5"/><rect x="221" y="97" width="36" height="7" rx="3.5"/>
     </g>
     <g id="sd-burst"><path d="M0 -32L6 -16L22 -25L17 -8L32 -2L19 6L26 22L9 17L0 32L-7 17L-22 25L-17 8L-32 1L-18 -6L-25 -22L-9 -17Z"/></g>
     <g id="sd-snowflake" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round">
@@ -156,101 +263,45 @@
       <div class="stage">
         <h1 class="sr-only" id="brand-name" translate="no">Snowelle</h1>
         <div id="word" role="group" translate="no" aria-labelledby="brand-name">
-          <button type="button" style="--n:0" data-letter="S" aria-label="S · Dream Pirate">S</button>
-          <button type="button" style="--n:1" data-letter="n" aria-label="n · Inverted Ring">n</button>
-          <button type="button" style="--n:2" data-letter="o" aria-label="o · Beat Slash Block">o</button>
-          <button type="button" style="--n:3" data-letter="w" aria-label="w · WakeUpRPG">w</button>
-          <button type="button" style="--n:4" data-letter="e" aria-label="e · Vampire Survivors Clone">e</button>
-          <button type="button" style="--n:5" data-letter="l" aria-label="l · Realm of Eastern Architecture">l</button>
-          <button type="button" style="--n:6" data-letter="l" aria-label="l · StarryTimer">l</button>
-          <button type="button" style="--n:7" data-letter="e" aria-label="e · WeMai">e</button>
+          <button type="button" style="--n:0" data-letter="S" aria-label="S">S</button>
+          <button type="button" style="--n:1" data-letter="n" aria-label="n">n</button>
+          <button type="button" style="--n:2" data-letter="o" aria-label="o">o</button>
+          <button type="button" style="--n:3" data-letter="w" aria-label="w">w</button>
+          <button type="button" style="--n:4" data-letter="e" aria-label="e">e</button>
+          <button type="button" style="--n:5" data-letter="l" aria-label="l">l</button>
+          <button type="button" style="--n:6" data-letter="l" aria-label="l">l</button>
+          <button type="button" style="--n:7" data-letter="e" aria-label="e">e</button>
         </div>
-        <button type="button" class="mascot" aria-label="Play with the snow cat" data-zh-aria-label="和雪猫玩一会儿">
-          <span class="cat-art">
-          <svg class="kitten" viewBox="0 0 422 420" aria-hidden="true">
-              <g class="cat-body" stroke="#232344" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-              <g class="tail">
-              <path d="M305 352Q326 348 333 308C344 244 409 247 409 290Q412 305 391 319Q385 325 383 348Q375 391 315 394" fill="#fffaf0"/>
-              <path d="M338 307Q343 273 365 268Q377 268 372 280Q368 294 377 305L363 301L358 311L350 300L339 322Z" fill="#cbc9f7" stroke="none"/>
+        <button type="button" class="mascot" aria-label="Cast a random spell with Snowelle" data-zh-aria-label="和夏雪儿一起施法">
+          <span class="mage-world">
+            <svg class="enchantment" viewBox="0 0 560 535" aria-hidden="true">
+              <g fill="none" stroke="#fff8d4" stroke-width="4">
+                <ellipse cx="290" cy="304" rx="249" ry="99" transform="rotate(-22 290 304)" stroke-dasharray="9 11"/>
+                <path d="M116 391Q76 392 58 367Q47 348 57 318M487 205Q540 235 489 289" stroke-width="9" stroke-linecap="round"/>
               </g>
-              <g class="band">
-              <path d="M72 189C45 -17 367 -76 366 174" fill="none" stroke-width="27"/>
-              <path d="M72 189C45 -17 367 -76 366 174" stroke="#7975e9" fill="none" stroke-width="16"/>
-              <path d="M84 100Q115 25 211 20Q288 17 330 72" fill="none" stroke="#dfd7ff" stroke-width="4.5"/>
+              <g fill="#fffdf0" class="magic-glints">
+                <use href="#sd-star" transform="translate(75 179) scale(2.9)"/><use href="#sd-star" transform="translate(48 221) scale(1.24)"/>
+                <use href="#sd-star" transform="translate(480 114) scale(2.12)"/><use href="#sd-star" transform="translate(514 163) scale(1.25)"/>
+                <use href="#sd-star" transform="translate(169 85) scale(1.2)"/>
               </g>
-              <path d="M119 250Q70 290 55 362L58 409H340Q369 338 284 244Z" fill="#6e66df"/>
-              <path d="M225 298Q260 331 304 367L316 406H193Z" fill="#4a45b0" stroke="none"/>
-              <g class="scarf">
-              <path d="M242 291C279 320 339 297 361 247Q324 274 310 259Q336 259 366 229Q310 239 261 224Z" fill="#ff6754"/>
-              </g>
-              <path d="M89 238Q66 267 112 290Q191 330 281 280Q319 260 284 223Z" fill="#ff684d"/>
-              <path d="M105 272Q155 301 215 286" fill="none" stroke="#ffba72" stroke-width="7"/>
-              <g class="head-aim">
-              <g class="head-bob">
-              <g transform="rotate(-7 203 148)">
-              <path d="M91 101Q98 34 118 23Q134 14 174 67Q216 57 259 71Q294 24 315 35Q332 45 325 119Q344 152 341 182L354 198L336 198L341 210Q334 211 331 207Q309 263 211 263Q97 263 76 204L58 206L66 194L52 189L71 177Q62 143 91 101Z" fill="#fffdf4"/>
-              <path d="M99 104L106 95Q113 55 123 48Q142 52 151 79Z" fill="#ffb6a1" stroke-width="4"/>
-              <path d="M276 79L303 58Q312 59 311 105Z" fill="#ffa898" stroke-width="4"/>
-              <path d="M81 198Q119 253 216 240Q315 234 312 147L328 136Q337 158 329 187L338 194L321 195L326 205L313 201Q296 253 213 259Q98 257 81 198" fill="#cdd1f6" stroke="none"/>
-              <path d="M148 82L164 92Q190 66 212 49L212 66Q239 47 261 60Q246 65 241 78L253 83Q228 100 190 93L198 82Z" fill="#fffdf4" stroke="none"/>
-              <path d="M147 77Q160 70 184 65Q189 51 215 43L214 56Q250 46 263 71" fill="none" stroke-width="5"/>
-              <path d="M214 82L245 72L234 103L224 97L205 108Z" fill="#c0bdf4" stroke="none"/>
-              <path fill="#ff9a72" d="M263 93L278 95L288 84L289 100L302 107L287 112L283 127L274 114L259 115L267 104Z" stroke-width="4.5"/>
-              <path d="M100 127Q119 114 140 119M219 120Q244 112 258 125" fill="none" stroke-width="6"/>
-              <g stroke="none">
-              <g class="cat-eye">
-              <ellipse cx="131" cy="161" rx="24" ry="33" fill="#232344"/>
-              <path d="M111 158Q124 184 151 162Q150 189 132 190Q117 191 111 158Z" fill="#6765d7"/><g class="catchlight">
-              <path d="M124 132L129 147L144 151L130 156L125 171L120 157L105 152L120 148Z" fill="#fffef8"/>
-              <circle cx="139" cy="177" r="4.5" fill="#fff"/>
-              </g>
-              </g>
-              <ellipse cx="101" cy="192" rx="21" ry="10" fill="#ffb096"/><ellipse cx="256" cy="191" rx="23" ry="10" fill="#ffb096"/>
-              <path d="M162 183Q172 197 185 182Q194 193 209 185Q202 219 183 219Q168 219 162 183Z" fill="#f86c74"/>
-              <path d="M170 208Q189 193 202 205Q184 229 170 208Z" fill="#ffa9a2"/>
-              </g>
-              <path d="M218 166Q236 145 263 155M219 167Q236 159 257 170" fill="none" stroke-width="9"/>
-              <path d="M147 184Q166 196 184 181Q202 197 219 181M160 190Q169 219 184 219Q201 219 209 190" fill="none" stroke-width="5"/>
-              <path d="M177 172L184 177L191 172Z" fill="#232344" stroke-width="4"/>
-              <path d="M86 171L57 160M80 180L49 179M283 174L312 167M285 183L313 185" fill="none" stroke-width="3.5"/>
-              </g>
-              <g transform="rotate(-6 344 161)">
-              <rect x="307" y="115" width="77" height="113" rx="34" fill="#4944bb"/>
-              <rect x="323" y="112" width="63" height="111" rx="29" fill="#8e8afa"/>
-              <path d="M353 126Q370 128 373 144" fill="none" stroke="#efebff" stroke-width="5"/>
-              <use href="#sd-snowflake" transform="translate(355 168) scale(.85)" color="#fff7d5"/>
-              <path d="M353 222Q355 252 308 259L292 261" fill="none" stroke-width="7"/>
-              <rect x="262" y="249" width="47" height="21" rx="10.5" fill="#242447"/>
-              </g>
-              </g>
-              </g>
-              <g class="gamepad">
-              <g transform="rotate(7 169 339)">
-              <path d="M58 373Q59 333 87 289Q100 274 131 279L158 286H208Q250 265 275 288Q304 326 299 385Q296 412 269 404L231 370H137L99 405Q54 417 58 373Z" fill="#35345b"/>
-              <path d="M64 356Q68 327 89 292Q101 275 129 280L151 286L213 286Q255 264 276 291Q300 327 300 371Q288 400 264 385L230 357H139L104 389Q60 402 64 356Z" fill="#ffce43"/>
-              <path d="M91 308Q102 286 123 292L137 295M145 343H230" fill="none" stroke="#fff5b7" stroke-width="6"/>
-              <path d="M95 319H111V302H126V319H143V334H126V351H111V334H95Z" fill="#2d2b4b" stroke-width="3"/>
-              <g stroke-width="4"><circle cx="239" cy="302" r="10" fill="#fb7169"/><circle cx="259" cy="321" r="10" fill="#8177df"/><circle cx="220" cy="321" r="10" fill="#fff1d3"/><circle cx="239" cy="340" r="10" fill="#48beb6"/></g>
-              <path d="M165 313H172M188 313H195" stroke-width="7"/>
-              </g><g class="paw-left">
-              <path d="M76 405Q18 399 26 350Q31 316 53 322Q65 303 82 317Q107 312 109 335Q110 354 96 368Q102 397 76 405Z" fill="#fffdf4"/>
-              <path d="M55 327L54 342M80 321L77 339" stroke-width="4.5" fill="none"/>
-              </g><g class="paw-right">
-              <path d="M288 401Q260 396 259 367Q239 337 263 327Q269 308 290 316Q309 308 318 326Q340 330 338 359Q339 406 288 401Z" fill="#fffdf4"/>
-              <path d="M288 321L285 338M314 327L308 342" fill="none" stroke-width="4"/>
-              </g>
-              </g>
-              </g>
-          </svg>
-          <svg class="rays" viewBox="0 0 450 410" aria-hidden="true" fill="#fffbe8">
-            <path class="sound" d="M38 145L5 128L1 143L34 155ZM51 126L32 89L22 102L43 132ZM32 166L6 174L13 184L34 175Z"/>
-            <g class="twinkle"><use href="#sd-star" transform="translate(401 85) scale(2)"/><use href="#sd-star" transform="translate(424 118) scale(.94)"/></g>
-            <g class="twinkle"><use href="#sd-star" transform="translate(34 270) scale(2.1)"/></g>
-            <circle cx="427" cy="232" r="11" fill="none" stroke="#fff9df" stroke-width="6"/>
-          </svg>
-          <span class="meow" aria-hidden="true" data-zh="喵！">Meow!</span>
+              <use href="#sd-gem" transform="translate(475 301) rotate(16) scale(.92)"/>
+              <use href="#sd-gem" transform="translate(99 263) rotate(-11) scale(.72)"/>
+            </svg>
+            <svg class="flying-book" viewBox="0 0 640 195" aria-hidden="true"><use href="#sd-tome"/></svg>
+            <span class="mage-actor">
+              <img class="stand-in" draggable="false" fetchpriority="high" src="app/img/mage/snowelle.webp" width="640" height="640" alt="">
+              <canvas width="640" height="640" hidden></canvas>
+            </span>
+            <span class="cast-gem" aria-hidden="true"><span class="rune"></span></span>
           </span>
         </button>
+        <template id="mage-frames">
+          <img data-pose="idle" src="app/img/mage/idle.webp" alt="">
+          <img data-pose="wave" src="app/img/mage/wave.webp" alt="">
+          <img data-pose="bow" src="app/img/mage/bow.webp" alt="">
+        </template>
+        <div class="cast-field" aria-hidden="true"></div>
+        <span class="sr-only" role="status" id="spell-announcement"></span>
         <button id="comet" type="button" aria-label="Launch the star" data-zh-aria-label="发射星星" aria-describedby="star-instructions">
           <img draggable="false" width="160" height="160" src="app/img/stickers/star.svg" alt="">
           <span class="hand-note" aria-hidden="true">
@@ -260,7 +311,7 @@
             <span data-zh="拖到字母上！">Drag to a letter!</span>
           </span>
         </button>
-        <span class="sr-only" id="star-instructions" data-zh="拖到字母上松手，或点任意字母。键盘用左右键瞄准，回车发射。">Drag onto a letter, or pick a letter directly. Use the arrow keys to aim and Enter to launch.</span>
+        <span class="sr-only" id="star-instructions" data-zh="拖到字母上施法，或点任意字母。键盘用左右键瞄准，回车发射。">Drag to a letter or tap it to cast a spell. Use the arrow keys to aim and Enter to launch.</span>
         <svg id="orbit" aria-hidden="true" fill="none" stroke-linecap="round">
           <path class="thread"/><path class="dots"/><path class="comet-trail"/>
           <g class="dust" fill="#fff9d5" visibility="hidden">
@@ -277,7 +328,7 @@
           <div class="actions">
             <a class="button" href="#works"><span data-zh="看作品">My work</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
             <button type="button" class="show-capsules" data-spin><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg><span data-zh="扭蛋机">Spin</span></button>
-            <button type="button" class="show-mail" data-post><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="明信片">Postcard</span><small class="post-count" data-count>0/8</small></button>
+            <button type="button" class="show-mail" data-post><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="明信片">Postcard</span><small class="post-count" data-count></small></button>
           </div>
         </div>
       </div>
@@ -289,115 +340,600 @@
           <span>Games</span><svg viewBox="-34 -34 68 68"><use href="#sd-burst"/></svg>
           <span>Virtual Reality</span><svg viewBox="-25 -25 50 50"><use href="#sd-snowflake"/></svg>
           <span>Apps</span><svg viewBox="-13 -13 26 26"><use href="#sd-star"/></svg>
-          <span>Snowelle</span><svg viewBox="0 10 102 78"><use href="#sd-cat"/></svg>
+          <span>Snowelle</span><svg viewBox="0 0 64 64"><use href="#sd-gem"/></svg>
         </div>
       </div>
     </div>
 
-    <section id="works" class="works wrap" aria-labelledby="works-title">
-      <div class="section-heading">
-        <h2 id="works-title" class="title">
-          <span data-zh="我的作品">My work</span>
-          <svg viewBox="0 0 66 64" aria-hidden="true" class="rattle">
-            <path fill="#ff765d" d="M6 39 12 5 28 6 19 40ZM27 44 44 14 59 26 36 49ZM40 52 62 43V59L40 60Z"/>
-          </svg>
-        </h2>
-        <button type="button" id="shuffle" data-spin><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg><span data-zh="扭个作品">Spin for a project</span></button>
+    <section id="works" class="works" aria-labelledby="works-title">
+      <div class="work-backdrop" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="works-title" class="title">
+            <span data-zh="我的作品">My work</span>
+            <svg viewBox="0 0 66 64" aria-hidden="true" class="rattle">
+              <path fill="#ff765d" d="M6 39 12 5 28 6 19 40ZM27 44 44 14 59 26 36 49ZM40 52 62 43V59L40 60Z"/>
+            </svg>
+          </h2>
+          <button type="button" id="shuffle" data-spin><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg><span data-zh="扭个作品">Spin for a project</span></button>
+        </div>
+        <div class="collection-bar">
+          <div class="filters" role="group" aria-label="Filter projects" data-zh-aria-label="筛选作品">
+            <button type="button" data-filter="all" aria-pressed="true"><span data-zh="全部">All</span><sup></sup></button>
+            <button type="button" data-filter="games" aria-pressed="false"><span data-zh="游戏">Games</span><sup></sup></button>
+            <button type="button" data-filter="vr" aria-pressed="false"><span>VR</span><sup></sup></button>
+            <button type="button" data-filter="apps" aria-pressed="false"><span data-zh="应用">Apps</span><sup></sup></button>
+          </div>
+          <div class="views" role="group" aria-label="View" data-zh-aria-label="浏览方式">
+            <button type="button" data-view-mode="journey" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="旅行册">Journey</span></button>
+            <button type="button" data-view-mode="grid" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-zh="速览">Grid</span></button>
+          </div>
+        </div>
+        <p class="empty-shelf" data-zh="下一站正在准备中。" hidden>Our next stop is in the works.</p>
+        <div class="journey-field">
+          <div class="flight-map">
+            <svg class="route" aria-hidden="true" fill="none" stroke-linecap="round">
+              <path class="route-bed"/><path class="route-ink"/><path class="route-shine"/>
+            </svg>
+            <div class="flight-stops" aria-hidden="true"></div>
+            <button type="button" class="traveler" aria-describedby="travel-help" aria-label="Fly to the next stop">
+              <span class="courier" aria-hidden="true">
+                <svg viewBox="0 0 256 142" class="magic-seat">
+                  <g class="wing-l"><use href="#sd-wing" transform="translate(8 0) scale(.73)"/></g>
+                  <g class="wing-r"><use href="#sd-wing" transform="translate(248 0) scale(-.73 .73)"/></g>
+                  <use href="#sd-tome" transform="translate(23 35) scale(.33)"/>
+                </svg>
+                <img src="app/img/mage/traveler.png" width="315" height="328" draggable="false" alt="">
+                <img class="doze" src="app/img/mage/doze.png" fetchpriority="low" width="532" height="643" alt="" draggable="false">
+                <span class="rune"></span>
+              </span>
+              <span class="tug" aria-hidden="true">
+                <span data-zh="拖我飞">Drag me</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </span>
+            </button>
+            <span class="sr-only" id="travel-help" data-zh="点夏雪儿飞往下一站，上下拖动选站，松开出发。也可以用上下键选站，回车出发，Esc 取消。">Tap Snowelle to fly ahead, or drag up or down and release to pick a stop. Use arrow keys and Enter, or Escape to cancel.</span>
+            <div class="route-trail" aria-hidden="true"></div>
+          </div>
+          <div class="project-grid">
+            <!-- Each article is independent. Add, remove or move the whole block. -->
+            <article class="entry">
+              <a class="project-card sky" data-category="games" data-project="business-insight" href="?project=dream-pirate" data-scene="sail" style="--lean:-3deg">
+                <div class="cover">
+                  <span class="sticker" aria-hidden="true"></span>
+                  <img src="app/img/works/1.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+                  <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/ship.svg">
+                  <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+                </div>
+                <h3 translate="no">Dream Pirate</h3>
+                <p class="kind"><span data-zh="3D 互动叙事">Interactive narrative</span><span aria-hidden="true"> · </span>2024</p>
+                <p class="teaser" data-zh="盗版游戏让一个男孩爱上了游戏开发。多年后，盗版又让他丢了工作。">A pirated game inspires a boy to build his own. Years later, piracy costs him his job.</p>
+              </a>
+              <template>
+                <div class="project-story">
+                  <ul class="tags"><li data-zh="沉浸体验">3D</li><li data-zh="剧情驱动">Story-driven</li><li data-zh="互动叙事">Interactive</li></ul>
+                  <p data-zh="《Dream Pirate》是一款用 Unity 开发的 3D 互动叙事游戏。玩家扮演一位上世纪末出生在中国的年轻人。他因接触盗版游戏而萌生了自己做游戏的梦想，长大后如愿进入了一家游戏公司。这家公司却最终在盗版的冲击下破产了。">Growing up in China at the turn of the millennium, a boy discovers games through pirated copies. They make him want to build a game of his own. Years later, he lands a job at a game studio, only to watch piracy put it out of business. I told his story through an interactive 3D world built in Unity.</p>
+                  <dl class="facts">
+                    <dt data-zh="项目周期">Dates</dt><dd data-zh="2024 年 4 月至 10 月">April 2024 – October 2024</dd>
+                    <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、C#、3D 建模、叙事设计">Unity, C#, 3D Modeling, Narrative Design</dd>
+                  </dl>
+                </div>
+                <span class="project-shots">
+                    <img src="app/img/works/dream-pirate/1.jpg" width="3840" height="2400" alt="Dream Pirate Game Scene 1" data-zh-alt="Dream Pirate 游戏场景 1" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/dream-pirate/2.jpg" width="3840" height="2400" alt="Dream Pirate Game Scene 2" data-zh-alt="Dream Pirate 游戏场景 2" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/dream-pirate/3.jpg" width="3840" height="2400" alt="Dream Pirate Character Interaction" data-zh-alt="Dream Pirate 角色互动" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/dream-pirate/4.jpg" width="3347" height="1863" alt="Dream Pirate 3D Environment" data-zh-alt="Dream Pirate 三维场景" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/dream-pirate/5.jpg" width="3840" height="2400" alt="Dream Pirate Gameplay View" data-zh-alt="Dream Pirate 游戏画面" loading="lazy" decoding="async" hidden>
+                </span>
+                <section class="watch project-section" id="video">
+                  <div class="watch-heading">
+                    <h2 data-zh="演示视频">Demo video</h2>
+                    <a href="https://youtu.be/rRBIL_VLyyI" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                  </div>
+                  <video controls playsinline preload="none" poster="app/img/video-posters/1.jpg" aria-label="Dream Pirate demo" data-zh-aria-label="Dream Pirate 演示视频">
+                    <source src="app/videos/dream-pirate.mp4" type="video/mp4">
+                    <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
+                  </video>
+                </section>
+                <section class="boards project-section" id="boards">
+                  <h2 data-zh="作品展板">Design boards</h2>
+                  <div class="board-list">
+                    <a class="board" href="app/img/works/dream-pirate/layout/1.jpg">
+                      <img src="app/img/works/dream-pirate/layout/1.jpg" alt="Dream Pirate · Design board 1" data-zh-alt="Dream Pirate · 作品展板 1" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/dream-pirate/layout/2.jpg">
+                      <img src="app/img/works/dream-pirate/layout/2.jpg" alt="Dream Pirate · Design board 2" data-zh-alt="Dream Pirate · 作品展板 2" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/dream-pirate/layout/3.jpg">
+                      <img src="app/img/works/dream-pirate/layout/3.jpg" alt="Dream Pirate · Design board 3" data-zh-alt="Dream Pirate · 作品展板 3" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/dream-pirate/layout/4.jpg">
+                      <img src="app/img/works/dream-pirate/layout/4.jpg" alt="Dream Pirate · Design board 4" data-zh-alt="Dream Pirate · 作品展板 4" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/dream-pirate/layout/5.jpg">
+                      <img src="app/img/works/dream-pirate/layout/5.jpg" alt="Dream Pirate · Design board 5" data-zh-alt="Dream Pirate · 作品展板 5" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/dream-pirate/layout/6.jpg">
+                      <img src="app/img/works/dream-pirate/layout/6.jpg" alt="Dream Pirate · Design board 6" data-zh-alt="Dream Pirate · 作品展板 6" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/dream-pirate/layout/7.jpg">
+                      <img src="app/img/works/dream-pirate/layout/7.jpg" alt="Dream Pirate · Design board 7" data-zh-alt="Dream Pirate · 作品展板 7" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                  </div>
+                </section>
+              </template>
+            </article>
+
+            <article class="entry">
+              <a class="project-card peach" data-category="games" data-project="kittle-panel" href="?project=inverted-ring" data-scene="deck" data-preview="7" style="--lean:3.5deg">
+                <div class="cover">
+                  <span class="sticker" aria-hidden="true"></span>
+                  <img src="app/img/works/2.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+                  <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/cards.svg">
+                  <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+                </div>
+                <h3 translate="no">Inverted Ring</h3>
+                <p class="kind"><span data-zh="三人合作卡牌">Cooperative card game</span><span aria-hidden="true"> · </span>2025</p>
+                <p class="teaser" data-zh="三个人，三种职业。翻开下一张牌，你的身份也会跟着反转。">Three friends, three classes. What happens when your hero’s identity flips?</p>
+              </a>
+              <template>
+                <div class="project-story">
+                  <ul class="tags"><li data-zh="合作策略">Co-op strategy</li><li data-zh="身份反转">Role reversal</li><li data-zh="成长主题">Growing up</li></ul>
+                  <p data-zh="在《Inverted Ring》中，三名玩家各自选择职业，合作探索三层地图，在抽卡对战、击败首领的过程中解锁身份反转。游戏围绕成长展开。这里没有完美的英雄，童年的幻想与成人的现实既相互冲突，又彼此依存。游戏想邀请玩家思考，接纳内心的矛盾，或许才能看见完整的自己。">Three players choose their classes and set out across a three-tier fantasy map. Draw cards, fight bosses and discover how a change of identity can turn the game around. Each hero carries the tension between childhood dreams and adult life. What if growing up means making space for both?</p>
+                  <dl class="facts">
+                    <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 4 月至 8 月">April 2025 – August 2025</dd>
+                    <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="卡牌游戏设计、多人系统、平衡性设计">Card Game Design, Multiplayer System, Game Balance Design</dd>
+                  </dl>
+                </div>
+                <span class="project-shots">
+                    <img src="app/img/works/inverted-ring/1.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 1" data-zh-alt="Inverted Ring 游戏场景 1" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/inverted-ring/2.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 2" data-zh-alt="Inverted Ring 游戏场景 2" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/inverted-ring/3.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 3" data-zh-alt="Inverted Ring 游戏场景 3" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/inverted-ring/4.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 4" data-zh-alt="Inverted Ring 游戏场景 4" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/inverted-ring/5.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 5" data-zh-alt="Inverted Ring 游戏场景 5" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/inverted-ring/6.jpg" width="8192" height="6090" alt="Inverted Ring Game Scene 6" data-zh-alt="Inverted Ring 游戏场景 6" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/inverted-ring/7.jpg" width="8192" height="6090" alt="Inverted Ring Game Scene 7" data-zh-alt="Inverted Ring 游戏场景 7" loading="lazy" decoding="async" hidden>
+                </span>
+                <section class="watch project-section" id="video">
+                  <div class="watch-heading">
+                    <h2 data-zh="演示视频">Demo video</h2>
+                    <a href="https://youtu.be/XOZqqxW_K94" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                  </div>
+                  <video controls playsinline preload="none" poster="app/img/video-posters/2.jpg" aria-label="Inverted Ring demo" data-zh-aria-label="Inverted Ring 演示视频">
+                    <source src="app/videos/inverted-ring.mp4" type="video/mp4">
+                    <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
+                  </video>
+                </section>
+                <section class="boards project-section" id="boards">
+                  <h2 data-zh="作品展板">Design boards</h2>
+                  <div class="board-list">
+                    <a class="board" href="app/img/works/inverted-ring/layout/1.jpg">
+                      <img src="app/img/works/inverted-ring/layout/1.jpg" alt="Inverted Ring · Design board 1" data-zh-alt="Inverted Ring · 作品展板 1" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/inverted-ring/layout/2.jpg">
+                      <img src="app/img/works/inverted-ring/layout/2.jpg" alt="Inverted Ring · Design board 2" data-zh-alt="Inverted Ring · 作品展板 2" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/inverted-ring/layout/3.jpg">
+                      <img src="app/img/works/inverted-ring/layout/3.jpg" alt="Inverted Ring · Design board 3" data-zh-alt="Inverted Ring · 作品展板 3" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/inverted-ring/layout/4.jpg">
+                      <img src="app/img/works/inverted-ring/layout/4.jpg" alt="Inverted Ring · Design board 4" data-zh-alt="Inverted Ring · 作品展板 4" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/inverted-ring/layout/5.jpg">
+                      <img src="app/img/works/inverted-ring/layout/5.jpg" alt="Inverted Ring · Design board 5" data-zh-alt="Inverted Ring · 作品展板 5" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/inverted-ring/layout/6.jpg">
+                      <img src="app/img/works/inverted-ring/layout/6.jpg" alt="Inverted Ring · Design board 6" data-zh-alt="Inverted Ring · 作品展板 6" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/inverted-ring/layout/7.jpg">
+                      <img src="app/img/works/inverted-ring/layout/7.jpg" alt="Inverted Ring · Design board 7" data-zh-alt="Inverted Ring · 作品展板 7" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                  </div>
+                </section>
+              </template>
+            </article>
+
+            <article class="entry">
+              <a class="project-card grape" data-category="vr" data-project="zerobmb" href="?project=beat-slash-block" data-scene="beat" data-preview="2" style="--lean:-2deg">
+                <div class="cover">
+                  <span class="sticker" aria-hidden="true"></span>
+                  <img src="app/img/works/3.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+                  <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/beat.svg">
+                  <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+                </div>
+                <h3 translate="no">Beat Slash Block</h3>
+                <p class="kind"><span data-zh="VR 体感音游">VR rhythm game</span><span aria-hidden="true"> · </span>2025</p>
+                <p class="teaser" data-zh="能踩着节拍挡下攻击吗？双手握住 VR 手柄，把身体也变成乐器。">Can you block an attack on the beat? Grab a VR controller in each hand.</p>
+              </a>
+              <template>
+                <div class="project-story">
+                  <ul class="tags"><li data-zh="VR 音游">VR rhythm</li><li data-zh="动作机制">Action</li><li data-zh="体感交互">Movement</li></ul>
+                  <p data-zh="《Beat Slash Block》是一款用 Unity 开发的 VR 节奏游戏。我把格挡、蓄力等动作游戏机制融入节奏玩法。玩家跟随节拍，用真实的肢体动作攻击敌人，在战斗中体验音乐与动作的配合。">What happens when blocking a hit or charging an attack is part of the beat? In this Unity VR game, you fight by moving your whole body. I built the rhythm mechanics around the timing of each swing, block and charge.</p>
+                  <dl class="facts">
+                    <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 8 月至 12 月">August 2025 – December 2025</dd>
+                    <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、C#、VR 开发、节奏游戏机制">Unity, C#, VR Development, Rhythm Game Mechanics</dd>
+                  </dl>
+                </div>
+                <span class="project-shots">
+                    <img src="app/img/works/beat-slash-block/1.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 1" data-zh-alt="Beat Slash Block 游戏场景 1" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/beat-slash-block/2.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 2" data-zh-alt="Beat Slash Block 游戏场景 2" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/beat-slash-block/3.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 3" data-zh-alt="Beat Slash Block 游戏场景 3" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/beat-slash-block/4.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 4" data-zh-alt="Beat Slash Block 游戏场景 4" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/beat-slash-block/5.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 5" data-zh-alt="Beat Slash Block 游戏场景 5" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/beat-slash-block/6.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 6" data-zh-alt="Beat Slash Block 游戏场景 6" loading="lazy" decoding="async" hidden>
+                </span>
+                <section class="watch project-section" id="video">
+                  <div class="watch-heading">
+                    <h2 data-zh="演示视频">Demo video</h2>
+                    <a href="https://youtu.be/_GdWVk8gWJI" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                  </div>
+                  <video controls playsinline preload="none" poster="app/img/video-posters/3.jpg" aria-label="Beat Slash Block demo" data-zh-aria-label="Beat Slash Block 演示视频">
+                    <source src="app/videos/beat-slash-block.mp4" type="video/mp4">
+                    <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
+                  </video>
+                </section>
+                <section class="boards project-section" id="boards">
+                  <h2 data-zh="作品展板">Design boards</h2>
+                  <div class="board-list">
+                    <a class="board" href="app/img/works/beat-slash-block/layout/1.jpg">
+                      <img src="app/img/works/beat-slash-block/layout/1.jpg" alt="Beat Slash Block · Design board 1" data-zh-alt="Beat Slash Block · 作品展板 1" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/beat-slash-block/layout/2.jpg">
+                      <img src="app/img/works/beat-slash-block/layout/2.jpg" alt="Beat Slash Block · Design board 2" data-zh-alt="Beat Slash Block · 作品展板 2" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/beat-slash-block/layout/3.jpg">
+                      <img src="app/img/works/beat-slash-block/layout/3.jpg" alt="Beat Slash Block · Design board 3" data-zh-alt="Beat Slash Block · 作品展板 3" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/beat-slash-block/layout/4.jpg">
+                      <img src="app/img/works/beat-slash-block/layout/4.jpg" alt="Beat Slash Block · Design board 4" data-zh-alt="Beat Slash Block · 作品展板 4" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/beat-slash-block/layout/5.jpg">
+                      <img src="app/img/works/beat-slash-block/layout/5.jpg" alt="Beat Slash Block · Design board 5" data-zh-alt="Beat Slash Block · 作品展板 5" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/beat-slash-block/layout/6.jpg">
+                      <img src="app/img/works/beat-slash-block/layout/6.jpg" alt="Beat Slash Block · Design board 6" data-zh-alt="Beat Slash Block · 作品展板 6" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                  </div>
+                </section>
+              </template>
+            </article>
+
+            <article class="entry">
+              <a class="project-card melon" data-category="apps" data-project="ivpn" href="?project=wakeuprpg" data-scene="sun" data-preview="1,4,3" style="--lean:4deg">
+                <div class="cover">
+                  <span class="sticker" aria-hidden="true"></span>
+                  <img src="app/img/works/4.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+                  <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/wake.svg">
+                  <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+                </div>
+                <h3 translate="no">WakeUpRPG</h3>
+                <p class="kind"><span data-zh="NFC 晨间冒险">NFC routine app</span><span aria-hidden="true"> · </span>2025</p>
+                <p class="teaser" data-zh="碰一碰床头的 NFC 标签就能开启第一关。下一场战斗会在哪儿等你？">Scan a tag by your bed to start a quest. Where will your morning routine take you?</p>
+              </a>
+              <template>
+                <div class="project-story">
+                  <ul class="tags"><li data-zh="NFC 技术">NFC</li><li data-zh="任务游戏化">Quests</li><li data-zh="晨间习惯">Daily routines</li></ul>
+                  <p data-zh="WakeUpRPG 是一款利用 NFC 技术培养晨间习惯的效率应用。用户给 NFC 标签设定任务，再把它们放在床头、早餐桌等位置。每次扫描标签，应用都会触发一场特定的 RPG 战斗或挑战，让起床后的待办事项连成一段冒险，鼓励用户依次完成。">Your first quest of the day starts at your bedside. Write a task to an NFC tag and place it wherever that habit happens. Each scan launches a battle or challenge in Unity, turning the trip from bed to the breakfast table into a morning RPG.</p>
+                  <dl class="facts">
+                    <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 9 月至 12 月">September 2025 – December 2025</dd>
+                    <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、C#、NFC 集成、移动端开发">Unity, C#, NFC Integration, Mobile Development</dd>
+                  </dl>
+                </div>
+                <span class="project-shots">
+                    <img src="app/img/works/wakeuprpg/1.jpg" width="1080" height="2400" alt="WakeUpRPG Screenshot 1" data-zh-alt="WakeUpRPG 应用截图 1" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/wakeuprpg/2.jpg" width="1080" height="2400" alt="WakeUpRPG Screenshot 2" data-zh-alt="WakeUpRPG 应用截图 2" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/wakeuprpg/3.jpg" width="1080" height="2400" alt="WakeUpRPG Screenshot 3" data-zh-alt="WakeUpRPG 应用截图 3" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/wakeuprpg/4.jpg" width="1080" height="2400" alt="WakeUpRPG Screenshot 4" data-zh-alt="WakeUpRPG 应用截图 4" loading="lazy" decoding="async" hidden>
+                </span>
+                <section class="watch project-section" id="video">
+                  <div class="watch-heading">
+                    <h2 data-zh="演示视频">Demo video</h2>
+                    <a href="https://youtu.be/1pHP6xFVHvk" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                  </div>
+                  <video controls playsinline preload="none" poster="app/img/video-posters/4.jpg" aria-label="WakeUpRPG demo" data-zh-aria-label="WakeUpRPG 演示视频">
+                    <source src="app/videos/wakeuprpg.mp4" type="video/mp4">
+                    <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
+                  </video>
+                </section>
+                <section class="boards project-section" id="boards">
+                  <h2 data-zh="作品展板">Design boards</h2>
+                  <div class="board-list">
+                    <a class="board" href="app/img/works/wakeuprpg/layout/1.jpg">
+                      <img src="app/img/works/wakeuprpg/layout/1.jpg" alt="WakeUpRPG · Design board 1" data-zh-alt="WakeUpRPG · 作品展板 1" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/wakeuprpg/layout/2.jpg">
+                      <img src="app/img/works/wakeuprpg/layout/2.jpg" alt="WakeUpRPG · Design board 2" data-zh-alt="WakeUpRPG · 作品展板 2" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/wakeuprpg/layout/3.jpg">
+                      <img src="app/img/works/wakeuprpg/layout/3.jpg" alt="WakeUpRPG · Design board 3" data-zh-alt="WakeUpRPG · 作品展板 3" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/wakeuprpg/layout/4.jpg">
+                      <img src="app/img/works/wakeuprpg/layout/4.jpg" alt="WakeUpRPG · Design board 4" data-zh-alt="WakeUpRPG · 作品展板 4" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/wakeuprpg/layout/5.jpg">
+                      <img src="app/img/works/wakeuprpg/layout/5.jpg" alt="WakeUpRPG · Design board 5" data-zh-alt="WakeUpRPG · 作品展板 5" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                    <a class="board" href="app/img/works/wakeuprpg/layout/6.jpg">
+                      <img src="app/img/works/wakeuprpg/layout/6.jpg" alt="WakeUpRPG · Design board 6" data-zh-alt="WakeUpRPG · 作品展板 6" width="2350" height="1000" loading="lazy" decoding="async">
+                      <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                    </a>
+                  </div>
+                </section>
+              </template>
+            </article>
+
+            <article class="entry">
+              <a class="project-card lime" data-category="games" data-project="project-5" href="?project=vampire-survivors" data-scene="eclipse" data-preview="4" style="--lean:2.5deg">
+                <div class="cover">
+                  <span class="sticker" aria-hidden="true"></span>
+                  <img src="app/img/works/5.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+                  <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/bat.svg">
+                  <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+                </div>
+                <h3 translate="no">Vampire Survivors Clone</h3>
+                <p class="kind"><span data-zh="生存游戏复刻">Survival game study</span><span aria-hidden="true"> · </span>2025</p>
+                <p class="teaser" data-zh="面对一波波敌人，怎么搭配武器和配饰才能撑过十分钟？">Which weapons and accessories will keep you alive for ten minutes?</p>
+              </a>
+              <template>
+                <div class="project-story">
+                  <ul class="tags"><li data-zh="生存玩法">Survival</li><li data-zh="局外成长">Progression</li><li data-zh="系统设计">Systems</li></ul>
+                  <p data-zh="我们用 Unity 复刻了《吸血鬼幸存者》。在这个六人团队里，我担任系统程序员，负责搭建数值系统、实现局外成长机制以及开发全部界面交互。游戏复现了十余种武器和配饰，支持每局 10 分钟的生存挑战。">I was the systems programmer on a six-person Unity remake of Vampire Survivors. I built the stat system, progression between runs and every UI interaction. Each run lasts ten minutes, with more than a dozen weapons and accessories to combine.</p>
+                  <dl class="facts">
+                    <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 1 月至 5 月">January 2025 – May 2025</dd>
+                    <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、C#、系统编程、界面开发、局外成长机制">Unity, C#, Systems Programming, UI Development, Meta-Progression</dd>
+                  </dl>
+                </div>
+                <span class="project-shots">
+                    <img src="app/img/works/vampire-survivors/1.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 1" data-zh-alt="Vampire Survivors Clone 游戏画面 1" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/vampire-survivors/2.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 2" data-zh-alt="Vampire Survivors Clone 游戏画面 2" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/vampire-survivors/3.jpg" width="3840" height="2400" alt="Vampire Survivors Clone UI" data-zh-alt="Vampire Survivors Clone 游戏界面" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/vampire-survivors/4.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 4" data-zh-alt="Vampire Survivors Clone 游戏画面 4" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/vampire-survivors/5.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 5" data-zh-alt="Vampire Survivors Clone 游戏画面 5" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/vampire-survivors/6.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 6" data-zh-alt="Vampire Survivors Clone 游戏画面 6" loading="lazy" decoding="async" hidden>
+                </span>
+                <section class="watch project-section" id="video">
+                  <div class="watch-heading">
+                    <h2 data-zh="演示视频">Demo video</h2>
+                    <a href="https://youtu.be/MqvZh9Th6CM" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                  </div>
+                  <video controls playsinline preload="none" poster="app/img/video-posters/5.jpg" aria-label="Vampire Survivors Clone demo" data-zh-aria-label="Vampire Survivors Clone 演示视频">
+                    <source src="app/videos/vampire-survivors.mp4" type="video/mp4">
+                    <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
+                  </video>
+                </section>
+              </template>
+            </article>
+
+            <article class="entry">
+              <a class="project-card honey" data-category="vr" data-project="project-6" href="?project=eastern-architecture" data-scene="garden" data-preview="6" style="--lean:-3deg">
+                <div class="cover">
+                  <span class="sticker" aria-hidden="true"></span>
+                  <img src="app/img/works/6.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+                  <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/roof.svg">
+                  <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+                </div>
+                <h3 translate="no">Realm of Eastern Architecture</h3>
+                <p class="kind"><span data-zh="VR 古建博物馆">VR museum</span><span aria-hidden="true"> · </span>2025</p>
+                <p class="teaser" data-zh="亲手给瓦片上釉，把屋脊的走兽排好，再试试不用钉子的榫卯。">Reach out, glaze a tile and join two pieces of wood without a single nail.</p>
+              </a>
+              <template>
+                <div class="project-story">
+                  <ul class="tags"><li data-zh="虚拟现实">Virtual reality</li><li data-zh="文化遗产">Heritage</li><li data-zh="互动博物馆">Exhibits</li></ul>
+                  <p data-zh="《Realm of Eastern Architecture》是一款以中国传统建筑为主题的 VR 博物馆游戏。我们五人合作完成了这个项目，我负责实现全部交互，另外四名成员负责建模。玩家可以探索四个场景，亲手给瓦片上釉、为屋脊上的走兽排序，还能尝试拼装榫卯。">Walk through four spaces devoted to traditional Chinese architecture. Glaze a roof tile, arrange the ridge ornaments and fit mortise-and-tenon joints together with your hands. I programmed all the interactions while my four teammates modeled the spaces and objects.</p>
+                  <dl class="facts">
+                    <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 6 月至 10 月">June 2025 – October 2025</dd>
+                    <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、VR 开发、C#、交互设计、3D 建模">Unity, VR Development, C#, Interaction Design, 3D Modeling</dd>
+                  </dl>
+                </div>
+                <span class="project-shots">
+                    <img src="app/img/works/eastern-architecture/1.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture VR Scene 1" data-zh-alt="Realm of Eastern Architecture VR 场景 1" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/eastern-architecture/2.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture VR Scene 2" data-zh-alt="Realm of Eastern Architecture VR 场景 2" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/eastern-architecture/3.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture Interaction" data-zh-alt="Realm of Eastern Architecture 互动体验" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/eastern-architecture/4.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture Environment" data-zh-alt="Realm of Eastern Architecture 展馆环境" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/eastern-architecture/5.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture VR Scene 5" data-zh-alt="Realm of Eastern Architecture VR 场景 5" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/eastern-architecture/6.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture VR Scene 6" data-zh-alt="Realm of Eastern Architecture VR 场景 6" loading="lazy" decoding="async" hidden>
+                </span>
+                <section class="watch project-section" id="video">
+                  <div class="watch-heading">
+                    <h2 data-zh="演示视频">Demo video</h2>
+                    <a href="https://youtu.be/deW0gCkzle0" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                  </div>
+                  <video controls playsinline preload="none" poster="app/img/video-posters/6.jpg" aria-label="Realm of Eastern Architecture demo" data-zh-aria-label="Realm of Eastern Architecture 演示视频">
+                    <source src="app/videos/eastern-architecture.mp4" type="video/mp4">
+                    <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
+                  </video>
+                </section>
+              </template>
+            </article>
+
+            <article class="entry">
+              <a class="project-card pink" data-category="apps" data-project="project-7" href="?project=starrytimer" data-scene="orbit" data-preview="1,4,3" style="--lean:3deg">
+                <div class="cover">
+                  <span class="sticker" aria-hidden="true"></span>
+                  <img src="app/img/works/7.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+                  <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/time.svg">
+                  <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+                </div>
+                <h3 translate="no">StarryTimer</h3>
+                <p class="kind"><span data-zh="星空计时器">Focus timer</span><span aria-hidden="true"> · </span>2025</p>
+                <p class="teaser" data-zh="每次专注到计时结束，你的夜空里都会多出一颗星星。">Every time the timer rings, another star appears in your own night sky.</p>
+              </a>
+              <template>
+                <div class="project-story">
+                  <ul class="tags"><li data-zh="移动应用">Mobile</li><li data-zh="成长机制">Progression</li><li data-zh="个性化设置">Customization</li></ul>
+                  <p data-zh="我用 Processing 开发了 StarryTimer，一款带有成长机制、支持个性化设置的手机计时器。每完成一次计时，夜空中就会多一颗星星。每颗星都记录着你的一次努力，日积月累，整片夜空便被点亮。">Each time you finish a timer, a new star appears. Over time the sky becomes a record of the effort you put in. I built this customizable mobile timer in Processing, pairing a simple countdown with a progression system.</p>
+                  <dl class="facts">
+                    <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 2 月至 4 月">February 2025 – April 2025</dd>
+                    <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Processing、移动端开发、界面设计、成长系统">Processing, Mobile Development, UI Design, Progression Systems</dd>
+                  </dl>
+                </div>
+                <span class="project-shots">
+                    <img src="app/img/works/starrytimer/1.jpg" width="576" height="1280" alt="StarryTimer Interface 1" data-zh-alt="StarryTimer 界面 1" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/starrytimer/2.jpg" width="576" height="1280" alt="StarryTimer Interface 2" data-zh-alt="StarryTimer 界面 2" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/starrytimer/3.jpg" width="576" height="1280" alt="StarryTimer Star Sky View" data-zh-alt="StarryTimer 星空视图" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/starrytimer/4.jpg" width="576" height="1280" alt="StarryTimer Customization" data-zh-alt="StarryTimer 自定义设置" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/starrytimer/5.jpg" width="576" height="1280" alt="StarryTimer Progression" data-zh-alt="StarryTimer 成长系统" loading="lazy" decoding="async" hidden>
+                </span>
+                <section class="watch project-section" id="video">
+                  <div class="watch-heading">
+                    <h2 data-zh="演示视频">Demo video</h2>
+                    <a href="https://youtube.com/shorts/hippb22MFTs" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                  </div>
+                  <video controls playsinline preload="none" poster="app/img/video-posters/7.jpg" aria-label="StarryTimer demo" data-zh-aria-label="StarryTimer 演示视频">
+                    <source src="app/videos/starrytimer.mp4" type="video/mp4">
+                    <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
+                  </video>
+                </section>
+              </template>
+            </article>
+
+            <article class="entry">
+              <a class="project-card sea" data-category="apps" data-project="project-8" href="?project=wemai" data-scene="airmail" style="--lean:-3deg">
+                <div class="cover">
+                  <span class="sticker" aria-hidden="true"></span>
+                  <img src="app/img/works/8.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
+                  <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/mail.svg">
+                  <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+                </div>
+                <h3 translate="no">WeMai</h3>
+                <p class="kind"><span data-zh="微信聊天适配器">WeChat integration</span><span aria-hidden="true"> · </span>2025–26</p>
+                <p class="teaser" data-zh="从一句群聊消息出发，跟着它去找 MaiBot，再带一张表情包回来。">Follow a message from a WeChat group to MaiBot and back as a reply.</p>
+              </a>
+              <template>
+                <div class="project-story">
+                  <ul class="tags"><li data-zh="微信适配">WeChat</li><li data-zh="聊天机器人集成">Chatbots</li><li data-zh="界面自动化">UI automation</li></ul>
+                  <p data-zh="WeMai 是开源聊天机器人 MaiBot 的微信适配器。它通过自动操作微信界面接收和转发消息，还能识别聊天中的图片、发送表情包。">WeMai connects WeChat to the open-source chatbot MaiBot. It uses interface automation to read incoming messages and send replies, with support for recognizing images in a chat and sending emoji.</p>
+                  <dl class="facts">
+                    <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 11 月至 2026 年 1 月">November 2025 – January 2026</dd>
+                    <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Python、微信 API、界面自动化、消息处理">Python, WeChat API, UI Automation, Message Processing</dd>
+                  </dl>
+                  <a href="https://github.com/Angela459/WeMai" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 GitHub 上查看">View on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                </div>
+                <span class="project-shots">
+                    <img src="app/img/works/wemai/1.jpg" width="3840" height="2400" alt="WeMai Interface 1" data-zh-alt="WeMai 界面 1" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/wemai/2.jpg" width="3840" height="2400" alt="WeMai Interface 2" data-zh-alt="WeMai 界面 2" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/wemai/3.jpg" width="3840" height="2400" alt="WeMai Message Flow" data-zh-alt="WeMai 消息流程" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/wemai/4.jpg" width="3840" height="2400" alt="WeMai Integration" data-zh-alt="WeMai 对接示例" loading="lazy" decoding="async" hidden>
+                    <img src="app/img/works/wemai/5.jpg" width="3840" height="2400" alt="WeMai System Architecture" data-zh-alt="WeMai 系统架构" loading="lazy" decoding="async" hidden>
+                </span>
+                <section class="watch project-section" id="video">
+                  <div class="watch-heading">
+                    <h2 data-zh="演示视频">Demo video</h2>
+                    <a href="https://youtu.be/EciJqefZO-U" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+                  </div>
+                  <video controls playsinline preload="none" poster="app/img/video-posters/8.jpg" aria-label="WeMai demo" data-zh-aria-label="WeMai 演示视频">
+                    <source src="app/videos/wemai.mp4" type="video/mp4">
+                    <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
+                  </video>
+                </section>
+                <section class="architecture project-section" id="architecture">
+                  <h2 data-zh="系统架构">How WeMai works</h2>
+                  <p data-zh="MaiBot 是一个开源 AI 聊天机器人。它会记住对话、学习群友的口头禅，用表情包表达情绪，慢慢形成自己的个性。WeMai 在微信和 MaiBot 之间搭了一座桥。">MaiBot is an open-source AI chatbot. It remembers conversations, picks up expressions from a group chat and uses emoji to express emotion. WeMai carries messages and replies between WeChat and MaiBot.</p>
+                  <ol class="architecture-flow">
+                    <li>
+                      <h3 data-zh="微信监听器">Listener</h3><code>wx_Listener.py</code>
+                      <p data-zh="自动读取微信界面中收到的新消息。">Reads new messages from the WeChat interface.</p>
+                    </li>
+                    <li>
+                      <h3 data-zh="消息处理器">Processor</h3><code>wx_Processer.py</code>
+                      <p data-zh="把消息转换成 MaiBot API 能读懂的格式。">Converts the message to the format the MaiBot API expects.</p>
+                    </li>
+                    <li>
+                      <h3 data-zh="队列生产者">Producer</h3><code>mq_Producer.py</code>
+                      <p data-zh="接收 MaiBot 的回复，写入 Redis 队列。">Adds MaiBot’s reply to a Redis queue.</p>
+                    </li>
+                    <li>
+                      <h3 data-zh="队列消费者">Consumer</h3><code>mq_Consumer.py</code>
+                      <p data-zh="从 Redis 队列取出回复，发回微信。">Picks the reply up from Redis and sends it to WeChat.</p>
+                    </li>
+                  </ol>
+                  <p data-zh="程序从 main.py 启动，微信监听器、队列生产者和消费者各自运行。">The entry point, main.py, starts the listener, producer and consumer.</p>
+                </section>
+              </template>
+            </article>
+          </div>
+        </div>
+        <button type="button" class="mail-strip" data-post>
+          <span class="postkeeper">
+            <img src="app/img/mage/seated.png" loading="lazy" width="531" height="546" alt="">
+            <img src="app/img/mage/smile.png" loading="lazy" width="531" height="546" alt="">
+          </span>
+          <span class="mail-heading"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴纸邮局">Sticker post</span> <small data-count></small></span>
+          <span class="stamp-rail" aria-hidden="true"></span>
+          <span class="make-one"><span data-zh="做张明信片">Make a postcard</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+        </button>
       </div>
-      <div class="filters" role="group" aria-label="Filter projects" data-zh-aria-label="筛选作品">
-        <button type="button" data-filter="all" aria-pressed="true"><span data-zh="全部">All</span><sup>8</sup></button>
-        <button type="button" data-filter="games" aria-pressed="false"><span data-zh="游戏">Games</span><sup>3</sup></button>
-        <button type="button" data-filter="vr" aria-pressed="false">VR<sup>2</sup></button>
-        <button type="button" data-filter="apps" aria-pressed="false"><span data-zh="应用">Apps</span><sup>3</sup></button>
-      </div>
-      <div class="project-grid">
-        <a class="project-card sky" data-category="games" data-project="business-insight" data-slug="dream-pirate" href="?project=dream-pirate" style="--lean:-3deg">
-          <div class="cover">
-            <span class="sticker" aria-hidden="true">01</span>
-            <img src="app/img/works/1.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
-            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/ship.svg">
-            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-          </div>
-          <h3 translate="no">Dream Pirate</h3>
-          <p><span data-zh="3D 互动叙事">Interactive narrative</span><span aria-hidden="true"> · </span>2024</p>
-        </a>
-        <a class="project-card peach" data-category="games" data-project="kittle-panel" data-slug="inverted-ring" href="?project=inverted-ring" style="--lean:3.5deg">
-          <div class="cover">
-            <span class="sticker" aria-hidden="true">02</span>
-            <img src="app/img/works/2.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
-            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/cards.svg">
-            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-          </div>
-          <h3 translate="no">Inverted Ring</h3>
-          <p><span data-zh="三人合作卡牌">Cooperative card game</span><span aria-hidden="true"> · </span>2025</p>
-        </a>
-        <a class="project-card grape" data-category="vr" data-project="zerobmb" data-slug="beat-slash-block" href="?project=beat-slash-block" style="--lean:-2deg">
-          <div class="cover">
-            <span class="sticker" aria-hidden="true">03</span>
-            <img src="app/img/works/3.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
-            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/beat.svg">
-            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-          </div>
-          <h3 translate="no">Beat Slash Block</h3>
-          <p><span data-zh="VR 体感音游">VR rhythm game</span><span aria-hidden="true"> · </span>2025</p>
-        </a>
-        <a class="project-card melon" data-category="apps" data-project="ivpn" data-slug="wakeuprpg" href="?project=wakeuprpg" style="--lean:4deg">
-          <div class="cover">
-            <span class="sticker" aria-hidden="true">04</span>
-            <img src="app/img/works/4.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
-            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/wake.svg">
-            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-          </div>
-          <h3 translate="no">WakeUpRPG</h3>
-          <p><span data-zh="NFC 晨间冒险">NFC routine app</span><span aria-hidden="true"> · </span>2025</p>
-        </a>
-        <a class="project-card lime" data-category="games" data-project="project-5" data-slug="vampire-survivors" href="?project=vampire-survivors" style="--lean:2.5deg">
-          <div class="cover">
-            <span class="sticker" aria-hidden="true">05</span>
-            <img src="app/img/works/5.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
-            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/bat.svg">
-            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-          </div>
-          <h3 translate="no">Vampire Survivors Clone</h3>
-          <p><span data-zh="生存游戏复刻">Survival game study</span><span aria-hidden="true"> · </span>2025</p>
-        </a>
-        <a class="project-card honey" data-category="vr" data-project="project-6" data-slug="eastern-architecture" href="?project=eastern-architecture" style="--lean:-3deg">
-          <div class="cover">
-            <span class="sticker" aria-hidden="true">06</span>
-            <img src="app/img/works/6.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
-            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/roof.svg">
-            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-          </div>
-          <h3 translate="no">Realm of Eastern Architecture</h3>
-          <p><span data-zh="VR 古建博物馆">VR museum</span><span aria-hidden="true"> · </span>2025</p>
-        </a>
-        <a class="project-card pink" data-category="apps" data-project="project-7" data-slug="starrytimer" href="?project=starrytimer" style="--lean:3deg">
-          <div class="cover">
-            <span class="sticker" aria-hidden="true">07</span>
-            <img src="app/img/works/7.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
-            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/time.svg">
-            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-          </div>
-          <h3 translate="no">StarryTimer</h3>
-          <p><span data-zh="星空计时器">Focus timer</span><span aria-hidden="true"> · </span>2025</p>
-        </a>
-        <a class="project-card sea" data-category="apps" data-project="project-8" data-slug="wemai" href="?project=wemai" style="--lean:-3deg">
-          <div class="cover">
-            <span class="sticker" aria-hidden="true">08</span>
-            <img src="app/img/works/8.png" alt="" width="1024" height="1400" decoding="async" loading="lazy">
-            <img class="token" draggable="false" width="160" height="160" alt="" src="app/img/stickers/mail.svg">
-            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-          </div>
-          <h3 translate="no">WeMai</h3>
-          <p><span data-zh="微信聊天适配器">WeChat integration</span><span aria-hidden="true"> · </span>2025–26</p>
-        </a>
-      </div>
-      <button type="button" class="mail-strip" data-post>
-        <span class="mail-heading"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴纸邮局">Sticker post</span> <small data-count>0/8</small></span>
-        <span class="stamp-rail" aria-hidden="true"></span>
-        <span class="make-one"><span data-zh="做张明信片">Make a postcard</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-      </button>
     </section>
+    <div class="flight-ticket" hidden>
+      <div class="itinerary">
+        <span class="sky-label" data-zh="松手出发">Release to fly</span>
+        <div class="ticket-reel" aria-hidden="true"></div>
+        <div class="destination" role="status" aria-atomic="true"></div>
+        <small data-zh="上下选站" aria-hidden="true">Up or down to choose</small>
+      </div>
+    </div>
+    <div class="sr-only mail-receipt" role="status"></div>
+    <button type="button" class="stamp-pouch" hidden>
+      <img width="160" height="160" src="app/img/stickers/star.svg" alt="">
+      <span class="pouch-label"></span> <small data-count></small>
+      <svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg>
+    </button>
+    <template id="pop-book">
+      <div class="pop-book">
+        <div class="scenery" aria-hidden="true">
+          <div class="island"></div>
+          <svg class="paper-clouds" viewBox="0 0 620 400">
+            <use href="#sd-cloud" transform="translate(-54 186) scale(.74)"/>
+            <use href="#sd-cloud" transform="translate(531 70) scale(.47)"/>
+            <use href="#sd-star" fill="currentColor" transform="translate(36 108) scale(2.25)"/>
+            <use href="#sd-star" fill="currentColor" transform="translate(572 252) scale(2.8)"/>
+            <use href="#sd-star" fill="currentColor" transform="translate(605 224) scale(1.1)"/>
+            <use href="#sd-star" fill="#ffe252" transform="translate(11 142) scale(1.4)"/>
+          </svg>
+        </div>
+        <svg viewBox="0 0 640 195" class="binding" aria-hidden="true"><use href="#sd-tome"/></svg>
+        <svg class="chapter-art" viewBox="0 0 200 140" aria-hidden="true"><use/></svg>
+        <div class="popup">
+          <div class="folio" aria-hidden="true"></div>
+          <a class="scene-link" draggable="false" href="#works" tabindex="-1" aria-label="View project">
+            <span class="scene-image"></span>
+          </a>
+          <button class="peel" type="button" aria-label="Peel sticker">
+            <span class="peel-label"></span>
+          </button>
+        </div>
+        <button type="button" class="turn-page">
+          <span data-zh="翻一张">Flip</span>
+          <span class="page-number" aria-live="polite"></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </template>
 
     <section id="about" class="about" aria-labelledby="about-title">
       <div class="wrap">
@@ -405,7 +941,7 @@
           <div class="about-intro">
             <h2 id="about-title" class="title">
               <span data-zh="关于我">About me</span>
-              <svg viewBox="0 0 102 90" aria-hidden="true"><use href="#sd-cat"/></svg>
+              <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#sd-gem"/></svg>
             </h2>
             <h3 data-zh="从玩家到开发者">From player to developer</h3>
             <p data-zh="小时候，我最向往的是和朋友们凑在一块儿，自由自在地说笑。性格、性别、国籍都没关系，只要喜欢同一款游戏，大家就能平起平坐地玩上一局。">Growing up, what I wanted most was a place to laugh with friends and be myself. In a game, it didn’t matter where we came from, what our gender was or how different our personalities were. If we loved the same game, we were equals.</p>
@@ -453,14 +989,14 @@
     <div class="wrap">
       <div class="project-menu">
         <a class="back" href="#works"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span data-zh="返回作品">Back to work</span></a>
-        <button class="my-stamp" type="button" data-post><img src="app/img/stickers/cat.svg" alt="" width="160" height="160"><span data-zh="贴纸邮局">Sticker post</span><small data-count>0/8</small></button>
+        <button class="my-stamp" type="button" data-post><img src="app/img/mage/traveler.png" alt="" width="160" height="160"><span data-zh="贴纸邮局">Sticker post</span><small data-count></small></button>
         <button type="button" id="share"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span data-zh="复制链接">Copy link</span></button>
       </div>
       <div class="overview">
         <div id="story"></div>
         <section class="gallery" aria-label="Project images" data-zh-aria-label="项目截图">
           <button class="screen" type="button" aria-label="Enlarge image" data-zh-aria-label="放大图片">
-            <svg class="waiting-cat" viewBox="0 0 102 90" aria-hidden="true"><use href="#sd-cat"/></svg>
+            <svg class="waiting-gem" viewBox="0 0 64 64" aria-hidden="true"><use href="#sd-gem"/></svg>
             <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
           </button>
           <div class="gallery-controls">
@@ -493,15 +1029,7 @@
         </div>
       </div>
       <button class="to-top" type="button">
-        <svg viewBox="0 0 120 104" aria-hidden="true">
-          <path d="M5 45 15 41 5 31M107 27 100 39 115 41" fill="none" stroke="#fffdf3" stroke-width="5" stroke-linecap="round"/>
-          <g class="peep">
-            <use href="#sd-cat" transform="translate(9 5)"/>
-            <g fill="#fffdf3" stroke="#22223f" stroke-width="3.2">
-              <rect x="24" y="71" width="23" height="21" rx="10"/><rect x="73" y="71" width="23" height="21" rx="10"/>
-            </g>
-          </g>
-        </svg>
+        <img class="peep" src="app/img/mage/traveler.png" alt="" width="315" height="328" loading="lazy">
         <span><span data-zh="回到顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </button>
       <small translate="no">© Snowelle <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></small>
@@ -512,7 +1040,7 @@
     <div class="play-inner">
       <button type="button" class="leave-play icon-button" aria-label="Close" data-zh-aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       <section class="capsules" hidden aria-labelledby="turn-title">
-        <h2 id="turn-title" data-zh="雪猫扭蛋机">Snow Cat Gacha</h2>
+        <h2 id="turn-title" data-zh="星愿扭蛋机">Starlight Gacha</h2>
         <p class="turn-selection"></p>
         <div class="cabinet">
           <svg viewBox="0 0 420 504" aria-hidden="true" class="toy" stroke="#252448" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
@@ -547,8 +1075,8 @@
               <path d="M74 84H99L345 294H286Z" fill="white" opacity=".13" stroke="none"/>
               <path d="M31 266Q224 333 389 268L363 316 66 326Z" fill="#252448" opacity=".14" stroke="none"/>
             </g>
-            <path d="M58 61Q54 8 74 7Q86 5 132 30H289Q334 6 347 8Q363 7 362 65Z" fill="#ff7964"/>
-            <path d="M70 39 75 18 100 34M321 34 345 18 350 39" fill="#fff4d7" stroke="none"/>
+            <path d="M142 40Q137 3 183 9H237Q283 3 278 40Z" fill="#ffe779"/>
+            <use href="#sd-gem" transform="translate(187 -1) scale(.72)"/>
             <path d="M79 29Q210 5 343 29Q377 34 379 81Q210 104 41 81Q41 34 79 29Z" fill="url(#enamel)"/>
             <path d="M65 54Q77 37 104 37M318 38 333 42" stroke="#ffbea1" stroke-width="7"/>
             <text x="210" y="73" text-anchor="middle" fill="#fff3d5" stroke="none" font-family="Lilita One, sans-serif" font-size="47">Snowelle</text>
@@ -575,8 +1103,7 @@
                 <rect x="-47" y="-21" width="94" height="36" rx="14" fill="#ffcc46"/>
                 <path d="M-33 -12H27" stroke-width="6" stroke="#fff6b2"/>
                 <circle cx="0" cy="-2" r="21" fill="#fffbe7" stroke-width="4"/>
-                <path d="M-7 -1Q0 -12 7 -1Q14 10 0 7Q-14 10-7 -1" fill="#ff8271" stroke="none"/>
-                <path d="M-9 -7V-9M0 -10V-12M9 -7V-9" stroke="#ff8271" stroke-width="5"/>
+                <use href="#sd-gem" transform="translate(-20 -22) scale(.62)"/>
               </g>
             </g>
             <path d="M55 378 64 333M361 386 365 410" stroke="#ffae8a" stroke-width="7"/>
@@ -586,15 +1113,15 @@
               <image class="inside" x="-46" y="-46" width="92" height="92"/>
             </g>
           </svg>
-          <button type="button" class="crank" data-zh-aria-label="转动猫爪旋钮" aria-label="Turn the paw knob"></button>
+          <button type="button" class="crank" data-zh-aria-label="转动水晶旋钮" aria-label="Turn the crystal dial"></button>
         </div>
         <button type="button" class="turn-once"><span data-zh="扭一个！">Give it a spin!</span><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg></button>
-        <p class="turn-note" data-zh="可以点一下，也可以顺时针拧猫爪。">Tap once or turn the paw clockwise.</p>
+        <p class="turn-note" data-zh="可以点一下，也可以顺时针拧水晶。">Tap once or turn the crystal clockwise.</p>
       </section>
       <section class="prize" hidden aria-labelledby="prize-title">
         <div class="prize-paper">
           <div class="prize-picture">
-            <img class="prize-cover" src="app/img/works/1.png" decoding="async" loading="lazy" alt="" width="1024" height="1400">
+            <img class="prize-cover" src="app/img/stickers/star.svg" decoding="async" loading="lazy" alt="" width="1024" height="1400">
             <span class="ticket-letter" aria-hidden="true"></span>
           </div>
           <div class="perforation"></div>
@@ -615,7 +1142,7 @@
       <section class="studio" hidden aria-labelledby="post-title">
         <div class="studio-top">
           <h2 id="post-title"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴纸邮局">Sticker post</span></h2>
-          <span class="post-tally" data-count>0/8</span>
+          <span class="post-tally" data-count></span>
         </div>
         <div class="studio-grid">
           <div class="desk">
@@ -640,7 +1167,7 @@
               <button type="button" data-paper="aurora" aria-pressed="false"><span data-zh="极光">Aurora</span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></button>
             </div>
             <div class="palette" role="group" aria-label="Sticker sheet" data-zh-aria-label="可选贴纸"></div>
-            <p class="post-help" id="post-help" data-zh="点一下贴纸，或把它拖到明信片上。集齐八件作品的贴纸解锁极光。">Tap or drag a sticker onto the card. Open all eight projects to unlock Aurora.</p>
+            <p class="post-help" id="post-help" data-zh="点一下贴纸，或把它拖到明信片上。集齐作品贴纸解锁极光。">Tap or drag stickers onto the postcard. Collect all project stickers to unlock Aurora.</p>
             <label class="post-label" for="lettering" data-zh="给明信片写一句话">Write a message</label>
             <input id="lettering" name="greeting" type="text" maxlength="32" autocomplete="off">
             <button type="button" id="save-card" class="button"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-zh="生成明信片">Make postcard</span></button>
@@ -670,393 +1197,5 @@
     <button type="button" class="icon-button next" aria-label="Next image" data-zh-aria-label="下一张"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </dialog>
   <div class="toast" role="status"></div>
-
-  <!-- Project templates stay inert until someone opens the corresponding page. -->
-    <template id="content-dream-pirate">
-      <div class="project-story">
-        <h1 translate="no" tabindex="-1">Dream Pirate</h1>
-        <ul class="tags"><li data-zh="沉浸体验">3D</li><li data-zh="剧情驱动">Story-driven</li><li data-zh="互动叙事">Interactive</li></ul>
-        <p data-zh="《Dream Pirate》是一款用 Unity 开发的 3D 互动叙事游戏。玩家扮演一位上世纪末出生在中国的年轻人。他因接触盗版游戏而萌生了自己做游戏的梦想，长大后如愿进入了一家游戏公司。这家公司却最终在盗版的冲击下破产了。">Growing up in China at the turn of the millennium, a boy discovers games through pirated copies. They make him want to build a game of his own. Years later, he lands a job at a game studio, only to watch piracy put it out of business. I told his story through an interactive 3D world built in Unity.</p>
-        <dl class="facts">
-          <dt data-zh="项目周期">Dates</dt><dd data-zh="2024 年 4 月至 10 月">April 2024 – October 2024</dd>
-          <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、C#、3D 建模、叙事设计">Unity, C#, 3D Modeling, Narrative Design</dd>
-        </dl>
-      </div>
-      <span class="project-shots">
-          <img src="app/img/works/dream-pirate/1.jpg" width="3840" height="2400" alt="Dream Pirate Game Scene 1" data-zh-alt="Dream Pirate 游戏场景 1" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/dream-pirate/2.jpg" width="3840" height="2400" alt="Dream Pirate Game Scene 2" data-zh-alt="Dream Pirate 游戏场景 2" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/dream-pirate/3.jpg" width="3840" height="2400" alt="Dream Pirate Character Interaction" data-zh-alt="Dream Pirate 角色互动" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/dream-pirate/4.jpg" width="3347" height="1863" alt="Dream Pirate 3D Environment" data-zh-alt="Dream Pirate 三维场景" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/dream-pirate/5.jpg" width="3840" height="2400" alt="Dream Pirate Gameplay View" data-zh-alt="Dream Pirate 游戏画面" loading="lazy" decoding="async" hidden>
-      </span>
-      <section class="watch project-section" id="video">
-        <div class="watch-heading">
-          <h2 data-zh="演示视频">Demo video</h2>
-          <a href="https://youtu.be/rRBIL_VLyyI" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-        </div>
-        <video controls playsinline preload="none" poster="app/img/video-posters/1.jpg" aria-label="Dream Pirate demo" data-zh-aria-label="Dream Pirate 演示视频">
-          <source src="app/videos/dream-pirate.mp4" type="video/mp4">
-          <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
-        </video>
-      </section>
-      <section class="boards project-section" id="boards">
-        <h2 data-zh="作品展板">Design boards</h2>
-        <div class="board-list">
-          <a class="board" href="app/img/works/dream-pirate/layout/1.jpg">
-            <img src="app/img/works/dream-pirate/layout/1.jpg" alt="Dream Pirate · Design board 1" data-zh-alt="Dream Pirate · 作品展板 1" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/dream-pirate/layout/2.jpg">
-            <img src="app/img/works/dream-pirate/layout/2.jpg" alt="Dream Pirate · Design board 2" data-zh-alt="Dream Pirate · 作品展板 2" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/dream-pirate/layout/3.jpg">
-            <img src="app/img/works/dream-pirate/layout/3.jpg" alt="Dream Pirate · Design board 3" data-zh-alt="Dream Pirate · 作品展板 3" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/dream-pirate/layout/4.jpg">
-            <img src="app/img/works/dream-pirate/layout/4.jpg" alt="Dream Pirate · Design board 4" data-zh-alt="Dream Pirate · 作品展板 4" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/dream-pirate/layout/5.jpg">
-            <img src="app/img/works/dream-pirate/layout/5.jpg" alt="Dream Pirate · Design board 5" data-zh-alt="Dream Pirate · 作品展板 5" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/dream-pirate/layout/6.jpg">
-            <img src="app/img/works/dream-pirate/layout/6.jpg" alt="Dream Pirate · Design board 6" data-zh-alt="Dream Pirate · 作品展板 6" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/dream-pirate/layout/7.jpg">
-            <img src="app/img/works/dream-pirate/layout/7.jpg" alt="Dream Pirate · Design board 7" data-zh-alt="Dream Pirate · 作品展板 7" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-        </div>
-      </section>
-    </template>
-
-    <template id="content-inverted-ring">
-      <div class="project-story">
-        <h1 translate="no" tabindex="-1">Inverted Ring</h1>
-        <ul class="tags"><li data-zh="合作策略">Co-op strategy</li><li data-zh="身份反转">Role reversal</li><li data-zh="成长主题">Growing up</li></ul>
-        <p data-zh="在《Inverted Ring》中，三名玩家各自选择职业，合作探索三层地图，在抽卡对战、击败首领的过程中解锁身份反转。游戏围绕成长展开。这里没有完美的英雄，童年的幻想与成人的现实既相互冲突，又彼此依存。游戏想邀请玩家思考，接纳内心的矛盾，或许才能看见完整的自己。">Three players choose their classes and set out across a three-tier fantasy map. Draw cards, fight bosses and discover how a change of identity can turn the game around. Each hero carries the tension between childhood dreams and adult life. What if growing up means making space for both?</p>
-        <dl class="facts">
-          <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 4 月至 8 月">April 2025 – August 2025</dd>
-          <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="卡牌游戏设计、多人系统、平衡性设计">Card Game Design, Multiplayer System, Game Balance Design</dd>
-        </dl>
-      </div>
-      <span class="project-shots">
-          <img src="app/img/works/inverted-ring/1.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 1" data-zh-alt="Inverted Ring 游戏场景 1" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/inverted-ring/2.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 2" data-zh-alt="Inverted Ring 游戏场景 2" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/inverted-ring/3.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 3" data-zh-alt="Inverted Ring 游戏场景 3" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/inverted-ring/4.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 4" data-zh-alt="Inverted Ring 游戏场景 4" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/inverted-ring/5.jpg" width="1920" height="1080" alt="Inverted Ring Game Scene 5" data-zh-alt="Inverted Ring 游戏场景 5" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/inverted-ring/6.jpg" width="8192" height="6090" alt="Inverted Ring Game Scene 6" data-zh-alt="Inverted Ring 游戏场景 6" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/inverted-ring/7.jpg" width="8192" height="6090" alt="Inverted Ring Game Scene 7" data-zh-alt="Inverted Ring 游戏场景 7" loading="lazy" decoding="async" hidden>
-      </span>
-      <section class="watch project-section" id="video">
-        <div class="watch-heading">
-          <h2 data-zh="演示视频">Demo video</h2>
-          <a href="https://youtu.be/XOZqqxW_K94" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-        </div>
-        <video controls playsinline preload="none" poster="app/img/video-posters/2.jpg" aria-label="Inverted Ring demo" data-zh-aria-label="Inverted Ring 演示视频">
-          <source src="app/videos/inverted-ring.mp4" type="video/mp4">
-          <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
-        </video>
-      </section>
-      <section class="boards project-section" id="boards">
-        <h2 data-zh="作品展板">Design boards</h2>
-        <div class="board-list">
-          <a class="board" href="app/img/works/inverted-ring/layout/1.jpg">
-            <img src="app/img/works/inverted-ring/layout/1.jpg" alt="Inverted Ring · Design board 1" data-zh-alt="Inverted Ring · 作品展板 1" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/inverted-ring/layout/2.jpg">
-            <img src="app/img/works/inverted-ring/layout/2.jpg" alt="Inverted Ring · Design board 2" data-zh-alt="Inverted Ring · 作品展板 2" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/inverted-ring/layout/3.jpg">
-            <img src="app/img/works/inverted-ring/layout/3.jpg" alt="Inverted Ring · Design board 3" data-zh-alt="Inverted Ring · 作品展板 3" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/inverted-ring/layout/4.jpg">
-            <img src="app/img/works/inverted-ring/layout/4.jpg" alt="Inverted Ring · Design board 4" data-zh-alt="Inverted Ring · 作品展板 4" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/inverted-ring/layout/5.jpg">
-            <img src="app/img/works/inverted-ring/layout/5.jpg" alt="Inverted Ring · Design board 5" data-zh-alt="Inverted Ring · 作品展板 5" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/inverted-ring/layout/6.jpg">
-            <img src="app/img/works/inverted-ring/layout/6.jpg" alt="Inverted Ring · Design board 6" data-zh-alt="Inverted Ring · 作品展板 6" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/inverted-ring/layout/7.jpg">
-            <img src="app/img/works/inverted-ring/layout/7.jpg" alt="Inverted Ring · Design board 7" data-zh-alt="Inverted Ring · 作品展板 7" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-        </div>
-      </section>
-    </template>
-
-    <template id="content-beat-slash-block">
-      <div class="project-story">
-        <h1 translate="no" tabindex="-1">Beat Slash Block</h1>
-        <ul class="tags"><li data-zh="VR 音游">VR rhythm</li><li data-zh="动作机制">Action</li><li data-zh="体感交互">Movement</li></ul>
-        <p data-zh="《Beat Slash Block》是一款用 Unity 开发的 VR 节奏游戏。我把格挡、蓄力等动作游戏机制融入节奏玩法。玩家跟随节拍，用真实的肢体动作攻击敌人，在战斗中体验音乐与动作的配合。">What happens when blocking a hit or charging an attack is part of the beat? In this Unity VR game, you fight by moving your whole body. I built the rhythm mechanics around the timing of each swing, block and charge.</p>
-        <dl class="facts">
-          <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 8 月至 12 月">August 2025 – December 2025</dd>
-          <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、C#、VR 开发、节奏游戏机制">Unity, C#, VR Development, Rhythm Game Mechanics</dd>
-        </dl>
-      </div>
-      <span class="project-shots">
-          <img src="app/img/works/beat-slash-block/1.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 1" data-zh-alt="Beat Slash Block 游戏场景 1" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/beat-slash-block/2.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 2" data-zh-alt="Beat Slash Block 游戏场景 2" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/beat-slash-block/3.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 3" data-zh-alt="Beat Slash Block 游戏场景 3" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/beat-slash-block/4.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 4" data-zh-alt="Beat Slash Block 游戏场景 4" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/beat-slash-block/5.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 5" data-zh-alt="Beat Slash Block 游戏场景 5" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/beat-slash-block/6.jpg" width="3840" height="2400" alt="Beat Slash Block Game Scene 6" data-zh-alt="Beat Slash Block 游戏场景 6" loading="lazy" decoding="async" hidden>
-      </span>
-      <section class="watch project-section" id="video">
-        <div class="watch-heading">
-          <h2 data-zh="演示视频">Demo video</h2>
-          <a href="https://youtu.be/_GdWVk8gWJI" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-        </div>
-        <video controls playsinline preload="none" poster="app/img/video-posters/3.jpg" aria-label="Beat Slash Block demo" data-zh-aria-label="Beat Slash Block 演示视频">
-          <source src="app/videos/beat-slash-block.mp4" type="video/mp4">
-          <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
-        </video>
-      </section>
-      <section class="boards project-section" id="boards">
-        <h2 data-zh="作品展板">Design boards</h2>
-        <div class="board-list">
-          <a class="board" href="app/img/works/beat-slash-block/layout/1.jpg">
-            <img src="app/img/works/beat-slash-block/layout/1.jpg" alt="Beat Slash Block · Design board 1" data-zh-alt="Beat Slash Block · 作品展板 1" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/beat-slash-block/layout/2.jpg">
-            <img src="app/img/works/beat-slash-block/layout/2.jpg" alt="Beat Slash Block · Design board 2" data-zh-alt="Beat Slash Block · 作品展板 2" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/beat-slash-block/layout/3.jpg">
-            <img src="app/img/works/beat-slash-block/layout/3.jpg" alt="Beat Slash Block · Design board 3" data-zh-alt="Beat Slash Block · 作品展板 3" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/beat-slash-block/layout/4.jpg">
-            <img src="app/img/works/beat-slash-block/layout/4.jpg" alt="Beat Slash Block · Design board 4" data-zh-alt="Beat Slash Block · 作品展板 4" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/beat-slash-block/layout/5.jpg">
-            <img src="app/img/works/beat-slash-block/layout/5.jpg" alt="Beat Slash Block · Design board 5" data-zh-alt="Beat Slash Block · 作品展板 5" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/beat-slash-block/layout/6.jpg">
-            <img src="app/img/works/beat-slash-block/layout/6.jpg" alt="Beat Slash Block · Design board 6" data-zh-alt="Beat Slash Block · 作品展板 6" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-        </div>
-      </section>
-    </template>
-
-    <template id="content-wakeuprpg">
-      <div class="project-story">
-        <h1 translate="no" tabindex="-1">WakeUpRPG</h1>
-        <ul class="tags"><li data-zh="NFC 技术">NFC</li><li data-zh="任务游戏化">Quests</li><li data-zh="晨间习惯">Daily routines</li></ul>
-        <p data-zh="WakeUpRPG 是一款利用 NFC 技术培养晨间习惯的效率应用。用户给 NFC 标签设定任务，再把它们放在床头、早餐桌等位置。每次扫描标签，应用都会触发一场特定的 RPG 战斗或挑战，让起床后的待办事项连成一段冒险，鼓励用户依次完成。">Your first quest of the day starts at your bedside. Write a task to an NFC tag and place it wherever that habit happens. Each scan launches a battle or challenge in Unity, turning the trip from bed to the breakfast table into a morning RPG.</p>
-        <dl class="facts">
-          <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 9 月至 12 月">September 2025 – December 2025</dd>
-          <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、C#、NFC 集成、移动端开发">Unity, C#, NFC Integration, Mobile Development</dd>
-        </dl>
-      </div>
-      <span class="project-shots">
-          <img src="app/img/works/wakeuprpg/1.jpg" width="1080" height="2400" alt="WakeUpRPG Screenshot 1" data-zh-alt="WakeUpRPG 应用截图 1" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/wakeuprpg/2.jpg" width="1080" height="2400" alt="WakeUpRPG Screenshot 2" data-zh-alt="WakeUpRPG 应用截图 2" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/wakeuprpg/3.jpg" width="1080" height="2400" alt="WakeUpRPG Screenshot 3" data-zh-alt="WakeUpRPG 应用截图 3" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/wakeuprpg/4.jpg" width="1080" height="2400" alt="WakeUpRPG Screenshot 4" data-zh-alt="WakeUpRPG 应用截图 4" loading="lazy" decoding="async" hidden>
-      </span>
-      <section class="watch project-section" id="video">
-        <div class="watch-heading">
-          <h2 data-zh="演示视频">Demo video</h2>
-          <a href="https://youtu.be/1pHP6xFVHvk" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-        </div>
-        <video controls playsinline preload="none" poster="app/img/video-posters/4.jpg" aria-label="WakeUpRPG demo" data-zh-aria-label="WakeUpRPG 演示视频">
-          <source src="app/videos/wakeuprpg.mp4" type="video/mp4">
-          <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
-        </video>
-      </section>
-      <section class="boards project-section" id="boards">
-        <h2 data-zh="作品展板">Design boards</h2>
-        <div class="board-list">
-          <a class="board" href="app/img/works/wakeuprpg/layout/1.jpg">
-            <img src="app/img/works/wakeuprpg/layout/1.jpg" alt="WakeUpRPG · Design board 1" data-zh-alt="WakeUpRPG · 作品展板 1" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/wakeuprpg/layout/2.jpg">
-            <img src="app/img/works/wakeuprpg/layout/2.jpg" alt="WakeUpRPG · Design board 2" data-zh-alt="WakeUpRPG · 作品展板 2" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/wakeuprpg/layout/3.jpg">
-            <img src="app/img/works/wakeuprpg/layout/3.jpg" alt="WakeUpRPG · Design board 3" data-zh-alt="WakeUpRPG · 作品展板 3" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/wakeuprpg/layout/4.jpg">
-            <img src="app/img/works/wakeuprpg/layout/4.jpg" alt="WakeUpRPG · Design board 4" data-zh-alt="WakeUpRPG · 作品展板 4" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/wakeuprpg/layout/5.jpg">
-            <img src="app/img/works/wakeuprpg/layout/5.jpg" alt="WakeUpRPG · Design board 5" data-zh-alt="WakeUpRPG · 作品展板 5" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="board" href="app/img/works/wakeuprpg/layout/6.jpg">
-            <img src="app/img/works/wakeuprpg/layout/6.jpg" alt="WakeUpRPG · Design board 6" data-zh-alt="WakeUpRPG · 作品展板 6" width="2350" height="1000" loading="lazy" decoding="async">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-        </div>
-      </section>
-    </template>
-
-    <template id="content-vampire-survivors">
-      <div class="project-story">
-        <h1 translate="no" tabindex="-1">Vampire Survivors Clone</h1>
-        <ul class="tags"><li data-zh="生存玩法">Survival</li><li data-zh="局外成长">Progression</li><li data-zh="系统设计">Systems</li></ul>
-        <p data-zh="我们用 Unity 复刻了《吸血鬼幸存者》。在这个六人团队里，我担任系统程序员，负责搭建数值系统、实现局外成长机制以及开发全部界面交互。游戏复现了十余种武器和配饰，支持每局 10 分钟的生存挑战。">I was the systems programmer on a six-person Unity remake of Vampire Survivors. I built the stat system, progression between runs and every UI interaction. Each run lasts ten minutes, with more than a dozen weapons and accessories to combine.</p>
-        <dl class="facts">
-          <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 1 月至 5 月">January 2025 – May 2025</dd>
-          <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、C#、系统编程、界面开发、局外成长机制">Unity, C#, Systems Programming, UI Development, Meta-Progression</dd>
-        </dl>
-      </div>
-      <span class="project-shots">
-          <img src="app/img/works/vampire-survivors/1.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 1" data-zh-alt="Vampire Survivors Clone 游戏画面 1" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/vampire-survivors/2.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 2" data-zh-alt="Vampire Survivors Clone 游戏画面 2" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/vampire-survivors/3.jpg" width="3840" height="2400" alt="Vampire Survivors Clone UI" data-zh-alt="Vampire Survivors Clone 游戏界面" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/vampire-survivors/4.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 4" data-zh-alt="Vampire Survivors Clone 游戏画面 4" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/vampire-survivors/5.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 5" data-zh-alt="Vampire Survivors Clone 游戏画面 5" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/vampire-survivors/6.jpg" width="3840" height="2400" alt="Vampire Survivors Clone Gameplay 6" data-zh-alt="Vampire Survivors Clone 游戏画面 6" loading="lazy" decoding="async" hidden>
-      </span>
-      <section class="watch project-section" id="video">
-        <div class="watch-heading">
-          <h2 data-zh="演示视频">Demo video</h2>
-          <a href="https://youtu.be/MqvZh9Th6CM" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-        </div>
-        <video controls playsinline preload="none" poster="app/img/video-posters/5.jpg" aria-label="Vampire Survivors Clone demo" data-zh-aria-label="Vampire Survivors Clone 演示视频">
-          <source src="app/videos/vampire-survivors.mp4" type="video/mp4">
-          <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
-        </video>
-      </section>
-
-    </template>
-
-    <template id="content-eastern-architecture">
-      <div class="project-story">
-        <h1 translate="no" tabindex="-1">Realm of Eastern Architecture</h1>
-        <ul class="tags"><li data-zh="虚拟现实">Virtual reality</li><li data-zh="文化遗产">Heritage</li><li data-zh="互动博物馆">Exhibits</li></ul>
-        <p data-zh="《Realm of Eastern Architecture》是一款以中国传统建筑为主题的 VR 博物馆游戏。我们五人合作完成了这个项目，我负责实现全部交互，另外四名成员负责建模。玩家可以探索四个场景，亲手给瓦片上釉、为屋脊上的走兽排序，还能尝试拼装榫卯。">Walk through four spaces devoted to traditional Chinese architecture. Glaze a roof tile, arrange the ridge ornaments and fit mortise-and-tenon joints together with your hands. I programmed all the interactions while my four teammates modeled the spaces and objects.</p>
-        <dl class="facts">
-          <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 6 月至 10 月">June 2025 – October 2025</dd>
-          <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Unity、VR 开发、C#、交互设计、3D 建模">Unity, VR Development, C#, Interaction Design, 3D Modeling</dd>
-        </dl>
-      </div>
-      <span class="project-shots">
-          <img src="app/img/works/eastern-architecture/1.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture VR Scene 1" data-zh-alt="Realm of Eastern Architecture VR 场景 1" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/eastern-architecture/2.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture VR Scene 2" data-zh-alt="Realm of Eastern Architecture VR 场景 2" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/eastern-architecture/3.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture Interaction" data-zh-alt="Realm of Eastern Architecture 互动体验" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/eastern-architecture/4.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture Environment" data-zh-alt="Realm of Eastern Architecture 展馆环境" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/eastern-architecture/5.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture VR Scene 5" data-zh-alt="Realm of Eastern Architecture VR 场景 5" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/eastern-architecture/6.jpg" width="1920" height="1200" alt="Realm of Eastern Architecture VR Scene 6" data-zh-alt="Realm of Eastern Architecture VR 场景 6" loading="lazy" decoding="async" hidden>
-      </span>
-      <section class="watch project-section" id="video">
-        <div class="watch-heading">
-          <h2 data-zh="演示视频">Demo video</h2>
-          <a href="https://youtu.be/deW0gCkzle0" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-        </div>
-        <video controls playsinline preload="none" poster="app/img/video-posters/6.jpg" aria-label="Realm of Eastern Architecture demo" data-zh-aria-label="Realm of Eastern Architecture 演示视频">
-          <source src="app/videos/eastern-architecture.mp4" type="video/mp4">
-          <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
-        </video>
-      </section>
-
-    </template>
-
-    <template id="content-starrytimer">
-      <div class="project-story">
-        <h1 translate="no" tabindex="-1">StarryTimer</h1>
-        <ul class="tags"><li data-zh="移动应用">Mobile</li><li data-zh="成长机制">Progression</li><li data-zh="个性化设置">Customization</li></ul>
-        <p data-zh="我用 Processing 开发了 StarryTimer，一款带有成长机制、支持个性化设置的手机计时器。每完成一次计时，夜空中就会多一颗星星。每颗星都记录着你的一次努力，日积月累，整片夜空便被点亮。">Each time you finish a timer, a new star appears. Over time the sky becomes a record of the effort you put in. I built this customizable mobile timer in Processing, pairing a simple countdown with a progression system.</p>
-        <dl class="facts">
-          <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 2 月至 4 月">February 2025 – April 2025</dd>
-          <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Processing、移动端开发、界面设计、成长系统">Processing, Mobile Development, UI Design, Progression Systems</dd>
-        </dl>
-      </div>
-      <span class="project-shots">
-          <img src="app/img/works/starrytimer/1.jpg" width="576" height="1280" alt="StarryTimer Interface 1" data-zh-alt="StarryTimer 界面 1" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/starrytimer/2.jpg" width="576" height="1280" alt="StarryTimer Interface 2" data-zh-alt="StarryTimer 界面 2" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/starrytimer/3.jpg" width="576" height="1280" alt="StarryTimer Star Sky View" data-zh-alt="StarryTimer 星空视图" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/starrytimer/4.jpg" width="576" height="1280" alt="StarryTimer Customization" data-zh-alt="StarryTimer 自定义设置" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/starrytimer/5.jpg" width="576" height="1280" alt="StarryTimer Progression" data-zh-alt="StarryTimer 成长系统" loading="lazy" decoding="async" hidden>
-      </span>
-      <section class="watch project-section" id="video">
-        <div class="watch-heading">
-          <h2 data-zh="演示视频">Demo video</h2>
-          <a href="https://youtube.com/shorts/hippb22MFTs" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-        </div>
-        <video controls playsinline preload="none" poster="app/img/video-posters/7.jpg" aria-label="StarryTimer demo" data-zh-aria-label="StarryTimer 演示视频">
-          <source src="app/videos/starrytimer.mp4" type="video/mp4">
-          <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
-        </video>
-      </section>
-
-    </template>
-
-    <template id="content-wemai">
-      <div class="project-story">
-        <h1 translate="no" tabindex="-1">WeMai</h1>
-        <ul class="tags"><li data-zh="微信适配">WeChat</li><li data-zh="聊天机器人集成">Chatbots</li><li data-zh="界面自动化">UI automation</li></ul>
-        <p data-zh="WeMai 是开源聊天机器人 MaiBot 的微信适配器。它通过自动操作微信界面接收和转发消息，还能识别聊天中的图片、发送表情包。">WeMai connects WeChat to the open-source chatbot MaiBot. It uses interface automation to read incoming messages and send replies, with support for recognizing images in a chat and sending emoji.</p>
-        <dl class="facts">
-          <dt data-zh="项目周期">Dates</dt><dd data-zh="2025 年 11 月至 2026 年 1 月">November 2025 – January 2026</dd>
-          <dt data-zh="技术与设计">Tools &amp; design</dt><dd data-zh="Python、微信 API、界面自动化、消息处理">Python, WeChat API, UI Automation, Message Processing</dd>
-        </dl>
-        <a href="https://github.com/Angela459/WeMai" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 GitHub 上查看">View on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-      </div>
-      <span class="project-shots">
-          <img src="app/img/works/wemai/1.jpg" width="3840" height="2400" alt="WeMai Interface 1" data-zh-alt="WeMai 界面 1" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/wemai/2.jpg" width="3840" height="2400" alt="WeMai Interface 2" data-zh-alt="WeMai 界面 2" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/wemai/3.jpg" width="3840" height="2400" alt="WeMai Message Flow" data-zh-alt="WeMai 消息流程" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/wemai/4.jpg" width="3840" height="2400" alt="WeMai Integration" data-zh-alt="WeMai 对接示例" loading="lazy" decoding="async" hidden>
-          <img src="app/img/works/wemai/5.jpg" width="3840" height="2400" alt="WeMai System Architecture" data-zh-alt="WeMai 系统架构" loading="lazy" decoding="async" hidden>
-      </span>
-      <section class="watch project-section" id="video">
-        <div class="watch-heading">
-          <h2 data-zh="演示视频">Demo video</h2>
-          <a href="https://youtu.be/EciJqefZO-U" class="text-link" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看">Watch on YouTube</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-        </div>
-        <video controls playsinline preload="none" poster="app/img/video-posters/8.jpg" aria-label="WeMai demo" data-zh-aria-label="WeMai 演示视频">
-          <source src="app/videos/wemai.mp4" type="video/mp4">
-          <span data-zh="你的浏览器不支持播放此视频。">Your browser does not support embedded video.</span>
-        </video>
-      </section>
-      <section class="architecture project-section" id="architecture">
-        <h2 data-zh="系统架构">How WeMai works</h2>
-        <p data-zh="MaiBot 是一个开源 AI 聊天机器人。它会记住对话、学习群友的口头禅，用表情包表达情绪，慢慢形成自己的个性。WeMai 在微信和 MaiBot 之间搭了一座桥。">MaiBot is an open-source AI chatbot. It remembers conversations, picks up expressions from a group chat and uses emoji to express emotion. WeMai carries messages and replies between WeChat and MaiBot.</p>
-        <ol class="architecture-flow">
-          <li>
-            <h3 data-zh="微信监听器">Listener</h3><code>wx_Listener.py</code>
-            <p data-zh="自动读取微信界面中收到的新消息。">Reads new messages from the WeChat interface.</p>
-          </li>
-          <li>
-            <h3 data-zh="消息处理器">Processor</h3><code>wx_Processer.py</code>
-            <p data-zh="把消息转换成 MaiBot API 能读懂的格式。">Converts the message to the format the MaiBot API expects.</p>
-          </li>
-          <li>
-            <h3 data-zh="队列生产者">Producer</h3><code>mq_Producer.py</code>
-            <p data-zh="接收 MaiBot 的回复，写入 Redis 队列。">Adds MaiBot’s reply to a Redis queue.</p>
-          </li>
-          <li>
-            <h3 data-zh="队列消费者">Consumer</h3><code>mq_Consumer.py</code>
-            <p data-zh="从 Redis 队列取出回复，发回微信。">Picks the reply up from Redis and sends it to WeChat.</p>
-          </li>
-        </ol>
-        <p data-zh="程序从 main.py 启动，微信监听器、队列生产者和消费者各自运行。">The entry point, main.py, starts the listener, producer and consumer.</p>
-      </section>
-    </template>
 </body>
 </html>

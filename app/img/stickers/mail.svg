@@ -5,7 +5,7 @@
   <path d="M59 76C66 52 121 44 139 70Q161 99 132 116L137 138 111 126Q49 137 59 76Z" fill="#fff3d8"/>
   <path d="M31 69C27 53 47 48 50 60C61 47 77 63 61 76L49 84Z" fill="#fa6e7c" stroke-width="4"/>
   <path d="M81 87V95M120 82V90" stroke-width="7"/>
-  <path d="M91 100Q98 111 101 99Q109 108 113 98" stroke-width="4"/>
+  <path d="M91 100Q102 113 113 98" stroke-width="4"/>
   <path d="M75 103 81 103M121 100 128 100" stroke="#ffa092" stroke-width="7"/>
   <path d="M34 100 39 93 49 94" stroke="#278c91" stroke-width="4"/>
   <path d="M129 20V46M116 33H142" stroke-width="8" stroke="#ff9861"/>

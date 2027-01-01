@@ -90,8 +90,15 @@ for (const path of assets) {
       : "scale='min(iw," + width + ")':-2";
     encode(path, target, ['-frames:v', '1', '-vf', scale,
       '-c:v', 'libwebp', '-quality', slide ? '84' : '88']);
+    if (slide) {
+      // Small spreads can load while scrolling without fetching the full viewer image.
+      const page = target.replace(/\.webp$/, '.page.webp');
+      const previewScale = "scale='min(iw,960)':'min(ih,760)':force_original_aspect_ratio=decrease";
+      encode(path, page, ['-frames:v', '1', '-vf', previewScale, '-c:v', 'libwebp', '-quality', '82']);
+      html = html.replaceAll('src="' + path + '"', 'src="' + target + '" data-page-src="' + page + '"');
+    }
     html = html.replaceAll(path, target);
-  } else if (/\.(css|js|eot|ttf|woff2?|svg|ico|webmanifest|png|jpe?g)$/i.test(path)) {
+  } else if (/\.(css|js|eot|ttf|woff2?|svg|ico|webmanifest|webp|png|jpe?g)$/i.test(path)) {
     copy(path);
   }
 }

@@ -4,7 +4,7 @@ const motionKey = 'Snowelle.motion';
 const system = matchMedia('(prefers-reduced-motion: reduce)');
 const control = document.querySelector('#motion-switch');
 const hero = document.querySelector('.hero');
-const cat = document.querySelector('.mascot');
+const mage = document.querySelector('.mascot');
 const replay = document.querySelector('#replay');
 const letters = [...document.querySelectorAll('#word [data-letter]')];
 const effects = new Set();
@@ -109,7 +109,8 @@ export function bounce(letter, delay, step, intro = false) {
 function playTitle(intro = false) {
   if (reduced) return;
   letters.forEach((letter, i) => bounce(letter, i * 68, i, intro));
-  effect(cat.querySelector('.kitten'), [
+  if (!intro) cheer();
+  effect(mage.querySelector('.mage-world'), [
     { transform: intro ? 'translate(17%,46%) rotate(15deg)' : 'rotate(-1deg)' },
     { transform: 'translateY(-7%) rotate(-10deg)', offset: .36 },
     { transform: 'translateY(1%) rotate(4deg) scale(1.04,.96)', offset: .68 },
@@ -130,36 +131,98 @@ function playTitle(intro = false) {
   }
 }
 
-let cheerTimer;
+let wave = () => {};
 export function cheer() {
-  cat.classList.add('is-playing');
-  clearTimeout(cheerTimer);
-  cheerTimer = setTimeout(() => cat.classList.remove('is-playing'), 860);
-  effect(cat.querySelector('.cat-art'), [
-    { transform: 'rotate(-6deg)' }, { transform: 'rotate(1deg) scale(1.06,.92)' },
-    { transform: 'translateY(-8%) rotate(-11deg) scale(.98,1.08)' },
-    { transform: 'rotate(-2deg) scale(1.02,.98)' }, { transform: 'rotate(-6deg)' }
-  ], { duration: 690, easing: 'ease-in-out' });
+  if (!reduced) wave();
 }
 
-function makeCatInteractive() {
-  let frame;
-  function look(x, y) {
-    if (frame) cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      cat.style.setProperty('--look-x', x * 3 + 'px');
-      cat.style.setProperty('--look-y', y * 2.6 + 'px');
-      cat.style.setProperty('--tilt', x * 3.2 + 'deg');
-    });
+// Each atlas contains six columns of transparent frames from Snowelle's rig.
+// A still image is always available, including before decode and with motion off.
+function animateMage() {
+  const canvas = mage.querySelector('canvas');
+  const still = mage.querySelector('.stand-in');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const sources = document.querySelector('#mage-frames').content;
+  const sheets = new Map();
+  let timer = 0;
+  let active = false;
+  let waving = 0;
+  let previous = '';
+  let bow = 0;
+
+  function sheet(pose) {
+    if (!sheets.has(pose)) {
+      const img = sources.querySelector('[data-pose="' + pose + '"]').cloneNode();
+      img.decoding = 'async';
+      sheets.set(pose, img);
+      img.addEventListener('load', paint, { once: true });
+    }
+    return sheets.get(pose);
   }
-  hero.addEventListener('pointermove', event => {
-    if (reduced || event.pointerType === 'touch') return;
-    const b = cat.getBoundingClientRect();
-    const clamp = n => Math.max(-1, Math.min(1, n));
-    look(clamp((event.clientX - b.x) / b.width * 1.6 - .72),
-         clamp((event.clientY - b.y) / b.height * 1.6 - .58));
-  });
-  hero.addEventListener('pointerleave', () => look(0, 0));
+
+  function paint() {
+    clearTimeout(timer);
+    if (!active || reduced || document.hidden) return;
+    const now = performance.now();
+    if (waving && now - waving >= 2400) waving = 0;
+    let pose = waving ? 'wave' : bow ? 'bow' : 'idle';
+    let img = sheet(pose);
+    if (pose === 'wave' && !img.complete) waving = now;
+    if (pose === 'wave' && img.complete && !img.naturalWidth) waving = 0;
+    if (!img.complete || !img.naturalWidth) {
+      pose = 'idle';
+      img = sheet(pose);
+    }
+    const index = pose === 'wave' ? Math.floor((now - waving) * .015)
+      : pose === 'bow' ? bow : Math.floor(now / 125) % 24;
+    if (img.complete && img.naturalWidth && previous !== pose + index) {
+      previous = pose + index;
+      ctx.clearRect(0, 0, 640, 640);
+      ctx.drawImage(img, index % 6 * 640, Math.floor(index / 6) * 640, 640, 640, 0, 0, 640, 640);
+      still.hidden = true;
+      canvas.hidden = false;
+    }
+    if (pose !== 'bow') timer = setTimeout(paint, pose === 'idle' ? 124 : 62);
+  }
+
+  // The bow is scrubbed by the scroll position. Reverse scroll also reverses the gesture.
+  function scrub() {
+    if (!active || reduced) return;
+    const next = Math.min(17, Math.max(0, Math.round(37 * scrollY / Math.max(1, hero.offsetHeight))));
+    if (bow === next) return;
+    bow = next;
+    if (bow > 3) waving = 0;
+    paint();
+  }
+  function refresh() {
+    if (reduced) {
+      still.hidden = false;
+      canvas.hidden = true;
+      previous = '';
+      waving = 0;
+    }
+    scrub();
+    paint();
+  }
+  wave = () => {
+    if (!active) return;
+    waving = performance.now();
+    paint();
+  };
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting;
+      refresh();
+    }).observe(mage);
+  } else {
+    active = true;
+    refresh();
+  }
+  window.addEventListener('scroll', scrub, { passive: true });
+  window.addEventListener('resize', scrub);
+  document.addEventListener('visibilitychange', refresh);
+  document.addEventListener('motionchange', refresh);
 }
 
 function observeSections() {
@@ -170,7 +233,7 @@ function observeSections() {
       node.classList.toggle('offstage', !entry.isIntersecting);
       if (!entry.isIntersecting || node.classList.contains('seen')) continue;
       node.classList.add('seen');
-      if (node.matches('.project-card, .title, .quote, .board')) {
+      if (node.matches('.title, .quote, .board')) {
         effect(node, [
           { transform: 'translateY(38px) scale(.92)', opacity: 0 },
           { transform: 'translateY(-4px) scale(1.01)', opacity: 1, offset: .75 },
@@ -180,7 +243,7 @@ function observeSections() {
       }
     }
   }, { rootMargin: '35px' });
-  document.querySelectorAll('.hero, .marquee, .title, .project-card, .about, .quote, .profile, .footer')
+  document.querySelectorAll('.hero, .marquee, .title, .about, .quote, .profile, .footer')
     .forEach(node => observer.observe(node));
 }
 
@@ -194,7 +257,7 @@ export function initMotion() {
   replay.addEventListener('click', event => {
     if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && !reduced) playTitle();
   });
-  makeCatInteractive();
+  animateMage();
   observeSections();
   if (!document.querySelector('#home').hidden && !location.hash && window.scrollY < 20) playTitle(true);
 }

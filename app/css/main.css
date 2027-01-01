@@ -163,7 +163,7 @@ button:disabled { cursor: default; }
 #motion-switch .icon:last-child, .still #motion-switch .icon:first-child { display: none; }
 .still #motion-switch .icon:last-child { display: block; }
 
-/* The opening spread. Relative coordinates keep the letters and paws lined up. */
+/* The opening spread. Relative coordinates keep the letters and spellbook lined up. */
 .hero {
   position: relative;
   background: var(--gold);
@@ -230,42 +230,6 @@ button:disabled { cursor: default; }
   bottom: 0;
   border-radius: 48% 48% 22% 22%;
 }
-.cat-art {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  transform: rotate(-6deg);
-  transform-origin: 70% 75%;
-  pointer-events: none;
-}
-.kitten { width: 100%; overflow: visible; }
-.rays { position: absolute; inset: -2% -2% 0 -5%; width: 113%; max-width: none; overflow: visible; }
-.meow {
-  position: absolute;
-  top: 9%;
-  left: -3%;
-  padding: .35em .7em .37em;
-  font: 400 clamp(20px,3.3cqw,55px)/1 var(--title);
-  border-radius: 2em;
-  background: var(--cream);
-  box-shadow: 0 .1em var(--ink);
-  color: var(--ink);
-  transform: rotate(-10deg) scale(.5);
-  opacity: 0;
-  transition: opacity .18s, transform .34s var(--spring);
-}
-.meow::after {
-  content: "";
-  position: absolute;
-  top: 90%;
-  left: 60%;
-  width: .6em;
-  height: .6em;
-  background: var(--cream);
-  clip-path: polygon(0 0,100% 100%,80% 0);
-}
-.is-playing .meow { opacity: 1; transform: translate(-20%,-40%) rotate(-10deg) scale(1); }
 .lead { position: absolute; z-index: 3; bottom: 9%; left: 6.3%; }
 .intro { font-size: 3.03cqw; font-weight: 700; line-height: 1.28; letter-spacing: -.028em; }
 .intro:lang(zh) { font: 400 4.17cqw/1.25 var(--title); letter-spacing: -.032em; }
@@ -283,7 +247,7 @@ button:disabled { cursor: default; }
 }
 .play-ring .icon { width: .9em; height: .9em; }
 
-/* Let the kitten take the middle of a portrait screen. */
+/* Let the mage take the middle of a portrait screen. */
 @media (min-width: 721px) and (max-width: 890px) {
   .stage { height: clamp(510px,75vw,640px); }
   .mascot { --size: 44cqw; }
@@ -323,9 +287,6 @@ button:disabled { cursor: default; }
     display: grid;
     place-items: center;
   }
-  .cat-art { height: 100%; transform-origin: center; }
-  .mascot .kitten, .rays { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .rays { transform: scale(1.18); }
   .lead { position: relative; left: auto; bottom: auto; text-align: center; margin-top: 4cqw; }
   .intro { font-size: clamp(19px,6.24cqw,32px); }
   .intro:lang(zh) { font-size: clamp(30px,8.8cqw,48px); }
@@ -614,7 +575,7 @@ button:disabled { cursor: default; }
   min-width: 9em;
   transform: rotate(6deg);
 }
-.to-top > svg { position: absolute; left: 14%; bottom: 48%; width: 72%; }
+.to-top > .peep { position: absolute; left: 17%; bottom: 76%; width: 66%; }
 .to-top > span { justify-content: center; gap: .54em; width: 100%; color: var(--cream); border-radius: 40px; background: var(--ink); padding: .91em 1.3em; z-index: 1; }
 .to-top .icon { transform: rotate(-90deg); }
 .peep { transition: transform .36s var(--spring); }
@@ -709,33 +670,8 @@ button:disabled { cursor: default; }
   .profile-star { right: -2%; }
 }
 
-/* Each layer moves around its own pivot in the 422 × 420 drawing. */
 #word [data-letter] { animation: ripple 5.6s calc(var(--n) * 96ms + 1.45s) infinite; }
 .hero { transition: background-color .4s ease; }
-.kitten { transform-origin: 50% 88%; animation: breathe 3.2s ease-in-out infinite; }
-.tail { transform-origin: 314px 355px; animation: wag 1.65s ease-in-out infinite alternate; }
-.scarf { transform-origin: 250px 288px; animation: flutter 1.55s ease-in-out infinite alternate; }
-.band { transform-origin: 208px 190px; animation: nod 3.2s ease-in-out infinite; }
-.head-aim {
-  transform-origin: 200px 223px;
-  transform: translate(var(--look-x,0),var(--look-y,0)) rotate(var(--tilt,0deg));
-  transition: transform .45s cubic-bezier(.16,.83,.47,1.1);
-}
-.head-bob { transform-origin: 200px 223px; animation: nod 3.2s ease-in-out infinite; }
-.cat-eye { transform-origin: 131px 161px; animation: blink 5.25s infinite; }
-.catchlight { transform: translate(var(--look-x,0),var(--look-y,0)); transition: transform .25s ease-out; }
-.gamepad { transform-origin: 171px 354px; animation: play 2.4s ease-in-out infinite; }
-.paw-left { transform-origin: 55px 384px; animation: tap 2.4s .45s infinite; }
-.paw-right { transform-origin: 301px 386px; animation: tap 2.4s infinite; }
-.twinkle, .sound, .rays circle { transform-origin: center; transform-box: fill-box; }
-.twinkle { animation: glint 2.15s ease-in-out infinite; }
-.twinkle + .twinkle { animation-delay: -.74s; }
-.rays circle { animation: glint 3.2s -.87s ease-in-out infinite; }
-.sound { animation: beat 2.4s infinite; }
-.mascot:is(:hover,:focus-visible) .gamepad { animation-duration: .95s; }
-.mascot:is(:hover,:focus-visible) .tail { animation-duration: .55s; }
-.mascot:is(:hover,:focus-visible) .paw-right { animation-duration: .56s; }
-.mascot:is(:hover,:focus-visible) .paw-left { animation-duration: .67s; }
 .rattle { transform-origin: left bottom; animation: beat 3.6s infinite; }
 .about .title svg { transform-origin: center bottom; animation: hello 3.3s ease-in-out infinite; }
 .profile-star { animation: hello 4.7s -2s ease-in-out infinite; }
@@ -746,29 +682,6 @@ button:disabled { cursor: default; }
 .peep { animation: peek 4s ease-in-out infinite; }
 .to-top:hover .peep { animation: none; }
 .sprinkle { position: fixed; top: 0; left: 0; z-index: 28; pointer-events: none; overflow: visible; }
-@keyframes breathe {
-  0%,100% { transform: translateY(0) rotate(-.7deg); }
-  50% { transform: translateY(-1.65%) rotate(1.4deg); }
-}
-@keyframes nod {
-  0%,100% { transform: rotate(1deg); }
-  50% { transform: translateY(-4px) rotate(-1.7deg); }
-}
-@keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(15deg); } }
-@keyframes flutter { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
-@keyframes blink {
-  0%,36%,40%,44%,48%,100% { transform: scaleY(1); }
-  38%,46% { transform: scaleY(.05); }
-}
-@keyframes play {
-  0%,44%,100% { transform: rotate(1.45deg); }
-  23%,69% { transform: translateY(-4px) rotate(-2deg); }
-  82% { transform: translateY(-3px) rotate(-1deg); }
-}
-@keyframes tap {
-  0%,12%,26%,42%,76%,100% { transform: translateY(0); }
-  7%,21%,38%,70% { transform: translateY(5px) rotate(3deg); }
-}
 @keyframes beat {
   0%,11%,25%,100% { transform: scale(1); }
   6%,18% { transform: scale(1.14) rotate(-4deg); }
@@ -794,7 +707,6 @@ button:disabled { cursor: default; }
 }
 .offstage *, .offstage, .offstage *::after { animation-play-state: paused !important; }
 .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
-.still .head-aim, .still .catchlight { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   :root:not(.motion-on) *, :root:not(.motion-on) *::after { animation: none !important; transition: none !important; }
 }

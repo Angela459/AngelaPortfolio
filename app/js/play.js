@@ -1,237 +1,16 @@
 import { preference, t } from './i18n.js?v=pop1';
-import { effect, motionEnabled, cheer, toss, bounce } from './motion.js?v=star1';
-import { nearestLetter, pickProject, starArc, pointOnArc, clamp } from './kinetics.js?v=star1';
-import { makeMachine } from './machine.js?v=star1';
-import { makePostcard } from './postcard.js?v=star1';
+import { effect, motionEnabled, toss } from './motion.js?v=tome1';
+import { pickProject, clamp } from './kinetics.js?v=tome1';
+import { initSpells } from './spells.js?v=tome1';
+import { makeMachine } from './machine.js?v=tome1';
+import { makePostcard } from './postcard.js?v=tome1';
 
-const hooks = [
-  ['A pirated game inspires a boy to build his own. Years later, piracy costs him his job.', '一个男孩因为盗版游戏当上了开发者，后来，他工作的游戏公司也因盗版关了门。'],
-  ['Three friends, three classes. What happens when your hero’s identity flips?', '三个人，三种职业。翻开下一张牌，你的身份也会跟着反转。'],
-  ['Can you block an attack on the beat? Grab a VR controller in each hand.', '能踩着节拍挡下攻击吗？双手握住 VR 手柄，把身体也变成乐器。'],
-  ['Scan a tag by your bed to start a quest. Where will your morning routine take you?', '碰一碰床头的 NFC 标签就能开启第一关。下一场战斗会在哪儿等你？'],
-  ['Which weapons and accessories will keep you alive for ten minutes?', '面对一波波敌人，怎么搭配武器和配饰才能撑过十分钟？'],
-  ['Reach out, glaze a tile and join two pieces of wood without a single nail.', '亲手给瓦片上釉，把屋脊的走兽排好，再试试不用钉子的榫卯。'],
-  ['Every time the timer rings, another star appears in your own night sky.', '每次专注到计时结束，你的夜空里都会多出一颗星星。'],
-  ['Follow a message from a WeChat group to MaiBot and back as a reply.', '从一句群聊消息出发，跟着它去找 MaiBot，再带一张表情包回来。']
-];
 const albumKey = 'Snowelle.stickers.v1';
 const $ = s => document.querySelector(s);
-const stage = $('.stage');
-const comet = $('#comet');
-const orbit = $('#orbit');
-const note = $('.target-name');
 const dialog = $('#play-room');
 const prize = $('.prize');
 const machine = $('.capsules');
 const studio = $('.studio');
-
-function placeStar(items, choose, award) {
-  const line = orbit.querySelector('.dots');
-  const tail = orbit.querySelector('.comet-trail');
-  const string = orbit.querySelector('.thread');
-  const dust = orbit.querySelector('.dust');
-  const sky = $('.night-sky');
-  let hold = null;
-  let hover = -1;
-  let frame = 0;
-  let timer;
-  let origin, bounds, targets;
-  let flying = false;
-  let keyboard = false;
-
-  function measure() {
-    bounds = stage.getBoundingClientRect();
-    const center = node => {
-      const box = node.getBoundingClientRect();
-      return { x: box.left + box.width / 2 - bounds.left, y: box.top + box.height / 2 - bounds.top };
-    };
-    origin = center(comet);
-    targets = items.map(item => center(item.letter));
-  }
-
-  function move(p, angle = 0, scale = 1) {
-    comet.style.translate = (p.x - origin.x) + 'px ' + (p.y - origin.y) + 'px';
-    comet.style.rotate = angle + 'deg';
-    comet.style.scale = scale;
-  }
-
-  function reset() {
-    cancelAnimationFrame(frame);
-    clearTimeout(timer);
-    if (hold && comet.hasPointerCapture(hold.id)) comet.releasePointerCapture(hold.id);
-    hold = null;
-    keyboard = false;
-    flying = false;
-    hover = -1;
-    document.body.classList.remove('skyward');
-    dust.setAttribute('visibility', 'hidden');
-    stage.classList.remove('aiming', 'pulling', 'firing');
-    for (const p of [line, tail, string]) p.removeAttribute('d');
-    for (const { letter } of items) letter.classList.remove('target');
-    note.hidden = true;
-    comet.style.cssText = '';
-  }
-
-  function night(index) {
-    document.body.classList.add('skyward');
-    const x = targets[index].x;
-    sky.style.setProperty('--guide-x', bounds.left + x + 'px');
-    sky.style.setProperty('--drift', (x / bounds.width - .5) * -38 + 'px');
-  }
-
-  function aim(index, point = origin) {
-    if (flying || hold || keyboard) night(index);
-    if (index !== hover) {
-      const item = items[index];
-      hover = index;
-      stage.classList.add('aiming');
-      items.forEach(({ letter }, i) => letter.classList.toggle('target', i === index));
-      const mini = item.badge.cloneNode();
-      mini.className = '';
-      note.replaceChildren(mini, document.createTextNode(item.title));
-      note.hidden = false;
-      const limit = note.offsetWidth / 2 + 10;
-      note.style.left = clamp(targets[index].x, limit, bounds.width - limit) + 'px';
-      note.style.top = (targets[index].y + .096 * bounds.width) + 'px';
-    }
-    const [a, b, c] = starArc(point, targets[index]);
-    line.setAttribute('d', 'M' + a.x + ' ' + a.y + 'Q' + b.x + ' ' + b.y + ' ' + c.x + ' ' + c.y);
-  }
-
-  function fire(item, start) {
-    if (dialog.open || flying) return;
-    if (!hold) measure();
-    const a = start || origin;
-    const target = targets[item.index];
-    const arc = starArc(a, target);
-    const distance = Math.hypot(target.x - a.x, target.y - a.y);
-    const duration = clamp(300 + distance * .48, 330, 680);
-    const startTime = performance.now();
-    hold = null;
-    flying = true;
-    stage.classList.remove('pulling');
-    stage.classList.add('firing');
-    aim(item.index, a);
-    line.removeAttribute('d');
-    string.removeAttribute('d');
-    cheer();
-
-    function land() {
-      const x = bounds.left + target.x;
-      const y = bounds.top + target.y;
-      reset();
-      if (!dialog.open && !$('#home').hidden && stage.getBoundingClientRect().bottom > 80) {
-        award(item, 'letter', { x, y });
-      }
-    }
-
-    if (!motionEnabled()) return land();
-    function flight(now) {
-      const t = clamp((now - startTime) / duration, 0, 1);
-      const r = 1 - (1 - t) ** 1.6;
-      const point = pointOnArc(arc, r);
-      move(point, r * 365, 1 + .29 * Math.sin(r * Math.PI));
-      const path = [];
-      for (let i = 0; i <= 14; i++) {
-        const p = pointOnArc(arc, Math.max(0, r - (14 - i) * .029));
-        path.push((i ? 'L' : 'M') + p.x + ' ' + p.y);
-      }
-      tail.setAttribute('d', path.join(' '));
-      dust.removeAttribute('visibility');
-      for (let i = 0; i < dust.children.length; i++) {
-        const j = i + 1;
-        const p = pointOnArc(arc, Math.max(0, r - j * .056));
-        const spread = j * Math.sin(r * 7 + i * 1.6) * bounds.width * .006;
-        const size = (.85 + (8 - i) * .08) * Math.min(bounds.width / 990, 1.4);
-        dust.children[i].setAttribute('transform', 'translate(' + p.x + ' ' + (p.y + spread) +
-          ') rotate(' + (j * 43 + t * 135) + ') scale(' + size + ')');
-      }
-      if (t < 1) {
-        frame = requestAnimationFrame(flight);
-      } else {
-        tail.removeAttribute('d');
-        dust.setAttribute('visibility', 'hidden');
-        bounce(item.letter, 0, item.index);
-        toss(bounds.left + point.x, bounds.top + point.y, 16);
-        timer = setTimeout(land, 150);
-      }
-    }
-    frame = requestAnimationFrame(flight);
-  }
-
-  items.forEach(item => {
-    const preview = () => {
-      if (hold || flying || dialog.open) return;
-      measure();
-      aim(item.index);
-    };
-    const clear = () => { if (!hold && !flying && hover === item.index) reset(); };
-    item.letter.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') preview(); });
-    item.letter.addEventListener('pointerleave', clear);
-    item.letter.addEventListener('focus', () => { if (item.letter.matches(':focus-visible')) preview(); });
-    item.letter.addEventListener('blur', clear);
-    item.letter.addEventListener('click', () => fire(item));
-  });
-
-  comet.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || hold || flying) return;
-    reset();
-    measure();
-    hold = { id: event.pointerId, x: event.clientX, y: event.clientY, position: origin };
-    comet.setPointerCapture(event.pointerId);
-    stage.classList.add('pulling');
-    night(nearestLetter(origin.x, targets));
-  });
-
-  comet.addEventListener('pointermove', event => {
-    if (!hold || hold.id !== event.pointerId) return;
-    const dx = event.clientX - hold.x;
-    const dy = event.clientY - hold.y;
-    if (!hold.dragged && Math.hypot(dx, dy) < 6) return;
-    hold.dragged = true;
-    const x = clamp(event.clientX - bounds.x, 12, bounds.width - 12);
-    const point = {
-      x: origin.x + dx * .71,
-      y: clamp(origin.y + dy * .71, bounds.height * .19, bounds.height * .91)
-    };
-    point.x = clamp(point.x, 25, bounds.width - 25);
-    hold.position = point;
-    move(point, clamp(dx * .14, -28, 28), 1.14);
-    string.setAttribute('d', 'M' + origin.x + ' ' + origin.y + 'L' + point.x + ' ' + point.y);
-    aim(nearestLetter(x, targets), point);
-  });
-
-  comet.addEventListener('pointerup', event => {
-    if (!hold || event.pointerId !== hold.id) return;
-    fire(hold.dragged ? items[hover] : choose(items), hold.position);
-  });
-  comet.addEventListener('lostpointercapture', () => { if (hold) reset(); });
-  comet.addEventListener('click', event => {
-    if (event.detail === 0 && !flying) fire(keyboard ? items[hover] : choose(items));
-  });
-  comet.addEventListener('keydown', event => {
-    if (!['ArrowRight', 'ArrowLeft'].includes(event.key) || flying || hold) return;
-    event.preventDefault();
-    if (stage.getBoundingClientRect().top < -24) {
-      stage.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-    if (!keyboard) measure();
-    const step = event.key === 'ArrowRight' ? 1 : -1;
-    const index = keyboard ? hover + step : step === 1 ? 0 : items.length - 1;
-    keyboard = true;
-    aim((items.length + index) % items.length);
-  });
-  comet.addEventListener('blur', () => { if (keyboard && !flying) reset(); });
-  $('.mascot').addEventListener('click', () => fire(choose(items)));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') reset(); });
-  document.addEventListener('motionchange', reset);
-  window.addEventListener('resize', reset);
-  window.addEventListener('scroll', () => {
-    if ((flying || hold) && Math.abs(stage.getBoundingClientRect().y - bounds.y) > 85) reset();
-  }, { passive: true });
-  return { fire, reset };
-}
-
 
 function cardTilt(card) {
   const image = card.querySelector('.cover');
@@ -240,7 +19,7 @@ function cardTilt(card) {
     image.classList.remove('tilted');
   };
   card.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !motionEnabled()) return;
+    if (event.pointerType !== 'mouse' || !motionEnabled() || !image.offsetWidth) return;
     const rect = card.getBoundingClientRect();
     const x = clamp((event.clientX - rect.x) / rect.width, 0, 1);
     const y = clamp((event.clientY - rect.y) / rect.height, 0, 1);
@@ -296,34 +75,79 @@ function deliver(stamp, origin) {
   });
 }
 
+// Pull or tap a die-cut sticker without interrupting the visitor's scroll.
+function bindPeel(item, take) {
+  const node = item.peel;
+  const sticker = item.badge.cloneNode();
+  sticker.className = 'cutout';
+  node.prepend(sticker);
+  let grip;
+  let ignoreClick = false;
+  function release() {
+    if (!grip) return;
+    grip = null;
+    node.classList.remove('gripping');
+    sticker.style.translate = '';
+    sticker.style.rotate = '';
+  }
+  node.addEventListener('pointerdown', e => {
+    if (e.button || grip) return;
+    ignoreClick = false;
+    if (node.classList.contains('won')) return;
+    grip = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    node.setPointerCapture(e.pointerId);
+  });
+  node.addEventListener('pointermove', e => {
+    if (grip?.id !== e.pointerId) return;
+    const x = e.clientX - grip.x;
+    const y = e.clientY - grip.y;
+    if (Math.hypot(x, y) < 6 && !grip.moved) return;
+    grip.moved = true;
+    node.classList.add('gripping');
+    if (!motionEnabled()) return;
+    sticker.style.translate = x * .8 + 'px ' + (y * .8 - 6) + 'px';
+    sticker.style.rotate = clamp(x * .5, -30, 30) + 'deg';
+  });
+  node.addEventListener('pointerup', e => {
+    if (grip?.id !== e.pointerId) return;
+    ignoreClick = grip.moved;
+    const origin = sticker.getBoundingClientRect();
+    release();
+    if (ignoreClick) take(item, origin);
+  });
+  node.addEventListener('lostpointercapture', release);
+  node.addEventListener('click', e => {
+    if (!ignoreClick || !e.detail) take(item, sticker.getBoundingClientRect());
+    ignoreClick = false;
+  });
+}
+
 export function initPlay(cards, openProject) {
-  const letters = [...document.querySelectorAll('[data-letter]')];
   const rail = $('.stamp-rail');
+  const pouch = $('.stamp-pouch');
   const items = cards.map((card, index) => {
-    const letter = letters[index];
     const badge = card.querySelector('.token');
-    const color = getComputedStyle(card).getPropertyValue('--accent').trim();
-    const pin = badge.cloneNode();
-    pin.className = 'pin';
-    letter.append(pin);
-    letter.style.setProperty('--accent', color);
+    const color = getComputedStyle(card).getPropertyValue('--accent').trim() || '#ffd057';
+    const peel = card.closest('.entry').querySelector('.peel');
     const slot = badge.cloneNode();
     slot.className = 'slot';
     rail.append(slot);
     cardTilt(card);
-    return {
+    const item = {
       id: card.dataset.slug, title: card.querySelector('h3').textContent,
-      index, card, letter, badge, color, slot, stamp: badge.src,
+      index, card, peel, badge, color, slot, stamp: badge.src,
       cover: card.querySelector('.cover > img:not(.token)').src
     };
+    bindPeel(item, take);
+    return item;
   });
   let stored;
   try { stored = JSON.parse(preference(albumKey)); } catch { /* Start a new album. */ }
   const seen = new Set(items.filter(item => Array.isArray(stored) && stored.includes(item.id)));
-  let last, ticket, active, source, pool, selection, filtered;
+  let last, ticket, active, pool, selection, filtered;
   const choose = choices => pickProject(choices, seen, last);
-  const launcher = placeStar(items, choose, openTicket);
-  const dispenser = makeMachine(machine, { choose, award: item => openTicket(item, 'machine') });
+  const launcher = initSpells();
+  const dispenser = makeMachine(machine, { choose, award: openTicket });
   const post = makePostcard(studio, items, seen, card => {
     leave();
     openProject(card, false);
@@ -334,10 +158,37 @@ export function initPlay(cards, openProject) {
       node.textContent = seen.size + '/' + items.length;
     });
     for (const item of items) {
-      for (const node of [item.card, item.letter, item.slot]) node.classList.toggle('won', seen.has(item));
+      const won = seen.has(item);
+      for (const node of [item.card, item.peel, item.slot]) node.classList.toggle('won', won);
+      item.peel.querySelector('.peel-label').textContent = won ? t('Post it', '寄明信片') : t('Peel me', '揭贴纸');
+      const action = won ? t('Add to postcard', '贴到明信片上') : t('Peel sticker', '揭贴纸');
+      item.peel.setAttribute('aria-label', action + ' · ' + item.title);
     }
   }
   updateAlbum();
+  document.addEventListener('languagechange', updateAlbum);
+
+  let receipt;
+  function take(item, rect) {
+    if (!collect(item)) return openStudio(item);
+    const label = seen.size === items.length ? t('Aurora unlocked!', '极光已解锁！') : t('Sticker post', '贴纸邮局');
+    $('.mail-receipt').textContent = item.title + ' · ' + label + ' ' + seen.size + '/' + items.length;
+    pouch.querySelector('.pouch-label').textContent = label;
+    const badge = pouch.querySelector('img');
+    badge.src = item.stamp;
+    pouch.hidden = false;
+    clearTimeout(receipt);
+    receipt = setTimeout(() => {
+      if (!pouch.matches(':focus-visible,:hover')) pouch.hidden = true;
+    }, 3400);
+    toss(rect.left + rect.width / 2, rect.top + rect.height / 2, 11, .68);
+    deliver(badge, rect);
+  }
+  pouch.addEventListener('click', () => openStudio(last));
+  pouch.addEventListener('blur', () => { pouch.hidden = true; });
+  pouch.addEventListener('pointerleave', () => {
+    if (!pouch.matches(':focus-visible')) pouch.hidden = true;
+  });
 
   function collect(item) {
     last = item;
@@ -349,6 +200,7 @@ export function initPlay(cards, openProject) {
   }
 
   function show(view, focus) {
+    pouch.hidden = true;
     launcher.reset();
     if (view !== machine) dispenser.stop();
     for (const section of [machine, prize, studio]) section.hidden = section !== view;
@@ -359,28 +211,28 @@ export function initPlay(cards, openProject) {
     $(focus).focus({ preventScroll: true });
   }
 
-  function openTicket(item, method, origin) {
+  function openTicket(item) {
     const fresh = collect(item);
     ticket = item;
-    source = method;
     prize.style.setProperty('--accent', item.color);
     $('.prize-cover').src = item.cover;
     $('.prize-stamp').src = item.stamp;
-    $('.ticket-letter').textContent = item.letter.dataset.letter;
-    $('.prize-num').textContent = String(item.index + 1).padStart(2, '0') + ' / 08';
+    $('.ticket-letter').textContent = Array.from(item.title)[0];
+    $('.prize-num').textContent = String(item.index + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
     $('#prize-title').textContent = item.title;
-    $('.prize-hook').textContent = t(...hooks[item.index]);
+    $('.prize-hook').textContent = item.card.querySelector('.teaser')?.textContent || item.card.querySelector('.kind [data-zh]')?.textContent || item.title;
     $('.ticket-earned').textContent = fresh && seen.size === items.length
       ? t('Aurora unlocked!', '解锁极光！')
-      : (fresh ? t('New sticker!', '新贴纸！') : t('Collected', '已收集')) + ' ' + seen.size + '/8';
+      : (fresh ? t('New sticker!', '新贴纸！') : t('Collected', '已收集')) + ' ' + seen.size + '/' + items.length;
     $('.visit').href = item.card.href;
-    $('.try-again span').textContent = method === 'machine' ? t('Spin again', '再扭一个') : t('Another star', '再来一颗');
+    $('.try-again span').textContent = t('Spin again', '再扭一个');
     show(prize, '.visit');
-    unfold(prize, origin);
+    unfold(prize);
     stick($('.prize-stamp'), 250);
   }
 
   function openMachine() {
+    if (!pool.length) return;
     dispenser.reset(pool, selection);
     show(machine, '.turn-once');
     unfold(machine);
@@ -400,12 +252,13 @@ export function initPlay(cards, openProject) {
   }
 
   for (const btn of document.querySelectorAll('[data-spin]')) {
+    btn.disabled = !items.length;
     btn.addEventListener('click', () => {
       filtered = btn.id === 'shuffle';
       pool = filtered ? items.filter(item => !item.card.hidden) : items;
       const button = filtered ? $('[data-filter][aria-pressed="true"]') : $('[data-filter="all"]');
-      const category = button.querySelector('span')?.textContent || 'VR';
-      selection = category + ' · ' + pool.length + t(' projects', ' 件作品');
+      const category = button.querySelector('span')?.textContent || '';
+      selection = category + ' · ' + pool.length + t(pool.length === 1 ? ' project' : ' projects', ' 件作品');
       openMachine();
     });
   }
@@ -418,19 +271,16 @@ export function initPlay(cards, openProject) {
     event.preventDefault();
     const origin = $('.prize-stamp').getBoundingClientRect();
     leave();
-    openProject(ticket.card, source === 'machine' && filtered, origin);
+    openProject(ticket.card, filtered, origin);
   });
-  $('.try-again').addEventListener('click', () => {
-    if (source === 'machine') return openMachine();
-    leave();
-    launcher.fire(choose(items));
-  });
+  $('.try-again').addEventListener('click', openMachine);
   $('.leave-play').addEventListener('click', leave);
   dialog.addEventListener('cancel', event => { event.preventDefault(); leave(); });
   dialog.addEventListener('click', event => { if (event.target === dialog) leave(); });
 
   return {
     changePage(card, origin) {
+      pouch.hidden = true;
       leave();
       active = items.find(item => item.card === card);
       if (!active) return;
