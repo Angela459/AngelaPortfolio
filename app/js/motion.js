@@ -1,22 +1,18 @@
-import { preference, t } from './i18n.js?v=pop1';
+import { t } from './i18n.js?v=pop1';
 
-const motionKey = 'Snowelle.motion';
-const system = matchMedia('(prefers-reduced-motion: reduce)');
-const control = document.querySelector('#motion-switch');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.hero');
 const mage = document.querySelector('.mascot');
 const replay = document.querySelector('#replay');
 const letters = [...document.querySelectorAll('#word [data-letter]')];
 const effects = new Set();
-let choice = preference(motionKey);
-let reduced = choice ? choice === 'pause' : system.matches;
 
-export const motionEnabled = () => !reduced;
-export const scrollBehavior = () => reduced ? 'instant' : 'smooth';
+export const motionEnabled = () => !reducedMotion.matches;
+export const scrollBehavior = () => motionEnabled() ? 'smooth' : 'instant';
 
-// Keep an inventory of one-off effects so the pause control releases them immediately.
+// Cancel in-flight effects if the visitor enables reduced motion on their device.
 export function effect(element, frames, timing) {
-  if (reduced || !element?.animate) return;
+  if (!motionEnabled() || !element?.animate) return;
   const animation = element.animate(frames, timing);
   effects.add(animation);
   const clear = () => effects.delete(animation);
@@ -25,29 +21,18 @@ export function effect(element, frames, timing) {
   return animation;
 }
 
-function labelControl() {
-  const label = reduced ? t('Enable motion', '开启动效') : t('Pause motion', '暂停动效');
-  control.setAttribute('aria-label', label);
-  control.title = label;
-  replay.title = t('Home · replay the title', '回到首页 · 重播字效');
+function labelReplay() {
+  replay.title = motionEnabled() ? t('Home · replay the title', '回到首页 · 重播字效') : t('Home', '回到首页');
 }
 
-function setMotion(allow) {
-  reduced = !allow;
-  document.documentElement.classList.toggle('still', reduced);
-  document.documentElement.classList.toggle('motion-on', allow);
-  labelControl();
+function syncMotion() {
+  document.documentElement.classList.toggle('still', reducedMotion.matches);
+  labelReplay();
   document.dispatchEvent(new Event('motionchange'));
-  if (reduced) {
+  if (!motionEnabled()) {
     for (const animation of effects) animation.cancel();
     document.querySelectorAll('.sprinkle').forEach(node => node.remove());
   }
-}
-
-function toggleMotion() {
-  choice = reduced ? 'play' : 'pause';
-  preference(motionKey, choice);
-  setMotion(reduced);
 }
 
 const palette = ['#fffdf3', '#6d59e4', '#f55b5c', '#7ff5dc', '#fff682'];
@@ -71,7 +56,7 @@ function sprinkle(shape, color, size) {
 }
 
 export function toss(x, y, count, power = 1) {
-  if (reduced || !hero.animate || document.querySelectorAll('.sprinkle').length > 52) return;
+  if (!motionEnabled() || !hero.animate || document.querySelectorAll('.sprinkle').length > 52) return;
   const unit = Math.min(innerWidth / 960, 1.5) ** .5;
   for (let i = 0; i < count; i++) {
     const speed = (74 + Math.random() * 237) * unit * power;
@@ -98,7 +83,7 @@ export function toss(x, y, count, power = 1) {
 let stopReturn;
 export function bringStarHome() {
   stopReturn?.();
-  if (reduced || !hero.animate || scrollY < innerHeight) return false;
+  if (!motionEnabled() || !hero.animate || scrollY < innerHeight) return false;
   const comet = document.querySelector('#comet');
   const target = comet.getBoundingClientRect();
   const from = document.querySelector('.peep').getBoundingClientRect();
@@ -179,7 +164,7 @@ export function bounce(letter, delay, step, intro = false) {
 }
 
 function playTitle(intro = false) {
-  if (reduced) return;
+  if (!motionEnabled()) return;
   letters.forEach((letter, i) => bounce(letter, i * 68, i, intro));
   if (intro) {
     // Book and rider share the same soft landing. The title carries the bounce.
@@ -213,7 +198,7 @@ function prepareCels() {
 }
 
 export function cheer() {
-  if (reduced) return;
+  if (!motionEnabled()) return;
   const glow = mage.querySelector('.wand-light');
   effect(glow, [
     { scale: '1' }, { scale: '2.4', offset: .32 }, { scale: '1' }
@@ -255,12 +240,11 @@ function observeSections() {
 export function initMotion() {
   const ribbon = document.querySelector('.ribbon');
   ribbon.after(ribbon.cloneNode(true));
-  setMotion(!reduced);
-  control.addEventListener('click', toggleMotion);
-  document.addEventListener('languagechange', labelControl);
-  system.addEventListener?.('change', () => { if (!choice) setMotion(!system.matches); });
+  syncMotion();
+  reducedMotion.addEventListener?.('change', syncMotion);
+  document.addEventListener('languagechange', labelReplay);
   replay.addEventListener('click', event => {
-    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && !reduced) playTitle();
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) playTitle();
   });
   prepareCels();
   observeSections();

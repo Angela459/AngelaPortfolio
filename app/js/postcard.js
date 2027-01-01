@@ -1,4 +1,4 @@
-import { motionEnabled } from './motion.js?v=wish1';
+import { motionEnabled } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=tome1';
 import { preference, t } from './i18n.js?v=pop1';
 

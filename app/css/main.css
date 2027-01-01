@@ -158,10 +158,6 @@ button:disabled { cursor: default; }
   white-space: nowrap;
   transition: transform .3s var(--spring), background .2s;
 }
-#motion-switch { margin-left: clamp(-39px,-2.2vw,-14px); }
-#motion-switch .icon { width: 1em; height: 1em; }
-#motion-switch .icon:last-child, .still #motion-switch .icon:first-child { display: none; }
-.still #motion-switch .icon:last-child { display: block; }
 
 /* The opening spread. Relative coordinates keep the letters and spellbook lined up. */
 .hero {
@@ -260,8 +256,6 @@ button:disabled { cursor: default; }
   .nav { font-size: clamp(14px,3vw,17px); gap: clamp(14px,3.9vw,28px); }
   .logo { font-size: clamp(21px,5.7vw,32px); gap: .16em; }
   #language-switch { padding: .45em .6em; min-height: 32px; font-size: 14px; border-width: 2px; }
-  #motion-switch { margin-right: -10px; width: 38px; margin-left: -9px; }
-  #motion-switch .icon { width: 17px; height: 17px; }
   .stage {
     width: min(100%,545px);
     height: clamp(555px,100svh,min(218vw,940px));
@@ -298,7 +292,6 @@ button:disabled { cursor: default; }
   :root { --bounds: 91%; }
   .nav { gap: 10px; font-size: 13px; }
   .logo { font-size: 19px; }
-  #motion-switch { width: 33px; margin-left: -6px; margin-right: -5px; }
   #language-switch { font-size: 13px; }
   .actions { gap: 5cqw; }
 }
@@ -308,7 +301,6 @@ button:disabled { cursor: default; }
   .nav { font-size: 14px; gap: clamp(20px,3.2vw,30px); }
   .nav.wrap { width: min(90%,168svh); }
   .logo { font-size: clamp(21px,6svh,32px); }
-  #motion-switch { width: 36px; margin-left: -12px; }
   .stage { width: min(100%,168svh); height: max(310px,100svh); }
   #word { top: 13%; }
   .lead { bottom: 6.7%; }
@@ -717,7 +709,6 @@ button:disabled { cursor: default; }
   87% { transform: translateY(3%); }
 }
 .offstage *, .offstage, .offstage *::after { animation-play-state: paused !important; }
-.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  :root:not(.motion-on) *, :root:not(.motion-on) *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

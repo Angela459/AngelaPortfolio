@@ -1,5 +1,5 @@
 import { t } from './i18n.js?v=pop1';
-import { effect, motionEnabled, scrollBehavior, toss } from './motion.js?v=wish1';
+import { effect, motionEnabled, scrollBehavior, toss } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=tome1';
 
 // The courier doubles as a bookmark. A long route can be browsed with one

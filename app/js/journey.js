@@ -1,8 +1,8 @@
 import { preference, t, translate } from './i18n.js?v=pop1';
-import { effect, motionEnabled } from './motion.js?v=wish1';
+import { effect, motionEnabled } from './motion.js?v=motion2';
 import { clamp, smooth } from './kinetics.js?v=tome1';
-import { mountNavigator } from './flight.js?v=wish1';
-import { charmParticle } from './spells.js?v=wish1';
+import { mountNavigator } from './flight.js?v=motion2';
+import { charmParticle } from './spells.js?v=motion2';
 
 const viewKey = 'Snowelle.worksView';
 const $ = s => document.querySelector(s);
