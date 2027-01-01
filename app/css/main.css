@@ -562,6 +562,7 @@ button:disabled { cursor: default; }
 .footer .title { color: var(--cream); text-shadow: .05em .06em var(--ink); }
 .email, .social, .social a, .footer small, .to-top > span { display: flex; align-items: center; }
 .email { margin-top: 1.05em; font-size: clamp(22px,2.6vw,48px); font-weight: 600; gap: .36em; letter-spacing: -.02em; }
+.email a { font-size: clamp(16px,6.6vw,1em); overflow-wrap: anywhere; }
 #copy-email { font-size: .72em; }
 .social { gap: 1.65em; font-size: clamp(17px,1.48vw,26px); font-weight: 600; margin-top: .8em; }
 .social a { gap: .24em; }
