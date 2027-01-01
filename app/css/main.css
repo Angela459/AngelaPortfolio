@@ -223,7 +223,7 @@ button:disabled { cursor: default; }
   display: block;
   position: absolute;
   z-index: 2;
-  --size: 40cqw;
+  --size: 39.5cqw;
   width: var(--size);
   height: calc(var(--size) * 420 / 422 - 4.1%);
   right: 3.5%;
@@ -426,10 +426,8 @@ button:disabled { cursor: default; }
   place-items: center;
   isolation: isolate;
   width: 100%;
-  padding: clamp(5px,.55vw,9px);
-  border: clamp(2px,.22vw,3px) solid var(--ink);
-  box-shadow: .26vw .38vw var(--ink);
-  border-radius: clamp(14px,1.4vw,26px);
+  padding: clamp(10px,1.14vw,18px);
+  border-radius: clamp(17px,2vw,34px);
   background: var(--accent);
   transform: rotate(var(--lean)) translateY(var(--lift));
   transition: transform .43s var(--spring);
@@ -437,7 +435,8 @@ button:disabled { cursor: default; }
 .cover img {
   width: 100%;
   height: auto;
-  border-radius: clamp(8px,.85vw,16px);
+  border-radius: 4.7% / 3.5%;
+  box-shadow: 0 .4rem 1.1rem #20183721;
 }
 .sticker, .open-icon {
   position: absolute;

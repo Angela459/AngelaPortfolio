@@ -136,77 +136,93 @@ export function cheer() {
   if (!reduced) wave();
 }
 
-// Swap finished drawings on action beats. While at rest, the poster needs no render loop.
+// Each atlas contains six columns of transparent frames from Snowelle's rig.
+// A still image is always available, including before decode and with motion off.
 function animateMage() {
-  const stage = mage.closest('.stage');
-  const actor = mage.querySelector('.mage-actor');
-  const art = new Map([...actor.querySelectorAll('[data-pose]')].map(img => [img.dataset.pose, img]));
-  const player = art.get('play');
-  let visible = player;
-  let active = true;
+  const canvas = mage.querySelector('canvas');
+  const still = mage.querySelector('.stand-in');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const sources = document.querySelector('#mage-frames').content;
+  const sheets = new Map();
+  let timer = 0;
+  let active = false;
   let waving = 0;
-  let nod = 0;
+  let previous = '';
+  let bow = 0;
 
-  function show() {
-    const ready = active && !reduced && !document.hidden;
-    const aiming = stage.classList.contains('aiming');
-    const pose = !ready ? 'play' : waving ? 'wave' : aiming ? 'aim' : nod > .46 ? 'bow' : 'play';
-    const next = art.get(pose);
-    const loaded = next.complete && next.naturalWidth ? next : player;
-    if (loaded === visible) return;
-    visible.hidden = true;
-    loaded.hidden = false;
-    visible = loaded;
+  function sheet(pose) {
+    if (!sheets.has(pose)) {
+      const img = sources.querySelector('[data-pose="' + pose + '"]').cloneNode();
+      img.decoding = 'async';
+      sheets.set(pose, img);
+      img.addEventListener('load', paint, { once: true });
+    }
+    return sheets.get(pose);
   }
 
-  function scrub() {
+  function paint() {
+    clearTimeout(timer);
     if (!active || reduced || document.hidden) return;
-    const amount = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .46 || 1)));
-    if (Math.abs(nod - amount) < .001) return;
-    nod = amount;
-    if (nod > .46 && waving) stopWave();
-    actor.style.setProperty('--nod', nod.toFixed(3));
-    show();
+    const now = performance.now();
+    if (waving && now - waving >= 2400) waving = 0;
+    let pose = waving ? 'wave' : bow ? 'bow' : 'idle';
+    let img = sheet(pose);
+    if (pose === 'wave' && !img.complete) waving = now;
+    if (pose === 'wave' && img.complete && !img.naturalWidth) waving = 0;
+    if (!img.complete || !img.naturalWidth) {
+      pose = 'idle';
+      img = sheet(pose);
+    }
+    const index = pose === 'wave' ? Math.floor((now - waving) * .015)
+      : pose === 'bow' ? bow : Math.floor(now / 125) % 24;
+    if (img.complete && img.naturalWidth && previous !== pose + index) {
+      previous = pose + index;
+      ctx.clearRect(0, 0, 640, 640);
+      ctx.drawImage(img, index % 6 * 640, Math.floor(index / 6) * 640, 640, 640, 0, 0, 640, 640);
+      still.hidden = true;
+      canvas.hidden = false;
+    }
+    if (pose !== 'bow') timer = setTimeout(paint, pose === 'idle' ? 124 : 62);
   }
-  function stopWave() {
-    clearTimeout(waving);
-    waving = 0;
-    show();
+
+  // The bow is scrubbed by the scroll position. Reverse scroll also reverses the gesture.
+  function scrub() {
+    if (!active || reduced) return;
+    const next = Math.min(17, Math.max(0, Math.round(37 * scrollY / Math.max(1, hero.offsetHeight))));
+    if (bow === next) return;
+    bow = next;
+    if (bow > 3) waving = 0;
+    paint();
   }
   function refresh() {
-    if (!active || reduced || document.hidden) {
-      stopWave();
-      actor.style.removeProperty('--nod');
-      nod = 0;
+    if (reduced) {
+      still.hidden = false;
+      canvas.hidden = true;
+      previous = '';
+      waving = 0;
     }
     scrub();
-    show();
+    paint();
   }
   wave = () => {
-    if (!active || reduced) return;
-    clearTimeout(waving);
-    waving = setTimeout(stopWave, 1500);
-    show();
-    effect(actor, [
-      { transform: 'none' },
-      { transform: 'translateY(-5%) rotate(-6deg)', offset: .25 },
-      { transform: 'translateY(-2%) rotate(3deg)', offset: .61 },
-      { transform: 'none' }
-    ], { duration: 520, easing: 'ease-out' });
+    if (!active) return;
+    waving = performance.now();
+    paint();
   };
-  for (const img of art.values()) img.addEventListener('load', show, { once: true });
-  new MutationObserver(show).observe(stage, { attributes: true, attributeFilter: ['class'] });
   if (window.IntersectionObserver) {
     new IntersectionObserver(([entry]) => {
       active = entry.isIntersecting;
       refresh();
     }).observe(mage);
+  } else {
+    active = true;
+    refresh();
   }
   window.addEventListener('scroll', scrub, { passive: true });
   window.addEventListener('resize', scrub);
   document.addEventListener('visibilitychange', refresh);
   document.addEventListener('motionchange', refresh);
-  refresh();
 }
 
 function observeSections() {

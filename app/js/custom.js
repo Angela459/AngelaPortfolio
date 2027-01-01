@@ -1,8 +1,8 @@
-import { initJourney } from './journey.js?v=ink2';
-import { initPlay } from './play.js?v=ink2';
+import { initJourney } from './journey.js?v=tome1';
+import { initPlay } from './play.js?v=tome1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
-import { effect, initMotion, scrollBehavior } from './motion.js?v=ink2';
-import { mountGallery } from './gallery-init.js?v=ink2';
+import { effect, initMotion, scrollBehavior } from './motion.js?v=tome1';
+import { mountGallery } from './gallery-init.js?v=tome1';
 
 const home = document.querySelector('#home');
 const detail = document.querySelector('#detail');

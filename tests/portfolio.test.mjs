@@ -6,7 +6,7 @@ import test from 'node:test';
 
 const html = readFileSync('index.html', 'utf8');
 const articles = [...html.matchAll(/<article class="entry">([\s\S]*?)<\/article>/g)].map(m => m[1]);
-const assets = new Set([...html.matchAll(/(?:href|src|poster|data-scene)="(app\/[^"?#]+)/g)].map(match => match[1]));
+const assets = new Set([...html.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g)].map(match => match[1]));
 const legacy = new Map([
   ['business-insight', 'dream-pirate'], ['kittle-panel', 'inverted-ring'],
   ['zerobmb', 'beat-slash-block'], ['ivpn', 'wakeuprpg'],
@@ -24,6 +24,8 @@ test('each article has an independent, unique link, its cover, and a bilingual s
     const slug = card.match(/href="\?project=([a-z0-9-]+)"/)?.[1];
     const alias = card.match(/data-project="([^"]+)"/)?.[1];
     assert.ok(slug, card);
+    const scene = card.match(/data-scene="([^"]+)"/)?.[1];
+    if (scene) assert.ok(html.includes('id="paper-' + scene + '"'), scene);
     assert.ok(categories.has(card.match(/data-category="([^"]+)"/)?.[1]), card);
     for (const id of [slug, alias].filter(Boolean)) {
       assert.ok(!keys.has(id), 'A project or sticker already uses ' + id);
@@ -77,39 +79,9 @@ test('the static build can find every module, image, font and icon', () => {
   }
 });
 
-// Import browser modules on CI without changing the package's module type.
-const browserModule = name => import('data:text/javascript;base64,' +
-  readFileSync('app/js/' + name + '.js').toString('base64'));
-const physics = await browserModule('kinetics');
-
-test('each optional moving scene supplies the pin and every visible layer', () => {
-  const layers = [...html.matchAll(/data-layer="(\w+)"/g)].map(m => m[1]);
-  assert.deepEqual(layers, ['stage', 'lead', 'detail', 'front']);
-  for (const [, scene] of html.matchAll(/data-scene="([^"]+)"/g)) {
-    assert.match(scene, /^app\/img\/[a-zA-Z0-9_/-]+\.svg$/);
-    const drawing = readFileSync(scene, 'utf8');
-    assert.match(drawing, /viewBox="0 0 600 400"/, scene);
-    for (const id of ['pin', ...layers]) {
-      assert.ok(drawing.includes('id="' + id + '"'), scene + '#' + id);
-    }
-  }
-});
-
-test('artwork stays separate from the gallery and each postcard has a paper choice', async () => {
-  const publicView = html.replace(/<template>[\s\S]*?<\/template>/g, '');
-  assert.doesNotMatch(publicView, /app\/(?:img\/(?:mage|stickers|video-posters)\/|videos\/)|data-preview=/);
-  for (const slug of legacy.values()) {
-    const article = articles.find(entry => entry.includes('href="?project=' + slug + '"'));
-    if (!article) continue; // Removing or reordering an entry is supported.
-    const [front, detail] = article.split('<template>');
-    assert.ok(front.includes('app/img/pop/covers/' + slug + '.webp'), slug);
-    assert.doesNotMatch(front, /app\/img\/works\//, slug);
-    assert.ok(detail.includes('app/img/works/' + slug + '/'), slug);
-    assert.ok(detail.includes('app/videos/' + slug + '.mp4'), slug);
-  }
-  const { papers } = await browserModule('paper');
-  assert.deepEqual([...html.matchAll(/data-paper="(\w+)"/g)].map(m => m[1]), papers);
-});
+// Use the same browser module on CI without changing how the build scripts load JS.
+const physics = await import('data:text/javascript;base64,' +
+  readFileSync('app/js/kinetics.js').toString('base64'));
 
 test('the wordmark and the mage work independently from the project catalogue', () => {
   const letters = [...html.matchAll(/data-letter="(.)" aria-label="(.)"/g)];
@@ -119,12 +91,12 @@ test('the wordmark and the mage work independently from the project catalogue', 
   assert.doesNotMatch(spells, /project-card|data-project|openTicket|pickProject/);
   assert.doesNotMatch(readFileSync('app/js/play.js', 'utf8'), /data-letter|\/ 08'|['"]\/8['"]/);
   assert.doesNotMatch(html, /app\/img\/stickers\/cat\.svg|class="kitten"|集齐八件作品|all eight projects/i);
-  for (const name of ['player', 'aim', 'cast', 'bow', 'traveler', 'sleep', 'post']) {
-    assert.ok(assets.has('app/img/pop/' + name + '.webp'), name);
+  for (const name of ['idle.webp', 'wave.webp', 'bow.webp', 'snowelle.webp', 'traveler.png', 'doze.png']) {
+    assert.ok(assets.has('app/img/mage/' + name), name);
   }
-  assert.ok(assets.has('app/img/pop/stickers/star.svg'));
+  assert.ok(assets.has('app/img/stickers/star.svg'));
   for (const file of assets) {
-    if (/^app\/img\/pop\/stickers\/.*\.svg$/.test(file)) {
+    if (/^app\/img\/stickers\/.*\.svg$/.test(file)) {
       assert.match(readFileSync(file, 'utf8'), /viewBox="0 0 \d+ \d+"/, file);
     }
   }

@@ -1,6 +1,6 @@
 import { t } from './i18n.js?v=pop1';
-import { effect, motionEnabled, scrollBehavior, toss } from './motion.js?v=ink2';
-import { clamp } from './kinetics.js?v=ink2';
+import { effect, motionEnabled, scrollBehavior, toss } from './motion.js?v=tome1';
+import { clamp } from './kinetics.js?v=tome1';
 
 // The courier doubles as a bookmark. A long route can be browsed with one
 // thumb by holding at an edge. Only the three nearest stamps need rendering.
