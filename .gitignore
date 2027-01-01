@@ -1,3 +1,5 @@
 /_site/
 /.pages-cache/
 /node_modules/
+/.vs/
+/.mypy_cache/
