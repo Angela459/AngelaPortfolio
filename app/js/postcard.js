@@ -12,6 +12,7 @@ const width = 1200;
 const height = 800;
 const paper = '#fff9e7';
 const ink = '#282443';
+const isNight = scene => scene === 'night' || scene === 'aurora';
 const draftKey = 'Snowelle.postcard.v1';
 const placements = [[278, 462], [912, 271], [625, 530], [906, 510], [546, 239], [187, 254],
   [110, 555], [488, 485], [756, 320], [1090, 312], [487, 126], [112, 295], [843, 117], [1098, 580]];
@@ -19,7 +20,7 @@ const placements = [[278, 462], [912, 271], [625, 530], [906, 510], [546, 239], 
 // The landscape is painted once per paper choice. Dragging only redraws the sticker layers.
 export function paintScene(ctx, scene) {
   const [high, mid, low, mountain, shade, water, deep, foam, sun] = scenes[scene];
-  const night = scene === 'night' || scene === 'aurora';
+  const night = isNight(scene);
   const cloud = night ? (scene === 'night' ? '#c2b6ff' : '#85e2dc') : paper;
   const snow = night ? '#c9e4ff' : paper;
   const path = (d, color, stroke, weight) => {
@@ -194,6 +195,25 @@ function message(ctx, text) {
   ctx.restore();
 }
 
+// Keep the indigo silhouette visible over dark mountains. Make the paper edge
+// once per pose at export resolution so dragging still takes one draw per stamp.
+function paperCutout(img) {
+  const sheet = document.createElement('canvas');
+  const side = 640, edge = 9;
+  sheet.width = sheet.height = side + 2 * edge;
+  const ctx = sheet.getContext('2d');
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6;
+    ctx.drawImage(img, edge + edge * Math.cos(a), edge + edge * Math.sin(a), side, side);
+  }
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, sheet.width, sheet.height);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(img, edge, edge, side, side);
+  return { sheet, scale: sheet.width / side };
+}
+
 export function makePostcard(root, items, seen, visit) {
   const find = s => root.querySelector(s);
   const canvas = find('.postcard');
@@ -215,7 +235,7 @@ export function makePostcard(root, items, seen, visit) {
   ].map(([id, selector, ...name]) => {
     const badge = document.querySelector(selector).cloneNode();
     badge.loading = 'eager';
-    return { id, badge, name };
+    return { id, badge, name, character: id !== '@star' };
   });
   const art = new Map([...free, ...items].map(item => [item.id, item]));
   const available = id => art.has(id) && (art.get(id).name || seen.has(art.get(id)));
@@ -272,8 +292,12 @@ export function makePostcard(root, items, seen, visit) {
   }
 
   function stamp(ctx, s, scale) {
-    const img = art.get(s.id).badge;
+    const item = art.get(s.id);
+    const img = item.badge;
     if (!img.complete || !img.naturalWidth) return;
+    const outlined = item.character && isNight(scene);
+    if (outlined) item.cutout ??= paperCutout(img);
+    const size = outlined ? s.size * item.cutout.scale : s.size;
     ctx.save();
     ctx.translate(s.x, s.y);
     ctx.rotate(s.angle * Math.PI / 180);
@@ -281,7 +305,7 @@ export function makePostcard(root, items, seen, visit) {
     ctx.shadowOffsetY = 7;
     ctx.shadowColor = '#2824434a';
     ctx.shadowBlur = 4;
-    ctx.drawImage(img, -s.size / 2, -s.size / 2, s.size, s.size);
+    ctx.drawImage(outlined ? item.cutout.sheet : img, -size / 2, -size / 2, size, size);
     ctx.restore();
   }
 

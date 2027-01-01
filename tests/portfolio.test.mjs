@@ -106,12 +106,15 @@ test('the mage has registered, transparent poses and the postcard keeps its save
   ]);
   const exported = [...assets].filter(path => path.startsWith('app/img/mage/'));
   assert.equal(exported.length, poses.size);
-  const tags = html.match(/<img [^>]+>/g);
+  const tags = html.match(/<img [^>]*src="app\/img\/mage\/[^>]+>/g);
+  // The blink and expression frames must refresh along with the base artwork.
+  const version = tags[0].match(/\.webp(\?v=[\w-]+)"/)?.[1];
+  assert.ok(version && tags.every(tag => tag.includes('.webp' + version + '"')));
   for (const [pose, size] of poses) {
     const file = 'app/img/mage/' + pose + '.webp';
     assert.ok(assets.has(file), file);
     assert.ok(tags.some(tag =>
-      tag.includes('src="' + file + '"') && tag.includes('width="' + size + '" height="' + size + '"')), file);
+      tag.includes('src="' + file + version + '"') && tag.includes('width="' + size + '" height="' + size + '"')), file);
     const data = readFileSync(file);
     // Extended WebP, alpha flag and the 24-bit canvas dimensions (minus one).
     assert.equal(data.toString('ascii', 8, 16), 'WEBPVP8X', file);

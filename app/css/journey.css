@@ -31,7 +31,7 @@
   aspect-ratio: 1;
   left: 5%;
   bottom: 12.4%;
-  filter: drop-shadow(-1.55cqw 1.15cqw 0 #242055);
+  filter: drop-shadow(-1.55cqw 1.15cqw 0 var(--ink));
   pointer-events: auto;
   clip-path: inset(0 10% 0 9% round 13%);
 }
@@ -66,7 +66,7 @@
 .skyward .mage-actor:has(.wish.inked) :is(.greeting,.blink,.wand-light) { visibility: hidden; }
 .skyward .mage-actor:has(.wish.inked) :is(.wish,.palm-light) { opacity: 1; }
 .skyward .palm-light { box-shadow: 0 0 4cqw 2.2cqw #ffef9194; border-radius: 50%; }
-.skyward .mage-actor { filter: drop-shadow(-1.5cqw 1cqw 0 #24144f) drop-shadow(0 0 2cqw #dab6ff85); }
+.skyward .mage-actor { filter: drop-shadow(-1.5cqw 1cqw 0 var(--ink)) drop-shadow(0 0 1.65cqw #fff6c1cc); }
 .skyward .star-ring { animation: spell-orbit .72s linear infinite; }
 @keyframes spell-orbit { to { stroke-dashoffset: -40; } }
 .skyward .cast-gem { scale: .72; }
