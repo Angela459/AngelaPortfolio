@@ -1,549 +1,232 @@
-/**
- * PhotoSwipe initialization for the image gallery
- * Optimized for performance and accessibility
- */
-(function() {
-  'use strict';
-  
-  // Initialize PhotoSwipe when DOM is ready
-  document.addEventListener('DOMContentLoaded', function() {
-    initPhotoSwipeFromDOM('.my-gallery');
-    setupProjectLinks();
-  });
-  
-  /**
-   * Setup project detail links
-   * This allows clicking a button to navigate to project details
-   */
-  function setupProjectLinks() {
-    const projectButtons = document.querySelectorAll('.project-detail-link');
-    
-    projectButtons.forEach(button => {
-      button.addEventListener('click', function(e) {
-        e.stopPropagation(); // Stop event from bubbling to PhotoSwipe
-        const projectUrl = this.getAttribute('href');
-        if (projectUrl) {
-          window.open(projectUrl, '_blank');
-        }
-      });
+import { t } from './i18n.js?v=pop1';
+import { effect, motionEnabled } from './motion.js?v=pop1';
+
+const gallery = document.querySelector('.gallery');
+const screen = gallery.querySelector('.screen');
+const counter = gallery.querySelector('.count');
+const dots = gallery.querySelector('.gallery-dots');
+const viewer = document.querySelector('#viewer');
+const stage = viewer.querySelector('.viewer-stage');
+const image = new Image();
+image.alt = '';
+stage.append(image);
+const zoom = viewer.querySelector('.zoom');
+
+function wrap(index, length) {
+  return (index + length) % length;
+}
+
+function count(index, length) {
+  return [index + 1, length].map(n => String(n).padStart(2, '0')).join(' / ');
+}
+
+// Each project owns its listeners and its slideshow clock, including those on the shared dialog.
+export function mountGallery(shots) {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const on = (node, type, fn, options) => node.addEventListener(type, fn, { ...options, signal });
+  const slides = [...shots.querySelectorAll('img')];
+  const boards = [...document.querySelectorAll('.board img')];
+  const portrait = slides[0].height > slides[0].width;
+  const auto = document.createElement('button');
+  auto.type = 'button';
+  auto.className = 'icon-button slideshow';
+  auto.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>';
+  gallery.querySelector('.next').before(auto);
+  gallery.classList.toggle('portrait', portrait);
+  screen.prepend(shots);
+  let active = 0;
+  let collection = slides;
+  let zoomed = false;
+  let visible = false;
+  let playing = motionEnabled();
+  let timer;
+  let dragging;
+  let moved = false;
+  let swiped = false;
+
+  function labels() {
+    [...dots.children].forEach((dot, i) => {
+      dot.setAttribute('aria-label', t('Show image ' + (i + 1), '查看第 ' + (i + 1) + ' 张图'));
     });
+    const label = playing ? t('Pause slideshow', '暂停轮播') : t('Play slideshow', '开始轮播');
+    auto.setAttribute('aria-label', label);
+    auto.title = label;
+    auto.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play');
+    counter.setAttribute('aria-live', playing ? 'off' : 'polite');
+    zoom.setAttribute('aria-label', zoomed ? t('Zoom out', '缩小') : t('Zoom in', '放大'));
   }
-  
-  /**
-   * Initializes PhotoSwipe from DOM elements
-   * @param {string} gallerySelector - Gallery selector
-   */
-  function initPhotoSwipeFromDOM(gallerySelector) {
-    // Parse slide data (url, title, size) from DOM elements
-    var parseThumbnailElements = function(el) {
-      var thumbElements = el.querySelectorAll('figure'),
-          items = [],
-          figureEl,
-          linkEl,
-          size,
-          item;
 
-      for(var i = 0; i < thumbElements.length; i++) {
-        figureEl = thumbElements[i];
-        
-        // Include only element nodes
-        if(figureEl.nodeType !== 1) {
-          continue;
-        }
-
-        linkEl = figureEl.children[0]; // <a> element
-        
-        // Create slide object
-        if (linkEl.getAttribute('data-size')) {
-          size = linkEl.getAttribute('data-size').split('x');
-        } else {
-          // Default size if data-size is missing
-          size = ['900', '1200'];
-        }
-        
-        item = {
-          src: linkEl.getAttribute('href'),
-          w: parseInt(size[0], 10),
-          h: parseInt(size[1], 10)
-        };
-
-        if(linkEl.children.length > 0) {
-          // <img> thumbnail element, retrieving thumbnail url
-          item.msrc = linkEl.children[0].getAttribute('src');
-        } 
-
-        item.el = figureEl; // save link to element for getThumbBoundsFn
-        
-        // Caption handling with project link button
-        if(figureEl.children.length > 1) {
-          const figcaption = figureEl.children[1];
-          let captionHTML = figcaption.innerHTML;
-          
-          // Extract project URL if it exists
-          const projectBtn = figcaption.querySelector('.project-detail-link');
-          const projectUrl = projectBtn ? projectBtn.getAttribute('href') : null;
-          
-          // Add "View Project" button to PhotoSwipe caption if URL exists
-          if (projectUrl) {
-            captionHTML += `<div class="pswp__project-link">
-              <a href="${projectUrl}" class="btn btn-solid" target="_blank">
-                <span class="btn-caption">View Project</span>
-              </a>
-            </div>`;
-          }
-          
-          item.title = captionHTML;
-        }
-
-        items.push(item);
-      }
-
-      return items;
-    };
-
-    // Find nearest parent element
-    var closest = function closest(el, fn) {
-      return el && ( fn(el) ? el : closest(el.parentNode, fn) );
-    };
-
-    // Triggers when user clicks on thumbnail
-    var onThumbnailsClick = function(e) {
-      e = e || window.event;
-      
-      // Don't open PhotoSwipe if clicking on project link button
-      if (e.target.classList.contains('project-detail-link') || 
-          e.target.closest('.project-detail-link')) {
-        return true;
-      }
-      
-      e.preventDefault ? e.preventDefault() : e.returnValue = false;
-
-      var eTarget = e.target || e.srcElement;
-
-      // Find root element of slide
-      var clickedListItem = closest(eTarget, function(el) {
-        return (el.tagName && el.tagName.toUpperCase() === 'FIGURE');
-      });
-
-      if(!clickedListItem) {
-        return;
-      }
-
-      // Find index of clicked item by looping through all child nodes
-      var clickedGallery = clickedListItem.parentNode,
-          childNodes = clickedListItem.parentNode.childNodes,
-          numChildNodes = childNodes.length,
-          nodeIndex = 0,
-          index;
-
-      for (var i = 0; i < numChildNodes; i++) {
-        if(childNodes[i].nodeType !== 1) { 
-          continue; 
-        }
-
-        if(childNodes[i] === clickedListItem) {
-          index = nodeIndex;
-          break;
-        }
-        nodeIndex++;
-      }
-
-      if(index >= 0) {
-        // Open PhotoSwipe if valid index found
-        openPhotoSwipe( index, clickedGallery );
-      }
-      return false;
-    };
-
-    // Parse picture index and gallery index from URL (#&pid=1&gid=2)
-    var photoswipeParseHash = function() {
-      var hash = window.location.hash.substring(1),
-      params = {};
-
-      if(hash.length < 5) {
-        return params;
-      }
-
-      var vars = hash.split('&');
-      for (var i = 0; i < vars.length; i++) {
-        if(!vars[i]) {
-          continue;
-        }
-        var pair = vars[i].split('=');  
-        if(pair.length < 2) {
-          continue;
-        }           
-        params[pair[0]] = pair[1];
-      }
-
-      if(params.gid) {
-        params.gid = parseInt(params.gid, 10);
-      }
-
-      return params;
-    };
-
-    var openPhotoSwipe = function(index, galleryElement, disableAnimation, fromURL) {
-      var pswpElement = document.querySelectorAll('.pswp')[0],
-          gallery,
-          options,
-          items;
-
-      items = parseThumbnailElements(galleryElement);
-
-      // Define options (if needed)
-      options = {
-        // Define gallery index (for URL)
-        galleryUID: galleryElement.getAttribute('data-pswp-uid'),
-
-        getThumbBoundsFn: function(index) {
-          // See Options -> getThumbBoundsFn section of documentation for more info
-          var thumbnail = items[index].el.getElementsByTagName('img')[0], // find thumbnail
-              pageYScroll = window.pageYOffset || document.documentElement.scrollTop,
-              rect = thumbnail.getBoundingClientRect(); 
-
-          return {x:rect.left, y:rect.top + pageYScroll, w:rect.width};
-        },
-
-        // History & focus options
-        history: false,
-        focus: true,
-        
-        // UI options for better mobile experience
-        showAnimationDuration: 300,
-        hideAnimationDuration: 300,
-        
-        // Allow HTML in captions
-        addCaptionHTMLFn: function(item, captionEl) {
-          if(!item.title) {
-            captionEl.children[0].innerHTML = '';
-            return false;
-          }
-          captionEl.children[0].innerHTML = item.title;
-          return true;
-        }
-      };
-
-      // PhotoSwipe opened from URL
-      if(fromURL) {
-        if(options.galleryPIDs) {
-          // Parse real index when custom PIDs are used 
-          for(var j = 0; j < items.length; j++) {
-            if(items[j].pid == index) {
-              options.index = j;
-              break;
-            }
-          }
-        } else {
-          // In URL indexes start from 1
-          options.index = parseInt(index, 10) - 1;
-        }
-      } else {
-        options.index = parseInt(index, 10);
-      }
-
-      // Exit if index not found
-      if( isNaN(options.index) ) {
-        return;
-      }
-
-      if(disableAnimation) {
-        options.showAnimationDuration = 0;
-      }
-
-      // Pass data to PhotoSwipe and initialize it
-      gallery = new PhotoSwipe( pswpElement, PhotoSwipeUI_Default, items, options);
-      gallery.init();
-      
-      // Handle project link clicks inside PhotoSwipe
-      gallery.listen('initialZoomInEnd', function() {
-        const projectLinks = document.querySelectorAll('.pswp__project-link a');
-        projectLinks.forEach(link => {
-          link.addEventListener('click', function(e) {
-            e.stopPropagation();
-          });
-        });
-      });
-    };
-
-    // Loop through all gallery elements and bind events
-    var galleryElements = document.querySelectorAll( gallerySelector );
-
-    for(var i = 0, l = galleryElements.length; i < l; i++) {
-      galleryElements[i].setAttribute('data-pswp-uid', i+1);
-      galleryElements[i].onclick = onThumbnailsClick;
-    }
-
-    // Parse URL and open gallery if it contains #&pid=3&gid=1
-    var hashData = photoswipeParseHash();
-    if(hashData.pid && hashData.gid) {
-      openPhotoSwipe( hashData.pid ,  galleryElements[ hashData.gid - 1 ], true, true );
+  function clock() {
+    clearTimeout(timer);
+    if (playing && visible && !document.hidden && !viewer.open) {
+      timer = setTimeout(() => show(active + 1, false), 6500);
     }
   }
 
-})();
-
-/**
- * Project Sharing Functionality
- * Handles sharing project details via social media, link copying, and QR code display
- */
-
-document.addEventListener('DOMContentLoaded', function() {
-  // Initialize project sharing functionality
-  initProjectSharing();
-  
-  // Check if URL has project parameter and open correct panel
-  handleUrlParameters();
-});
-
-/**
- * Check if URL contains project parameter and open the appropriate panel
- */
-function handleUrlParameters() {
-  const projectId = new URLSearchParams(location.search).get('project');
-  if (!projectId) return;
-
-  // Open through the normal controls so a localized deep link also starts
-  // its slideshow and diagram. Match only the portfolio's real project IDs.
-  const link = Array.from(document.querySelectorAll('.project-detail-link'))
-    .find(button => button.dataset.project === projectId);
-  if (!link) return;
-  setTimeout(() => {
-    document.getElementById('works-trigger').click();
-    link.click();
-  }, 500);
-}
-
-/**
- * Initialize all project sharing functionality
- */
-function initProjectSharing() {
-  // Setup link copy functionality
-  setupLinkCopy();
-  
-  // Setup social sharing buttons
-  setupSocialSharing();
-  
-  // Add notification container for copy confirmation
-  addCopyNotification();
-}
-
-/**
- * Setup functionality for copying project links
- */
-function setupLinkCopy() {
-  // Setup copy button functionality
-  const copyButtons = document.querySelectorAll('.share-btn.copy');
-  copyButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      const projectId = this.getAttribute('data-project');
-      const linkElement = document.querySelector(`.project-direct-link[data-project="${projectId}"]`);
-      
-      if (linkElement) {
-        copyToClipboard(linkElement.textContent);
-        showCopyNotification();
-      }
-    });
-  });
-  
-  // Setup direct link click-to-copy
-  const directLinks = document.querySelectorAll('.project-direct-link');
-  directLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      copyToClipboard(this.textContent);
-      showCopyNotification();
-    });
-  });
-}
-
-/**
- * Setup social media sharing buttons
- */
-function setupSocialSharing() {
-  // LinkedIn sharing
-  const linkedInButtons = document.querySelectorAll('.share-btn.linkedin');
-  linkedInButtons.forEach(button => {
-    button.addEventListener('click', function(e) {
-      e.preventDefault();
-      const projectId = this.getAttribute('data-project');
-      const projectPanel = document.getElementById(`project-${projectId}`);
-      
-      if (projectPanel) {
-        const title = projectPanel.querySelector('h3').textContent;
-        const url = getProjectLink(projectId);
-        const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`;
-        window.open(linkedInUrl, 'share-linkedin', 'width=580,height=520');
-      }
-    });
-  });
-  
-  // Twitter sharing
-  const twitterButtons = document.querySelectorAll('.share-btn.twitter');
-  twitterButtons.forEach(button => {
-    button.addEventListener('click', function(e) {
-      e.preventDefault();
-      const projectId = this.getAttribute('data-project');
-      const projectPanel = document.getElementById(`project-${projectId}`);
-      
-      if (projectPanel) {
-        const title = projectPanel.querySelector('h3').textContent;
-        const url = getProjectLink(projectId);
-        const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
-        window.open(twitterUrl, 'share-twitter', 'width=550,height=450');
-      }
-    });
-  });
-  
-  // Facebook sharing
-  const facebookButtons = document.querySelectorAll('.share-btn.facebook');
-  facebookButtons.forEach(button => {
-    button.addEventListener('click', function(e) {
-      e.preventDefault();
-      const projectId = this.getAttribute('data-project');
-      const projectPanel = document.getElementById(`project-${projectId}`);
-      
-      if (projectPanel) {
-        const url = getProjectLink(projectId);
-        const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-        window.open(facebookUrl, 'share-facebook', 'width=580,height=520');
-      }
-    });
-  });
-  
-  // WhatsApp sharing
-  const whatsAppButtons = document.querySelectorAll('.share-btn.whatsapp');
-  whatsAppButtons.forEach(button => {
-    button.addEventListener('click', function(e) {
-      e.preventDefault();
-      const projectId = this.getAttribute('data-project');
-      const projectPanel = document.getElementById(`project-${projectId}`);
-      
-      if (projectPanel) {
-        const title = projectPanel.querySelector('h3').textContent;
-        const url = getProjectLink(projectId);
-        const whatsAppUrl = `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`;
-        window.open(whatsAppUrl, 'share-whatsapp', 'width=580,height=520');
-      }
-    });
-  });
-}
-
-/**
- * Add copy notification element to the DOM
- */
-function addCopyNotification() {
-  if (!document.querySelector('.copy-notification')) {
-    const notificationDiv = document.createElement('div');
-    notificationDiv.className = 'copy-notification';
-    notificationDiv.setAttribute('role', 'status');
-    document.body.appendChild(notificationDiv);
+  function setPlaying(enabled) {
+    playing = enabled;
+    labels();
+    clock();
   }
-}
 
-/**
- * Show notification when link is copied
- * @param {string} message - The message to display in the notification
- */
-function showCopyNotification() {
-  const notification = document.querySelector('.copy-notification');
-  if (notification) {
-    notification.textContent = document.documentElement.lang === 'zh-CN' ? '链接已复制' : 'Link copied to clipboard!';
-    notification.classList.add('show');
-    
-    setTimeout(() => {
-      notification.classList.remove('show');
-    }, 2000);
+  function expand(value) {
+    zoomed = value;
+    viewer.classList.toggle('zoomed', value);
+    labels();
+    if (!value) {
+      image.style.removeProperty('width');
+      image.style.removeProperty('height');
+      return;
+    }
+    const ratio = image.naturalWidth / image.naturalHeight || 1;
+    const width = Math.min(stage.clientWidth, stage.clientHeight * ratio);
+    const scale = Math.max(2, Math.min(3.6, image.naturalWidth / width));
+    image.style.width = width * scale + 'px';
+    image.style.height = width * scale / ratio + 'px';
+    stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+    stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
   }
-}
 
-/**
- * Copy text to clipboard
- * @param {string} text - The text to copy
- */
-function copyToClipboard(text) {
-  // Use navigator.clipboard API if available (more modern)
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text)
-      .catch(err => {
-        // Fallback to older method if navigator.clipboard fails
-        fallbackCopyToClipboard(text);
+  function show(index, manual = true) {
+    if (manual) setPlaying(false);
+    const direction = index >= active ? 1 : -1;
+    active = wrap(index, collection.length);
+    const source = collection[active];
+    if (collection === slides) {
+      slides.forEach((slide, i) => {
+        const side = i === wrap(active - 1, slides.length) ? 'left' :
+          i === wrap(active + 1, slides.length) ? 'right' : '';
+        slide.hidden = i !== active && !(portrait && side);
+        slide.setAttribute('aria-hidden', String(i !== active));
+        slide.className = i === active ? 'central' : side;
+        dots.children[i].setAttribute('aria-pressed', String(i === active));
       });
-  } else {
-    // Use fallback for older browsers
-    fallbackCopyToClipboard(text);
+      counter.textContent = count(active, slides.length);
+      if (!viewer.open) {
+        effect(source, [
+          { opacity: .42, transform: 'translateX(' + (8 * direction) + '%) scale(.96)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 310, easing: 'ease-out' });
+      }
+    }
+    if (viewer.open) {
+      expand(false);
+      viewer.querySelector('.viewer-count').textContent = count(active, collection.length);
+      image.alt = source.alt;
+      image.src = source.src;
+      effect(image, [{ opacity: .5 }, { opacity: 1 }], { duration: 170 });
+    }
+    clock();
   }
-}
 
-/**
- * Fallback method for copying to clipboard in older browsers
- * @param {string} text - The text to copy
- */
-function fallbackCopyToClipboard(text) {
-  // Create a temporary input element
-  const input = document.createElement('input');
-  input.style.position = 'fixed';
-  input.style.opacity = 0;
-  input.value = text;
-  document.body.appendChild(input);
-  
-  // Select and copy the text
-  input.select();
-  document.execCommand('copy');
-  
-  // Remove the temporary element
-  document.body.removeChild(input);
-}
+  function enlarge(group, index) {
+    setPlaying(false);
+    collection = group;
+    viewer.showModal();
+    show(index);
+  }
 
-/**
- * Add sharing functionality to each project detail
- * This is called when new project details are added dynamically
- * @param {string} projectId - The ID of the project
- */
-function addSharingToProject(projectId) {
-  // Setup copy functionality
-  setupProjectLinkCopy(projectId);
-  
-  // Setup social sharing
-  setupProjectSocialSharing(projectId);
-}
+  function resetViewer() {
+    expand(false);
+    image.removeAttribute('src');
+    collection = slides;
+    active = slides.findIndex(slide => slide.classList.contains('central'));
+  }
 
-/**
- * Social media sharing functions
- */
-function shareOnLinkedIn(projectId) {
-  const projectUrl = getProjectLink(projectId);
-  const title = document.querySelector(`#project-${projectId} h3`).textContent;
-  const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(projectUrl)}&title=${encodeURIComponent(title)}`;
-  window.open(shareUrl, 'share-linkedin', 'width=580,height=520');
-}
-
-function shareOnTwitter(projectId) {
-  const projectUrl = getProjectLink(projectId);
-  const title = document.querySelector(`#project-${projectId} h3`).textContent;
-  const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(projectUrl)}`;
-  window.open(shareUrl, 'share-twitter', 'width=550,height=450');
-}
-
-function shareOnFacebook(projectId) {
-  const projectUrl = getProjectLink(projectId);
-  const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(projectUrl)}`;
-  window.open(shareUrl, 'share-facebook', 'width=580,height=520');
-}
-
-function shareOnWhatsApp(projectId) {
-  const projectUrl = getProjectLink(projectId);
-  const title = document.querySelector(`#project-${projectId} h3`).textContent;
-  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${title}\n${projectUrl}`)}`;
-  window.open(shareUrl, 'share-whatsapp', 'width=580,height=520');
-}
-
-function copyProjectLink(projectId) {
-  const projectUrl = getProjectLink(projectId);
-  navigator.clipboard.writeText(projectUrl).then(() => {
-    const notification = document.querySelector(`[data-project="${projectId}"]`).nextElementSibling;
-    notification.style.display = 'block';
-    setTimeout(() => {
-      notification.style.display = 'none';
-    }, 2000);
+  slides.forEach((slide, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    on(dot, 'click', () => show(i));
+    dots.append(dot);
   });
+  boards.forEach((board, i) => {
+    on(board.closest('a'), 'click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      enlarge(boards, i);
+    });
+  });
+
+  on(screen, 'click', () => { if (!swiped) enlarge(slides, active); });
+  on(auto, 'click', () => setPlaying(!playing));
+  on(viewer.querySelector('.close'), 'click', () => viewer.close());
+  on(viewer, 'close', resetViewer);
+  on(viewer, 'click', event => { if (event.target === viewer) viewer.close(); });
+  on(zoom, 'click', () => expand(!zoomed));
+  on(image, 'click', () => { if (!swiped && !moved) expand(!zoomed); });
+  on(window, 'resize', () => { if (viewer.open && zoomed) expand(true); });
+
+  for (const group of [gallery, viewer]) {
+    on(group.querySelector('.prev'), 'click', () => show(active - 1));
+    on(group.querySelector('.next'), 'click', () => show(active + 1));
+  }
+  on(document, 'keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || zoomed) return;
+    if (!viewer.open && (!visible || event.target.matches('video, input, textarea, [contenteditable]'))) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(active + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  for (const area of [screen, stage]) {
+    let start;
+    on(area, 'touchstart', event => {
+      swiped = false;
+      start = !zoomed && event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    on(area, 'touchend', event => {
+      if (!start || zoomed) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        swiped = true;
+        show(active + (dx < 0 ? 1 : -1));
+      }
+      start = null;
+    }, { passive: true });
+    on(area, 'pointerdown', () => { swiped = false; });
+  }
+
+  // At full size allow natural touch scrolling and click-and-drag panning with a mouse.
+  on(image, 'dragstart', event => event.preventDefault());
+  on(image, 'pointerdown', event => {
+    moved = false;
+    if (!zoomed || event.pointerType !== 'mouse') return;
+    dragging = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+    image.setPointerCapture(event.pointerId);
+  });
+  on(image, 'pointermove', event => {
+    if (!dragging || !zoomed) return;
+    const dx = event.clientX - dragging.x;
+    const dy = event.clientY - dragging.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    stage.scrollLeft = dragging.left - dx;
+    stage.scrollTop = dragging.top - dy;
+  });
+  on(image, 'lostpointercapture', () => { dragging = undefined; });
+
+  const observer = new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    clock();
+  }, { threshold: .15 });
+  observer.observe(gallery);
+  on(document, 'visibilitychange', clock);
+  on(document, 'languagechange', labels);
+  on(document, 'motionchange', () => setPlaying(motionEnabled()));
+  labels();
+  show(0, false);
+
+  return () => {
+    clearTimeout(timer);
+    observer.disconnect();
+    controller.abort();
+    if (viewer.open) {
+      viewer.close();
+      resetViewer();
+    }
+    shots.remove();
+    dots.replaceChildren();
+    auto.remove();
+  };
 }

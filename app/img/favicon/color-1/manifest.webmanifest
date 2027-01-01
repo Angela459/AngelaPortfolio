@@ -1,11 +1,11 @@
 {
   "name": "Snowelle | Gamer & Developer",
   "short_name": "Snowelle",
-  "description": "Personal Portfolio of Snowelle - Gamer & Developer",
+  "description": "Games, VR experiences and mobile apps by Snowelle.",
   "start_url": "../../../../",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#9854c5",
+  "background_color": "#ffb114",
+  "theme_color": "#ffb114",
   "icons": [
     {
       "src": "android-icon-192.png",

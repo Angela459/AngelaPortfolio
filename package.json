@@ -1,39 +1,17 @@
 {
-  "name": "barry-portfolio",
-  "version": "1.0.0",
-  "description": "Personal Portfolio Website for Barry Fardar",
-  "main": "index.js",
+  "name": "snowelle-portfolio",
+  "version": "2.0.0",
+  "description": "Snowelle’s bilingual game development, VR and mobile portfolio",
+  "private": true,
   "scripts": {
-    "optimize-images": "imagemin app/img/**/* --out-dir=app/img/optimized",
-    "minify-css": "cleancss -o app/css/main.min.css app/css/main.css",
-    "minify-js": "uglifyjs app/js/custom.js -o app/js/custom.min.js",
-    "build": "npm run optimize-images && npm run minify-css && npm run minify-js"
+    "test": "node --test tests/portfolio.test.mjs",
+    "build": "node .github/scripts/build-pages.mjs _site"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Angela459/websitee.git"
+    "url": "git+https://github.com/SnowellePortfolio/snowelleportfolio.github.io.git"
   },
-  "keywords": [
-    "portfolio",
-    "web development",
-    "ui/ux design",
-    "personal website"
-  ],
-  "author": "Barry Fardar",
+  "author": "Snowelle",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/Angela459/websitee/issues"
-  },
-  "homepage": "https://github.com/Angela459/websitee#readme",
-  "devDependencies": {
-    "clean-css-cli": "^5.6.2",
-    "imagemin-cli": "^7.0.0",
-    "uglify-js": "^3.17.4"
-  },
-  "dependencies": {
-    "font-awesome": "^4.7.0",
-    "jquery": "^3.6.1",
-    "typed.js": "^2.0.12",
-    "vegas": "^2.5.4"
-  }
+  "homepage": "https://snowelleportfolio.github.io/"
 }

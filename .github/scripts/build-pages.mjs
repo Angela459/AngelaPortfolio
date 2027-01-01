@@ -81,9 +81,10 @@ for (const path of assets) {
     if (path.endsWith('.mp4')) video(path);
   } else if (/^app\/img\/(works|video-posters)\/.*\.(jpg|png)$/i.test(path)) {
     const target = path.replace(/\.\w+$/, '.webp');
-    // Slides are displayed in a 400–500px frame. Keep full detail for enlarged layouts.
+    // Keep large slides available for the viewer. Cover art is only used in the grid.
     const slide = /^app\/img\/works\/[^/]+\/[^/]+$/.test(path);
-    const width = path.includes('/video-posters/') ? 1280 : 2560;
+    const cover = /^app\/img\/works\/\d+\.png$/.test(path);
+    const width = cover ? 800 : path.includes('/video-posters/') ? 1280 : 2560;
     const scale = slide
       ? "scale='min(iw,1920)':'min(ih,1200)':force_original_aspect_ratio=decrease"
       : "scale='min(iw," + width + ")':-2";
@@ -96,6 +97,9 @@ for (const path of assets) {
 }
 
 copy('LICENSE');
+for (const font of ['fredoka', 'lilita-one', 'zcool-titles']) {
+  copy('app/fonts/snowelle/' + font + '-OFL.txt');
+}
 writeFileSync(join(output, 'index.html'), html);
 record('index.html');
 for (const [, path] of html.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g)) {
