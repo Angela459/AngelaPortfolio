@@ -1,8 +1,8 @@
 import { preference, t, translate } from './i18n.js?v=pop1';
-import { effect, motionEnabled } from './motion.js?v=tome1';
-import { clamp, smooth } from './kinetics.js?v=tome1';
-import { mountNavigator } from './flight.js?v=tome1';
-import { charmParticle } from './spells.js?v=tome1';
+import { effect, motionEnabled } from './motion.js?v=ink2';
+import { clamp, smooth } from './kinetics.js?v=ink2';
+import { mountNavigator } from './flight.js?v=ink2';
+import { charmParticle } from './spells.js?v=ink2';
 
 const viewKey = 'Snowelle.worksView';
 const $ = s => document.querySelector(s);
@@ -19,12 +19,9 @@ const controls = [...document.querySelectorAll('[data-view-mode]')];
 function makeBook(card, index, openProject) {
   const entry = card.closest('.entry');
   const cover = card.querySelector('.cover > img:not(.token)');
-  const story = entry.querySelector('template').content;
-  const shots = [...story.querySelectorAll('.project-shots img')];
-  // Featured pictures can lead the spread without changing the detailed gallery.
-  const featured = (card.dataset.preview || '').split(',').map(n => shots[Number(n) - 1]).filter(Boolean);
-  const pictures = [...new Set([...featured, ...shots])];
-  if (!pictures.length) pictures.push(cover);
+  // A book has a drawn cover and, optionally, a four-layer puppet scene.
+  // The real media stays in the inert detail template until the project opens.
+  const scene = card.dataset.scene;
   if (!card.querySelector('.token')) {
     const badge = cover.cloneNode();
     badge.className = 'token';
@@ -49,14 +46,16 @@ function makeBook(card, index, openProject) {
   card.append(cta);
   const book = entry.querySelector('.pop-book');
   const art = book.querySelector('.chapter-art');
-  if (card.dataset.scene && document.getElementById('paper-' + card.dataset.scene)) {
-    art.querySelector('use').setAttribute('href', '#paper-' + card.dataset.scene);
+  if (scene) {
+    book.dataset.set = scene.split('/').at(-1).replace(/\.svg$/, '');
+    art.querySelector('use').setAttribute('href', scene + '#pin');
   } else art.remove();
   const link = book.querySelector('.scene-link');
   const image = book.querySelector('.scene-image');
   const turn = book.querySelector('.turn-page');
+  const action = turn.querySelector('.page-action');
   const page = turn.querySelector('.page-number');
-  const total = pictures.length;
+  const total = scene ? 2 : 1;
   let current = 0;
   let flipping = false;
   let grip;
@@ -66,35 +65,32 @@ function makeBook(card, index, openProject) {
   turn.hidden = total < 2;
   translate(entry);
 
-  function spread(start, eager) {
+  function spread(side, eager) {
     const stack = document.createElement('span');
     stack.className = 'spread';
-    const big = pictures[start];
-    const tall = +big.getAttribute('height') > +big.getAttribute('width');
-    if (tall) stack.classList.add('upright');
-    for (let i = 0; i < (tall ? Math.min(3, total) : 1); i++) {
-      const shot = pictures[(start + i) % total];
-      const img = document.createElement('img');
-      img.alt = '';
-      img.draggable = false;
-      img.decoding = 'async';
-      img.loading = eager ? 'eager' : 'lazy';
-      img.addEventListener('error', () => {
-        if (shot.dataset.pageSrc) img.src = shot.getAttribute('src');
-        else {
-          img.src = cover.src;
-          stack.classList.add('upright');
-        }
-      }, { once: true });
-      img.src = shot.dataset.pageSrc || shot.getAttribute('src');
-      stack.append(img);
+    if (side === 0) {
+      const print = cover.cloneNode();
+      print.draggable = false;
+      print.loading = eager ? 'eager' : 'lazy';
+      if (Number(cover.getAttribute('height')) > Number(cover.getAttribute('width'))) stack.classList.add('upright');
+      stack.append(print);
+    } else {
+      const drawing = $('#puppet-stage').content.cloneNode(true);
+      for (const layer of drawing.querySelectorAll('[data-layer]')) {
+        layer.setAttribute('href', scene + '#' + layer.dataset.layer);
+      }
+      stack.append(drawing);
     }
     return stack;
   }
 
   function numberPage() {
+    action.textContent = current ? t('Cover', '回封面') : t('Scene', '小剧场');
+    turn.classList.toggle('to-cover', Boolean(current));
     page.textContent = (current + 1) + ' / ' + total;
-    turn.setAttribute('aria-label', t('Flip the page', '翻一张') + ' · ' + title + ' · ' + page.textContent);
+    const reveal = current ? t('Show the cover', '回到封面') : t('Reveal the moving scene', '翻到小剧场');
+    turn.setAttribute('aria-label', reveal + ' · ' + title + ' · ' + page.textContent);
+    turn.title = reveal;
   }
   image.append(spread(0, false));
   numberPage();
@@ -106,7 +102,8 @@ function makeBook(card, index, openProject) {
     const outgoing = image.lastElementChild;
     const incoming = spread(next, true);
     turn.setAttribute('aria-busy', 'true');
-    await Promise.allSettled([...incoming.children].map(img => img.decode?.()));
+    const print = incoming.querySelector('img');
+    if (print?.decode) await print.decode().catch(() => {});
     turn.removeAttribute('aria-busy');
     current = next;
     numberPage();
@@ -141,12 +138,24 @@ function makeBook(card, index, openProject) {
     link.setPointerCapture(e.pointerId);
   });
   link.addEventListener('pointermove', e => {
+    // The cutouts move on different planes. Touch keeps its native vertical scroll.
+    if (!grip && current && e.pointerType === 'mouse' && motionEnabled()) {
+      const box = link.getBoundingClientRect();
+      const x = clamp((e.clientX - box.left) / box.width * 2 - 1, -1, 1);
+      const y = clamp((e.clientY - box.top) / box.height * 2 - 1, -1, 1);
+      image.style.setProperty('--look-x', x.toFixed(3));
+      image.style.setProperty('--look-y', y.toFixed(3));
+    }
     if (grip?.id !== e.pointerId) return;
     const dx = e.clientX - grip.x;
     const dy = e.clientY - grip.y;
     if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy)) return;
     swiped = true;
     if (motionEnabled()) image.style.transform = 'perspective(840px) rotateY(' + clamp(dx / 4, -26, 26) + 'deg)';
+  });
+  link.addEventListener('pointerleave', () => {
+    image.style.removeProperty('--look-x');
+    image.style.removeProperty('--look-y');
   });
   link.addEventListener('pointerup', e => {
     if (grip?.id !== e.pointerId) return;
@@ -233,6 +242,7 @@ export function initJourney(cards, openProject) {
       const progress = smooth(entered);
       const value = Math.round(progress * 1000);
       const wind = animated ? Math.round(clamp(delta / range, -1, 1) * 100) : 0;
+      p.book.classList.toggle('onstage', entered > 0 && Math.abs(delta) < range);
       if (wind !== p.wind) {
         p.book.style.setProperty('--wind', wind / 100);
         p.wind = wind;
@@ -286,13 +296,14 @@ export function initJourney(cards, openProject) {
     const width = box.width;
     sectionTop = scrollY + box.top;
     const slim = matchMedia('(max-width: 760px)').matches;
-    const middle = width * (slim ? .057 : .5);
+    // Keep the swinging wing tips inside even a 320px-wide screen.
+    const middle = width * (slim ? .077 : .5);
     const edge = slim ? 34 : Math.min(83, width * .067);
     route.push({ x: middle, y: edge });
     visible.forEach((p, i) => {
       const rect = p.entry.getBoundingClientRect();
       const side = i % 2 ? -1 : 1;
-      p.x = middle + width * side * (slim ? .012 : .046);
+      p.x = middle + width * side * (slim ? .009 : .046);
       p.y = rect.top - box.top + rect.height * (slim ? .43 : .5);
       p.height = rect.height;
       p.last = -1;

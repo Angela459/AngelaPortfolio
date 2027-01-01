@@ -1,5 +1,5 @@
 import { t } from './i18n.js?v=pop1';
-import { effect, motionEnabled } from './motion.js?v=tome1';
+import { effect, motionEnabled } from './motion.js?v=ink2';
 
 const gallery = document.querySelector('.gallery');
 const screen = gallery.querySelector('.screen');
@@ -236,11 +236,16 @@ export function mountGallery(shots) {
   });
   on(image, 'lostpointercapture', () => { dragging = undefined; });
 
-  const observer = new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    clock();
-  }, { threshold: .15 });
-  observer.observe(gallery);
+  let observer;
+  if (window.IntersectionObserver) {
+    observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      clock();
+    }, { threshold: .15 });
+    observer.observe(gallery);
+  } else {
+    visible = true;
+  }
   on(document, 'visibilitychange', clock);
   on(document, 'languagechange', labels);
   on(document, 'motionchange', () => setPlaying(motionEnabled()));
@@ -249,7 +254,7 @@ export function mountGallery(shots) {
 
   return () => {
     clearTimeout(timer);
-    observer.disconnect();
+    observer?.disconnect();
     controller.abort();
     if (viewer.open) {
       viewer.close();

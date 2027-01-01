@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 400 200" stroke="#261b4a" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round">
+  <g id="crystal">
+    <path d="M8 45 27 16 71 14 92 41 50 89Z" fill="#af71fc"/>
+    <path d="M8 45 92 41 71 14 27 16Z" fill="#f8c9ff" stroke-width="4.5"/>
+    <path d="M27 16 34 43 50 89 69 42 71 14 49 34Z" fill="#cc9afd" stroke-width="4"/>
+    <path d="M50 85 37 44 67 43Z" fill="#8452cd" stroke="none"/>
+    <path d="M29 41 23 32 14 43Z" fill="#fff" stroke="none"/>
+    <path d="M70 29Q73 52 92 54Q72 57 71 75Q68 56 50 53Q67 52 70 29Z" fill="#fff6a2" stroke-width="3.6"/>
+  </g>
+  <g id="moon" transform="translate(100)">
+    <path d="M57 10C6 0-9 78 43 89Q76 96 90 60C56 78 29 35 57 10Z" fill="#ffe031"/>
+    <path d="M14 49Q29 94 79 68Q63 93 35 83Q15 73 14 49Z" stroke="none" fill="#ff9924"/>
+    <path d="M23 43Q26 29 39 22" stroke="#fffde6" stroke-width="6" fill="none"/>
+    <path d="M74 11 79 25 93 30 82 39 83 54 69 47 54 51 57 36 49 24 65 23Z" fill="#ff878e" stroke-width="4.5"/>
+  </g>
+  <g id="snow" transform="translate(250 50)">
+    <g id="ice"><path d="M0 0V-39M-10-32 0-23 10-32" stroke-width="15" fill="none"/></g>
+    <use href="#ice" transform="rotate(60)"/><use href="#ice" transform="rotate(120)"/><use href="#ice" transform="rotate(180)"/><use href="#ice" transform="rotate(240)"/><use href="#ice" transform="rotate(300)"/>
+    <g id="frost"><path d="M0 0V-39M-10-32 0-23 10-32" stroke="#91eeff" stroke-width="7" fill="none"/></g>
+    <use href="#frost" transform="rotate(60)"/><use href="#frost" transform="rotate(120)"/><use href="#frost" transform="rotate(180)"/><use href="#frost" transform="rotate(240)"/><use href="#frost" transform="rotate(300)"/>
+    <path d="M0-18 14 0 0 18-14 0Z" stroke-width="4" fill="#fffcef"/>
+  </g>
+  <g id="petals" transform="translate(350 50)">
+    <path d="M-15-22Q-13-46-1-42L3-36 9-43Q24-40 19-19Q39-28 45-13L39-8 46-4Q45 9 21 10Q38 24 23 34L17 30 17 39Q5 44-3 24Q-19 44-31 33L-28 25-37 27Q-40 14-24 6Q-47 6-43-10L-35-12-39-20Q-32-31-15-22Z" fill="#ffa6cc"/>
+    <circle r="15" fill="#ff6088" stroke="none"/><circle r="9" fill="#ffe661" stroke-width="4.3"/>
+    <path d="M0-15V-24M15-4 23-7M8 13 14 20M-11 11-17 18M-16-5-25-7" fill="none" stroke="#fff3cd" stroke-width="5"/>
+  </g>
+  <g id="leaf" transform="translate(0 100)">
+    <path d="M19 73Q11 34 49 28Q73 24 88 9C97 60 70 98 27 79Z" fill="#63df83"/>
+    <path d="M23 76Q61 68 85 20Q87 85 36 79Z" stroke="none" fill="#14bc81"/>
+    <path d="M12 90Q16 74 64 46M31 75 34 53M44 63 63 65" fill="none"/>
+    <path d="M26 37 22 26 10 21 22 17 27 6 30 18 41 22 30 26Z" fill="#ffdf3b" stroke-width="4.6"/>
+  </g>
+  <g id="sun" transform="translate(150 150)">
+    <path d="M0-45 10-29 28-36 27-17 45-13 33 1 44 17 26 18 27 38 10 30-2 46-12 29-30 34-27 16-45 12-32-2-42-19-23-19-22-39-7-30Z" fill="#ff792e"/>
+    <circle r="25" fill="#ffdb36" stroke-width="4.6"/>
+    <path d="M-9-5V-2M9-5V-2M-5 6Q0 12 5 6" stroke-width="4.5" fill="none"/>
+  </g>
+  <g id="ring" transform="translate(200 100) rotate(-25 50 50)">
+    <circle cx="50" cy="49" r="34" fill="#9365ee"/>
+    <path d="M19 44Q54 25 83 47L82 39Q54 18 21 37Z" fill="#f687cf" stroke="none"/>
+    <path d="M16 44C-26 66 129 66 85 44L82 34C119 42 104 67 51 68S-18 42 18 34Z" fill="#ffda51" stroke-width="4.5"/>
+    <path d="M32 28Q42 19 56 23" stroke="#fff5fe" fill="none" stroke-width="5"/>
+  </g>
+  <g id="butterfly" transform="translate(300 100)">
+    <path d="M50 47C17-11-14 29 28 60C1 79 41 111 50 66C65 106 99 79 74 60C111 26 80-9 50 47Z" fill="#ff7cae"/>
+    <path d="M39 51Q25 28 20 38Q19 48 39 51M59 51Q73 27 81 38Q82 48 59 51" stroke="none" fill="#ffe580"/>
+    <path d="M35 69 39 74M66 69 62 74" stroke="#fff3e0" stroke-width="8"/>
+    <path d="M50 47Q48 29 39 19M50 47Q52 28 62 19" fill="none"/>
+    <ellipse cx="50" cy="55" rx="7" ry="17" fill="#8c61eb" stroke-width="4"/>
+  </g>
+</svg>

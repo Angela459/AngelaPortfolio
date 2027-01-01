@@ -59,7 +59,7 @@ function video(source) {
 
 // Package only tracked assets used by HTML, CSS and the app manifest.
 const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', 'app'], { encoding: 'utf8' }).split('\0'));
-const assets = new Set(Array.from(html.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g), m => m[1]));
+const assets = new Set(Array.from(html.matchAll(/(?:href|src|poster|data-scene)="(app\/[^"?#]+)/g), m => m[1]));
 assets.add('app/img/favicon/og-image.png');
 for (const path of assets) {
   if (!tracked.has(path) || !/^app\/(css|fonts|img|js|videos)\//.test(path)) {
@@ -81,7 +81,7 @@ for (const path of assets) {
     if (path.endsWith('.mp4')) video(path);
   } else if (/^app\/img\/(works|video-posters)\/.*\.(jpg|png)$/i.test(path)) {
     const target = path.replace(/\.\w+$/, '.webp');
-    // Keep large slides available for the viewer. Cover art is only used in the grid.
+    // The full-size gallery is only instantiated on the detail page.
     const slide = /^app\/img\/works\/[^/]+\/[^/]+$/.test(path);
     const cover = /^app\/img\/works\/\d+\.png$/.test(path);
     const width = cover ? 800 : path.includes('/video-posters/') ? 1280 : 2560;
@@ -90,13 +90,6 @@ for (const path of assets) {
       : "scale='min(iw," + width + ")':-2";
     encode(path, target, ['-frames:v', '1', '-vf', scale,
       '-c:v', 'libwebp', '-quality', slide ? '84' : '88']);
-    if (slide) {
-      // Small spreads can load while scrolling without fetching the full viewer image.
-      const page = target.replace(/\.webp$/, '.page.webp');
-      const previewScale = "scale='min(iw,960)':'min(ih,760)':force_original_aspect_ratio=decrease";
-      encode(path, page, ['-frames:v', '1', '-vf', previewScale, '-c:v', 'libwebp', '-quality', '82']);
-      html = html.replaceAll('src="' + path + '"', 'src="' + target + '" data-page-src="' + page + '"');
-    }
     html = html.replaceAll(path, target);
   } else if (/\.(css|js|eot|ttf|woff2?|svg|ico|webmanifest|webp|png|jpe?g)$/i.test(path)) {
     copy(path);
@@ -109,7 +102,7 @@ for (const font of ['fredoka', 'lilita-one', 'zcool-titles']) {
 }
 writeFileSync(join(output, 'index.html'), html);
 record('index.html');
-for (const [, path] of html.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g)) {
+for (const [, path] of html.matchAll(/(?:href|src|poster|data-scene)="(app\/[^"?#]+)/g)) {
   if (!existsSync(join(output, path))) throw new Error('Missing asset: ' + path);
 }
 console.log('Total site size: ' + Math.ceil(bytes / 1000000) + ' MB');

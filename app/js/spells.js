@@ -1,6 +1,6 @@
 import { preference, t } from './i18n.js?v=pop1';
-import { effect, motionEnabled, cheer, toss, bounce } from './motion.js?v=tome1';
-import { nearestLetter, starArc, pointOnArc, clamp } from './kinetics.js?v=tome1';
+import { effect, motionEnabled, cheer, toss, bounce } from './motion.js?v=ink2';
+import { nearestLetter, starArc, pointOnArc, clamp } from './kinetics.js?v=ink2';
 
 const $ = s => document.querySelector(s);
 const stage = $('.stage');
@@ -19,12 +19,12 @@ const spells = [
   ['leaf', 4, '#99e997', 'Forest breeze', '林间风'],
   ['sun', 5, '#ffdc4a', 'Sunrise', '日出'],
   ['rings', 6, '#d7abff', 'Saturn’s rings', '星环'],
-  ['wing', 9, '#ff95c9', 'Butterfly waltz', '蝶舞']
+  ['wing', 7, '#ff95c9', 'Butterfly waltz', '蝶舞']
 ];
 
 function rune(node, cell, color) {
   node.style.setProperty('--rx', cell % 4 * 100 / 3 + '%');
-  node.style.setProperty('--ry', Math.floor(cell / 4) * 50 + '%');
+  node.style.setProperty('--ry', Math.floor(cell / 4) * 100 + '%');
   node.style.setProperty('--charm', color);
 }
 

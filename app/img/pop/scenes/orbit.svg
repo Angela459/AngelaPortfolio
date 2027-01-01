@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" stroke="#221c48" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="glint" d="M0-24Q3-3 21 0Q3 2 0 24Q-2 2-21 0Q-2-2 0-24Z" stroke-width="3.5"/>
+    <pattern id="screen" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" stroke="none" fill="#231a4b" opacity=".35"/></pattern>
+    <g id="globe" transform="rotate(-21)">
+    <circle r="47" fill="#f44b87" stroke-width="6"/>
+    <path d="M-19-42Q-7-30 33-30Q5-56-19-42M-40-22Q-25-6 39-10L37-17Q-1-11-34-30Z" fill="#ffbf3b" stroke="none"/>
+    <path d="M-46-16C-146 32 141 38 48-17L47-6C103 15-108 13-46-7Z" fill="#ffe641" stroke-width="5"/></g>
+    <g id="pin" stroke="#221c48" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#globe" transform="translate(78 71) scale(.98)"/>
+      <use href="#glint" x="125" y="24" fill="#ffe944"/><use href="#glint" transform="translate(29 121) scale(.68)" fill="#fffbe8"/>
+    </g>
+  </defs>
+  <g id="stage">
+    <path d="M0 0H601V400H0Z" fill="#252076" stroke="none"/>
+    <path d="M-43 261Q84 187 226 234Q383 276 508 211L604 204V414H-45Z" fill="#4635b9" stroke="none"/>
+    <path d="M-140 350Q90 323 173 177T474-12H608Q314 47 228 215T-140 414" fill="#5742c2" stroke="none"/>
+    <path d="M-8 354Q182 242 202 136Q319 41 406 16M225 168Q365 30 573 0" fill="none" stroke-width="12" stroke="#7b65e9"/>
+    <path d="M70 132 174 78 130 23M510 196 555 138 518 124" stroke="#d5bfff" stroke-width="3" fill="none"/>
+    <path d="M70 132H71M174 78H175M130 23H131M510 196H511M555 138H556M518 124H519" stroke="#fff4ce" stroke-width="14"/>
+    <path d="M-4 276Q30 241 74 255Q128 203 162 258Q219 253 254 318H-4ZM388 284Q405 244 456 241Q470 192 517 227Q556 187 622 224V284Z" fill="#c48afa"/>
+    <path d="M-15 291Q116 254 229 328Q317 319 389 294Q503 240 620 272V407H-15Z" fill="#161645"/>
+    <path d="M45 325V283H70V313M100 342V261H122V333M173 355V315H190V352M476 368V296H514V366M541 355V273H576V350" stroke="none" fill="#191443"/>
+    <path d="M51 289H62M108 282H115M483 323H506M550 293H567M550 310H567" stroke="#ffb32e" stroke-width="9" stroke-dasharray="6 10"/>
+    <path d="M301 233 234 365M304 239 368 359M305 238V348" fill="none" stroke="#ffae47" stroke-width="14"/>
+    <path d="M269 292H336L340 304H262Z" fill="#704cbd"/>
+    <use href="#globe" transform="translate(109 179) rotate(13) scale(.8)"/>
+    <path d="M488 22C413-2 384 87 447 109Q500 125 524 74Q466 101 463 43Q463 30 488 22Z" fill="#ffdd3f" stroke-width="4"/>
+  </g>
+  <g id="lead">
+    <g transform="translate(289 194) rotate(-27)">
+    <path d="M-131-13H-75V13H-131Z" fill="#9860ee"/>
+    <path d="M-94-23 96-55V55L-94 23Z" fill="#7ae2ff" stroke-width="7"/>
+    <path d="M-91 9 94 19V51L-91 21Z" stroke="none" fill="#337bd8"/>
+    <path d="M-70-13 43-28" fill="none" stroke="white" stroke-width="8"/>
+    <path d="M-92-27H-77V27H-92ZM68-59H96V59H68Z" fill="#ffca22"/>
+    <ellipse cx="97" cy="0" rx="17" ry="54" fill="#282158"/>
+    <ellipse cx="100" cy="-9" rx="6" ry="21" fill="#e4a4fd" stroke="none"/>
+    <path d="M-30-35 0-40V41L-30 34Z" fill="#ffaf31"/>
+    </g>
+    <circle cx="300" cy="221" r="35" fill="#7358db"/><circle cx="300" cy="221" r="20" fill="#ffcc3c"/>
+  </g>
+  <g id="detail">
+    <g fill="#fff48d"><use href="#glint" x="302" y="49"/><use href="#glint" x="184" y="179"/><use href="#glint" x="227" y="76"/>
+    <use href="#glint" x="420" y="198"/><use href="#glint" x="366" y="258"/></g>
+    <path d="M427 63 432 78 449 82 437 92 435 113 421 101 404 104 410 86 400 71 418 75Z" fill="#f9dc32" stroke-width="4"/>
+  </g>
+  <g id="front">
+    <path d="M-90 366Q-33 290 59 335Q125 306 157 371Q244 343 278 401Q333 370 372 385Q395 332 452 347Q527 284 568 326Q609 288 664 320V437H-90Z" fill="#925af2" stroke-width="7"/>
+    <path d="M-35 344Q27 311 55 355Q119 326 145 396Q217 360 239 428M392 401Q426 365 460 380Q531 313 559 350Q591 308 644 354V425H399Z" fill="#e7aeff" stroke="none"/>
+    <use href="#glint" x="134" y="324" fill="#fffdd9"/><use href="#glint" x="490" y="328" fill="#ffdb27"/>
+  </g>
+</svg>

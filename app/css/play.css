@@ -429,8 +429,8 @@ html:has(.play-room[open]) { overflow: hidden; }
   mask: radial-gradient(circle at 35% 0, transparent 2.2cqw, black calc(2.2cqw + 1px)) top/100% 50.1% no-repeat,
         radial-gradient(circle at 35% 100%, transparent 2.2cqw, black calc(2.2cqw + 1px)) bottom/100% 50.1% no-repeat;
 }
-.prize-picture { position: relative; display: grid; padding: 2.6cqw; background: var(--accent); }
-.prize-cover { width: 100%; height: 100%; object-fit: cover; border-radius: 2cqw; min-height: 0; }
+.prize-picture { position: relative; display: grid; align-items: center; padding: 2cqw; background: radial-gradient(#fff6 1.6px,transparent 2px) center / 14px 14px,var(--accent); }
+.prize-cover { width: 100%; height: auto; object-fit: contain; border-radius: 2cqw; min-height: 0; rotate: -6deg; border: .48cqw solid var(--ink); box-shadow: 0 .65cqw var(--ink); }
 .ticket-letter {
   position: absolute;
   display: grid;
@@ -508,7 +508,7 @@ html:has(.play-room[open]) { overflow: hidden; }
     min-height: 0;
     background: radial-gradient(#fff6 1.5px,transparent 2px) 0 0/13px 13px,var(--accent);
   }
-  .prize-cover { width: auto; height: 40cqw; border-radius: 2cqw; box-shadow: 0 1cqw #35305644; }
+  .prize-cover { width: auto; height: 40cqw; rotate: -2deg; border-radius: 2cqw; box-shadow: 0 1cqw #35305644; }
   .ticket-letter { left: 8cqw; top: 8cqw; font-size: 9cqw; }
   .perforation { height: 3px; width: 100%; margin: -1.5px 0 0; background: repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 13px); }
   .prize-stamp { width: 34cqw; rotate: 12deg; top: 15cqw; right: 4cqw; }

@@ -1,9 +1,9 @@
 import { preference, t } from './i18n.js?v=pop1';
-import { effect, motionEnabled, toss } from './motion.js?v=tome1';
-import { pickProject, clamp } from './kinetics.js?v=tome1';
-import { initSpells } from './spells.js?v=tome1';
-import { makeMachine } from './machine.js?v=tome1';
-import { makePostcard } from './postcard.js?v=tome1';
+import { effect, motionEnabled, toss } from './motion.js?v=ink2';
+import { pickProject, clamp } from './kinetics.js?v=ink2';
+import { initSpells } from './spells.js?v=ink2';
+import { makeMachine } from './machine.js?v=ink2';
+import { makePostcard } from './postcard.js?v=ink2';
 
 const albumKey = 'Snowelle.stickers.v1';
 const $ = s => document.querySelector(s);
