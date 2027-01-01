@@ -17,31 +17,31 @@
   <meta property="og:description" content="I play games. I make them, too. Explore my games, VR experiences and mobile apps.">
   <meta property="og:url" content="https://snowelleportfolio.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=tome1">
-  <meta property="og:image:alt" content="Snowelle, a little mage riding a flying spellbook">
+  <meta property="og:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=wish1">
+  <meta property="og:image:alt" content="Snowelle, a purple-haired elf mage with a crystal staff, on her flying spellbook">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Snowelle | Gamer &amp; Developer">
   <meta name="twitter:description" content="I play games. I make them, too. Explore my games, VR experiences and mobile apps.">
-  <meta name="twitter:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=tome1">
+  <meta name="twitter:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=wish1">
   <link rel="preload" href="app/fonts/snowelle/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="app/css/main.css?v=tome1">
+  <link rel="stylesheet" href="app/css/main.css?v=wish1">
   <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
-  <link rel="stylesheet" href="app/css/play.css?v=tome1">
-  <link rel="stylesheet" href="app/css/journey.css?v=tome1">
-  <link rel="modulepreload" href="app/js/spells.js?v=tome1">
-  <link rel="modulepreload" href="app/js/flight.js?v=tome1">
-  <link rel="modulepreload" href="app/js/journey.js?v=tome1">
+  <link rel="stylesheet" href="app/css/play.css?v=wish1">
+  <link rel="stylesheet" href="app/css/journey.css?v=wish1">
+  <link rel="modulepreload" href="app/js/spells.js?v=wish1">
+  <link rel="modulepreload" href="app/js/flight.js?v=wish1">
+  <link rel="modulepreload" href="app/js/journey.js?v=wish1">
   <link rel="modulepreload" href="app/js/kinetics.js?v=tome1">
-  <link rel="modulepreload" href="app/js/machine.js?v=tome1">
-  <link rel="modulepreload" href="app/js/postcard.js?v=tome1">
-  <link rel="modulepreload" href="app/js/play.js?v=tome1">
+  <link rel="modulepreload" href="app/js/machine.js?v=wish1">
+  <link rel="modulepreload" href="app/js/postcard.js?v=wish1">
+  <link rel="modulepreload" href="app/js/play.js?v=wish1">
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
-  <link rel="modulepreload" href="app/js/gallery-init.js?v=tome1">
-  <link rel="modulepreload" href="app/js/motion.js?v=tome1">
-  <script type="module" src="app/js/custom.js?v=tome1"></script>
+  <link rel="modulepreload" href="app/js/gallery-init.js?v=wish1">
+  <link rel="modulepreload" href="app/js/motion.js?v=wish1">
+  <script type="module" src="app/js/custom.js?v=wish1"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -275,8 +275,12 @@
         <button type="button" class="mascot" aria-label="Cast a random spell with Snowelle" data-zh-aria-label="和夏雪儿一起施法">
           <span class="mage-world">
             <svg class="enchantment" viewBox="0 0 560 535" aria-hidden="true">
+              <g fill="none" class="spell-rings">
+                <circle class="echo" data-delay="0" cx="280" cy="266" r="185" stroke="#fff9da" stroke-width="7"/>
+                <circle class="echo" data-delay="130" cx="280" cy="266" r="185" stroke="var(--charm, #fce689)" stroke-width="15" stroke-dasharray="3 16"/>
+              </g>
               <g fill="none" stroke="#fff8d4" stroke-width="4">
-                <ellipse cx="290" cy="304" rx="249" ry="99" transform="rotate(-22 290 304)" stroke-dasharray="9 11"/>
+                <ellipse class="star-ring" cx="290" cy="304" rx="249" ry="99" transform="rotate(-22 290 304)" stroke-dasharray="9 11"/>
                 <path d="M116 391Q76 392 58 367Q47 348 57 318M487 205Q540 235 489 289" stroke-width="9" stroke-linecap="round"/>
               </g>
               <g fill="#fffdf0" class="magic-glints">
@@ -284,22 +288,19 @@
                 <use href="#sd-star" transform="translate(480 114) scale(2.12)"/><use href="#sd-star" transform="translate(514 163) scale(1.25)"/>
                 <use href="#sd-star" transform="translate(169 85) scale(1.2)"/>
               </g>
-              <use href="#sd-gem" transform="translate(475 301) rotate(16) scale(.92)"/>
               <use href="#sd-gem" transform="translate(99 263) rotate(-11) scale(.72)"/>
             </svg>
             <svg class="flying-book" viewBox="0 0 640 195" aria-hidden="true"><use href="#sd-tome"/></svg>
-            <span class="mage-actor">
-              <img class="stand-in" draggable="false" fetchpriority="high" src="app/img/mage/snowelle.webp" width="640" height="640" alt="">
-              <canvas width="640" height="640" hidden></canvas>
+            <span class="mage-actor" aria-hidden="true">
+              <img class="greeting" draggable="false" fetchpriority="high" src="app/img/mage/hello.webp" width="1080" height="1080" alt="">
+              <img class="blink" draggable="false" fetchpriority="low" src="app/img/mage/blink.webp" width="1080" height="1080" alt="">
+              <img class="wish" draggable="false" fetchpriority="low" src="app/img/mage/wish.webp" width="1080" height="1080" alt="">
+              <span class="wand-light"></span>
+              <span class="palm-light"></span>
             </span>
             <span class="cast-gem" aria-hidden="true"><span class="rune"></span></span>
           </span>
         </button>
-        <template id="mage-frames">
-          <img data-pose="idle" src="app/img/mage/idle.webp" alt="">
-          <img data-pose="wave" src="app/img/mage/wave.webp" alt="">
-          <img data-pose="bow" src="app/img/mage/bow.webp" alt="">
-        </template>
         <div class="cast-field" aria-hidden="true"></div>
         <span class="sr-only" role="status" id="spell-announcement"></span>
         <button id="comet" type="button" aria-label="Launch the star" data-zh-aria-label="发射星星" aria-describedby="star-instructions">
@@ -383,8 +384,9 @@
                   <g class="wing-r"><use href="#sd-wing" transform="translate(248 0) scale(-.73 .73)"/></g>
                   <use href="#sd-tome" transform="translate(23 35) scale(.33)"/>
                 </svg>
-                <img src="app/img/mage/traveler.png" width="315" height="328" draggable="false" alt="">
-                <img class="doze" src="app/img/mage/doze.png" fetchpriority="low" width="532" height="643" alt="" draggable="false">
+                <img class="reader" src="app/img/mage/reader.webp" width="768" height="768" draggable="false" alt="">
+                <img class="doze" src="app/img/mage/drowse.webp" fetchpriority="low" width="480" height="480" alt="" draggable="false">
+                <span class="dream"><i>z</i><i>z</i><i>z</i></span>
                 <span class="rune"></span>
               </span>
               <span class="tug" aria-hidden="true">
@@ -394,6 +396,18 @@
             </button>
             <span class="sr-only" id="travel-help" data-zh="点夏雪儿飞往下一站，上下拖动选站，松开出发。也可以用上下键选站，回车出发，Esc 取消。">Tap Snowelle to fly ahead, or drag up or down and release to pick a stop. Use arrow keys and Enter, or Escape to cancel.</span>
             <div class="route-trail" aria-hidden="true"></div>
+            <div class="page-flight" aria-hidden="true" hidden>
+              <svg class="flight-tails" width="1" height="1" fill="none" stroke-linecap="round">
+                <path pathLength="1" stroke="var(--ink)" stroke-width="6"/>
+                <path pathLength="1" stroke="var(--trail)" stroke-width="3.5"/>
+              </svg>
+              <svg class="glider" viewBox="0 0 68 54" stroke="#33224c" stroke-width="3.7" stroke-linejoin="round">
+                <path d="M4 4 64 26 20 50 23 31Z" fill="#fff9e7"/>
+                <path d="M4 4 64 26 17 22Z" fill="var(--trail)"/>
+                <path d="M17 22 64 26 27 32 20 50Z" fill="#aa83f5"/>
+                <path d="M27 32 64 26 31 40 20 50Z" fill="#ff877f"/>
+              </svg>
+            </div>
           </div>
           <div class="project-grid">
             <!-- Each article is independent. Add, remove or move the whole block. -->
@@ -879,9 +893,10 @@
           </div>
         </div>
         <button type="button" class="mail-strip" data-post>
-          <span class="postkeeper">
-            <img src="app/img/mage/seated.png" loading="lazy" width="531" height="546" alt="">
-            <img src="app/img/mage/smile.png" loading="lazy" width="531" height="546" alt="">
+          <span class="postkeeper" aria-hidden="true">
+            <img src="app/img/mage/letter.webp" loading="lazy" width="768" height="768" alt="">
+            <img src="app/img/mage/thanks.webp" loading="lazy" width="480" height="480" alt="">
+            <svg class="letter-heart icon"><use href="#i-heart"/></svg>
           </span>
           <span class="mail-heading"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴纸邮局">Sticker post</span> <small data-count></small></span>
           <span class="stamp-rail" aria-hidden="true"></span>
@@ -989,7 +1004,7 @@
     <div class="wrap">
       <div class="project-menu">
         <a class="back" href="#works"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span data-zh="返回作品">Back to work</span></a>
-        <button class="my-stamp" type="button" data-post><img src="app/img/mage/traveler.png" alt="" width="160" height="160"><span data-zh="贴纸邮局">Sticker post</span><small data-count></small></button>
+        <button class="my-stamp" type="button" data-post><img src="app/img/mage/letter.webp" alt="" width="768" height="768"><span data-zh="贴纸邮局">Sticker post</span><small data-count></small></button>
         <button type="button" id="share"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span data-zh="复制链接">Copy link</span></button>
       </div>
       <div class="overview">
@@ -1029,7 +1044,7 @@
         </div>
       </div>
       <button class="to-top" type="button">
-        <img class="peep" src="app/img/mage/traveler.png" alt="" width="315" height="328" loading="lazy">
+        <img class="peep" src="app/img/mage/listen.webp" alt="" width="512" height="512" loading="lazy">
         <span><span data-zh="回到顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </button>
       <small translate="no">© Snowelle <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></small>

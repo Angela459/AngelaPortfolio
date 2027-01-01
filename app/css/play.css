@@ -75,6 +75,7 @@
 .aiming .hand-note, .pulling .hand-note { opacity: 0; }
 .stage:is(.pulling,.firing) #comet img { animation: none; scale: 1; }
 .pulling #comet { cursor: grabbing; }
+.stage.pulling #orbit { z-index: 1; }
 .firing #comet { pointer-events: none; }
 #orbit {
   position: absolute;
@@ -159,6 +160,8 @@
 @media (max-width: 370px) {
   .actions { gap: 3.2cqw; }
   .actions .button { padding-inline: .99em; }
+  .target-name { font-size: 12px; padding: .5em .75em; }
+  .target-name .rune { display: none; }
 }
 
 
@@ -197,7 +200,12 @@
 .skyward .nav-link::after { background: var(--pink); }
 .skyward .actions .button, .skyward .actions .post-count { color: var(--ink); background: var(--cream); }
 .skyward .actions button .icon { color: var(--ink); }
-.skyward .thread { stroke: var(--pink); stroke-width: 4; }
+.skyward .thread {
+  stroke: #fff5ad;
+  stroke-width: clamp(2px,.32cqw,5px);
+  stroke-dasharray: 2 14;
+  animation: runway .56s linear infinite;
+}
 .skyward .target-name { color: var(--ink); background: var(--cream); box-shadow: 0 3px var(--ink); }
 .skyward #comet { filter: drop-shadow(0 0 12px #ffda6780); }
 .skyward #comet:focus-visible, .skyward #word button:focus-visible { outline-color: var(--cream); }
@@ -263,12 +271,12 @@
 .slot:nth-child(odd) { transform: rotate(-10deg); }
 .slot.won { filter: none; opacity: 1; }
 .my-stamp { position: relative; z-index: 2; white-space: nowrap; gap: .55em; }
-.my-stamp img { width: 2.75em; rotate: -8deg; transition: scale .27s var(--spring); }
+.my-stamp img { width: 3em; transition: scale .27s var(--spring); }
 @media (hover:hover) {
   .mail-strip:hover { transform: rotate(-1deg) translateY(-3px); }
   .mail-strip:hover .slot:nth-child(odd) { transform: translateY(-13%) rotate(10deg); }
   .mail-strip:hover .slot:nth-child(even) { transform: translateY(6%) rotate(-5deg); }
-  .my-stamp:hover img { scale: 1.23; }
+  .my-stamp:hover img { scale: 1.08; }
 }
 @media (max-width: 855px) {
   .mail-strip { gap: .94em .5em; padding: 1.05em; font-size: clamp(14px,2.45vw,19px); }
@@ -656,7 +664,7 @@ html:has(.play-room[open]) { overflow: hidden; }
   .edit-tools button { min-width: 36px; height: 36px; padding-inline: .52em; }
   .edit-tools .icon { width: 17px; height: 17px; }
   .papers button { min-height: 34px; }
-  .palette { grid-template-columns: repeat(10,1fr); gap: 3px; }
+  .palette { grid-template-columns: repeat(7,1fr); gap: 3px; }
   .palette .icon { width: .9em; height: .9em; padding: .11em; border-radius: .3em; }
   .palette button { padding: 0; border-radius: .4em; min-height: 37px; }
   .post-help { font-size: 13px; }
@@ -666,7 +674,7 @@ html:has(.play-room[open]) { overflow: hidden; }
   .post-notice { margin-top: .6em; font-size: 13px; }
 }
 @media (max-width: 410px) {
-  .palette { grid-template-columns: repeat(5,1fr); gap: 4px; }
+  .palette { grid-template-columns: repeat(7,1fr); gap: 4px; }
   .palette .icon { width: 1.05em; height: 1.05em; }
   .palette button { height: 43px; aspect-ratio: auto; }
   .palette img { height: 100%; width: auto; max-width: 100%; }

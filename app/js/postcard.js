@@ -1,4 +1,4 @@
-import { motionEnabled } from './motion.js?v=tome1';
+import { motionEnabled } from './motion.js?v=wish1';
 import { clamp } from './kinetics.js?v=tome1';
 import { preference, t } from './i18n.js?v=pop1';
 
@@ -205,10 +205,18 @@ export function makePostcard(root, items, seen, visit) {
   const papers = [...root.querySelectorAll('[data-paper]')];
   const tools = [...root.querySelectorAll('[data-edit]')];
   const buttons = new Map();
+  // Keep the old @mage ID in saved layouts. Character poses never count as projects.
   const free = [
-    { id: '@mage', badge: document.querySelector('.my-stamp img').cloneNode(), name: ['Snowelle', '夏雪儿'] },
-    { id: '@star', badge: document.querySelector('#comet img'), name: ['Lucky star', '幸运星'] }
-  ];
+    ['@mage', '.reader', 'Reading', '静静读书'],
+    ['@wish', '.mage-actor .wish', 'A quiet wish', '掌心许愿'],
+    ['@hello', '.mage-actor .greeting', 'A glance back', '停步回眸'],
+    ['@letter', '.postkeeper img', 'A letter for you', '给你的信'],
+    ['@star', '#comet img', 'Lucky star', '幸运星']
+  ].map(([id, selector, ...name]) => {
+    const badge = document.querySelector(selector).cloneNode();
+    badge.loading = 'eager';
+    return { id, badge, name };
+  });
   const art = new Map([...free, ...items].map(item => [item.id, item]));
   const available = id => art.has(id) && (art.get(id).name || seen.has(art.get(id)));
   const title = item => item.name ? t(...item.name) : item.title;

@@ -1,4 +1,4 @@
-/* Snowelle's spellbook. Each character pose has the same camera and origin. */
+/* The book carries Snowelle. The star light is anchored to each drawing. */
 .rune {
   display: block;
   aspect-ratio: 1;
@@ -22,19 +22,54 @@
   position: absolute;
 }
 .enchantment { width: 108%; max-width: none; top: -3.5%; left: -4%; overflow: visible; }
+.echo { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .magic-glints use { transform-box: fill-box; transform-origin: center; animation: flash-gold 2s ease-in-out infinite; }
 .magic-glints use:nth-child(even) { animation-delay: -.9s; }
 @keyframes flash-gold { 50% { opacity: .32; } }
 .mage-actor {
-  width: 99%;
+  width: 87%;
   aspect-ratio: 1;
-  left: .5%;
-  bottom: 7.9%;
-  filter: drop-shadow(1.2cqw 1.4cqw 0 #54354935);
+  left: 5%;
+  bottom: 12.4%;
+  filter: drop-shadow(-1.55cqw 1.15cqw 0 #242055);
   pointer-events: auto;
-  clip-path: inset(0 14% 1% round 23%);
+  clip-path: inset(0 10% 0 9% round 13%);
 }
-.mage-actor > * { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mage-actor > * { pointer-events: none; }
+.mage-actor img { inset: 0; width: 100%; height: 100%; }
+.mage-actor .blink, .mage-actor .wish, .palm-light { opacity: 0; }
+/* Only the ink around the eyes changes when she blinks. */
+.blink.inked {
+  clip-path: polygon(42% 29%,61.8% 23%,64% 36%,46% 40%);
+  animation: quiet-blink 7.6s steps(1) infinite;
+}
+@keyframes quiet-blink {
+  0%,35%,89%,93%,100% { opacity: 0; }
+  33%,87%,91% { opacity: 1; }
+}
+.wand-light, .palm-light {
+  width: 8%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle, #fffbd9 3%, #fff6ac66 22%, transparent 68%);
+}
+.wand-light { left: 77.3%; top: 29.25%; }
+.palm-light { left: 36.1%; top: 41.4%; }
+.wand-light::after, .palm-light::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  background: var(--cream);
+  clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  animation: glint 2.65s ease-in-out infinite;
+}
+.skyward .mage-actor:has(.wish.inked) :is(.greeting,.blink,.wand-light) { visibility: hidden; }
+.skyward .mage-actor:has(.wish.inked) :is(.wish,.palm-light) { opacity: 1; }
+.skyward .palm-light { box-shadow: 0 0 4cqw 2.2cqw #ffef9194; border-radius: 50%; }
+.skyward .mage-actor { filter: drop-shadow(-1.5cqw 1cqw 0 #24144f) drop-shadow(0 0 2cqw #dab6ff85); }
+.skyward .star-ring { animation: spell-orbit .72s linear infinite; }
+@keyframes spell-orbit { to { stroke-dashoffset: -40; } }
+.skyward .cast-gem { scale: .72; }
 .flying-book {
   left: 10%;
   bottom: -.3%;
@@ -45,16 +80,17 @@
   transition: transform .5s var(--spring);
 }
 .cast-gem {
-  width: 17%;
-  bottom: 46%;
-  right: 2%;
+  width: 14%;
+  bottom: 42%;
+  right: 1%;
   filter: drop-shadow(.65cqw .88cqw 0 #8c594966);
   pointer-events: auto;
   animation: float-star 3.02s -1.1s infinite ease-in-out;
   transition: scale .32s var(--spring);
 }
-.mascot:is(:hover,:focus-visible) .cast-gem { scale: 1.24; }
-.mascot:is(:hover,:focus-visible) .flying-book { transform: rotate(3deg) translateY(-4%); }
+.mascot:is(:hover,:focus-visible) .cast-gem { scale: 1.18; }
+.mascot:is(:hover,:focus-visible) .wand-light { scale: 1.3; }
+.mascot:is(:hover,:focus-visible) .flying-book { transform: rotate(1deg) translateY(-2%); }
 .cast-field { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .wisp { position: absolute; display: block; left: 0; top: 0; aspect-ratio: 1; }
 .wisp.crystal:not(.rune) { background: #a377ed; clip-path: polygon(50% 0,85% 45%,50% 100%,15% 45%); }
@@ -62,7 +98,7 @@
 .wisp.leaf { border-radius: 0 95% 0 95%; background: linear-gradient(135deg,#58cf9f 49%,#d8ff99 51%); }
 .wisp.luna { border-radius: 50%; box-shadow: -.37em .12em 0 .12em #fff7d1; }
 .spell-tag {
-  top: 26%;
+  top: 8%;
   right: -1%;
   rotate: 6deg;
   background: var(--cream);
@@ -439,6 +475,15 @@ body[data-spell] .hero {
 /* The winged courier follows the same cubic spline as the ink on the map. */
 [data-layout="journey"] .flight-map { display: block; }
 .flight-map, .route, .route-trail, .flight-stops { position: absolute; inset: 0; pointer-events: none; }
+.page-flight {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  --trail: #ffde79;
+}
+.flight-tails, .glider { position: absolute; top: 0; left: 0; max-width: none; overflow: visible; }
+.flight-tails { stroke-dasharray: .28 1; }
+.glider { width: clamp(30px,3.7vw,62px); filter: drop-shadow(0 3px 0 #27215d40); offset-anchor: center; }
 .route { width: 100%; height: 100%; overflow: visible; }
 .route-bed { stroke: #fffefa; stroke-width: 12; }
 .route-ink { stroke: #c5acd3; stroke-width: 4; stroke-dasharray: 3 10; }
@@ -448,18 +493,20 @@ body[data-spell] .hero {
 .waypoint.lit svg { filter: drop-shadow(0 3px 0 #fff); opacity: 1; scale: 1.16; }
 .traveler { position: absolute; width: 16%; top: 0; left: 0; z-index: 2; will-change: transform; }
 .courier {
+  display: block;
   position: relative;
+  width: 100%;
   aspect-ratio: 1;
-  animation: soar 2.8s ease-in-out infinite;
+  animation: soar 4.1s ease-in-out infinite;
   filter: drop-shadow(0 4px 0 #714d9430);
 }
-@keyframes soar { 50% { transform: translateY(-4%) rotate(-3deg); } }
-.courier img { width: 73%; position: absolute; left: 14%; bottom: 21%; }
+@keyframes soar { 50% { transform: translateY(-2.5%) rotate(-1deg); } }
+.courier img { width: 79%; position: absolute; left: 10.5%; bottom: 18.5%; }
 .courier .rune {
-  width: 15%;
+  width: 16%;
   position: absolute;
-  top: 19%;
-  right: 17.7%;
+  top: 14%;
+  right: 8%;
   filter: drop-shadow(0 0 4px #fff6bd);
   animation: glint 2s ease-in-out infinite;
 }
@@ -473,23 +520,31 @@ body[data-spell] .hero {
 .still .waypoint svg { filter: none; opacity: 1; }
 
 /* The mail stop and a small receipt when the reader takes a souvenir. */
-.mail-strip { margin-top: clamp(106px,10vw,170px); }
+.mail-strip { margin-top: clamp(122px,11.7vw,194px); }
 .postkeeper {
   position: absolute;
   display: block;
-  width: clamp(110px,11vw,180px);
+  width: clamp(130px,12.8vw,208px);
   aspect-ratio: 1;
-  bottom: calc(100% + .41em);
+  bottom: calc(100% - .23em);
   right: 6%;
-  transform-origin: center bottom;
-  transition: transform .33s var(--spring);
   pointer-events: none;
 }
 .postkeeper img { position: absolute; bottom: 0; width: 100%; }
 .postkeeper img ~ img { opacity: 0; }
-.mail-strip:is(:hover,:focus-visible) .postkeeper { transform: translateY(.11em) rotate(-8deg); }
-.mail-strip:is(:hover,:focus-visible) .postkeeper img:first-child { opacity: 0; }
-.mail-strip:is(:hover,:focus-visible) .postkeeper img ~ img { opacity: 1; }
+.mail-strip:is(:hover,:focus-visible) .postkeeper:has(.inked) img:first-child { opacity: 0; }
+.mail-strip:is(:hover,:focus-visible) .postkeeper img.inked { opacity: 1; }
+.postkeeper .letter-heart {
+  color: #ef4260;
+  position: absolute;
+  width: 16%;
+  height: 16%;
+  top: 14%;
+  left: 72%;
+  opacity: 0;
+  transition: opacity .16s, transform .47s var(--spring);
+}
+.mail-strip:is(:hover,:focus-visible) .letter-heart { opacity: 1; transform: translate(28%,-44%) rotate(15deg); }
 .stamp-pouch {
   position: fixed;
   z-index: 26;
@@ -537,8 +592,8 @@ body[data-spell] .hero {
   }
   .traveler { width: 21.2%; }
   .chapter-art { width: 28%; }
-  .courier img { width: 78%; left: 12%; }
-  .courier .rune { width: 16%; top: 15%; right: 15%; }
+  .courier img { width: 87%; left: 6.5%; }
+  .courier .rune { width: 20%; top: 2%; right: 1%; }
   .waypoint { width: clamp(23px,7.1vw,36px); }
   .route-bed { stroke-width: 9; }
   .route-ink { stroke-width: 3; }
@@ -555,12 +610,12 @@ body[data-spell] .hero {
   [data-layout="journey"] .project-card .teaser,
   [data-layout="journey"] .project-card .teaser:lang(zh) { margin-top: .55em; font-size: clamp(15px,3.63vw,18px); line-height: 1.6; }
   [data-layout="journey"] .see-story { margin-top: 1em; font-size: clamp(15px,3.65vw,18px); min-height: 42px; }
-  .mail-strip { margin-top: 112px; }
-  .postkeeper { right: 5%; width: 107px; }
+  .mail-strip { margin-top: 123px; }
+  .postkeeper { right: 5%; width: 120px; }
 }
 @media (max-width: 559px), (max-width: 720px) and (min-height: 521px) {
   .mage-world { translate: 4% 4%; }
-  .cast-gem { right: -3%; width: 20%; }
+  .cast-gem { right: -1%; width: 16%; }
   .spell-tag { right: -2%; }
 }
 @media (max-width: 390px) {
@@ -586,10 +641,25 @@ body[data-spell] .hero {
 }
 .traveler > * { pointer-events: none; }
 .traveler:active { cursor: grabbing; }
-.courier { display: block; width: 100%; }
-.courier .doze { display: none; width: 123.3%; max-width: none; left: -11.3%; bottom: 12.5%; }
-.napping .courier .doze { display: block; }
-.napping .courier img:not(.doze), .napping .rune { visibility: hidden; }
+.courier .doze, .dream { display: none; }
+.napping :is(.doze,.dream) { display: block; }
+.napping :is(.reader,.rune) { visibility: hidden; }
+.dream {
+  position: absolute;
+  top: 15%;
+  right: 21%;
+  color: #674bb7;
+  font: 400 clamp(12px,1.5vw,24px)/1 var(--display);
+  text-shadow: 0 2px white;
+}
+.dream i { position: absolute; animation: drift-off 3s linear infinite backwards; }
+.dream i:nth-child(2) { animation-delay: 1s; }
+.dream i:nth-child(3) { animation-delay: 2s; }
+@keyframes drift-off {
+  0% { transform: translate(0,0) scale(.5); opacity: 0; }
+  34%,66% { opacity: 1; }
+  100% { transform: translate(1.2em,-1.95em) scale(1.18) rotate(16deg); opacity: 0; }
+}
 .napping .courier { animation-duration: 5s; }
 .napping .wing-l, .napping .wing-r { animation-play-state: paused; }
 .swoop .wing-l, .swoop .wing-r { animation-duration: .22s; }
@@ -673,7 +743,6 @@ body[data-spell] .hero {
   .ticket-reel { width: 79%; margin-inline: auto; }
 }
 @media (max-width: 760px) {
-  .courier .doze { width: 131.7%; left: -15.3%; bottom: 12.3%; }
   .tug { font-size: clamp(10px,2.66vw,13px); border-width: 1.5px; gap: .08em; padding: .24em .4em; }
   .tug:lang(en) .icon { display: none; }
 }

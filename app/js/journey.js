@@ -1,8 +1,8 @@
 import { preference, t, translate } from './i18n.js?v=pop1';
-import { effect, motionEnabled } from './motion.js?v=tome1';
+import { effect, motionEnabled } from './motion.js?v=wish1';
 import { clamp, smooth } from './kinetics.js?v=tome1';
-import { mountNavigator } from './flight.js?v=tome1';
-import { charmParticle } from './spells.js?v=tome1';
+import { mountNavigator } from './flight.js?v=wish1';
+import { charmParticle } from './spells.js?v=wish1';
 
 const viewKey = 'Snowelle.worksView';
 const $ = s => document.querySelector(s);
@@ -14,6 +14,10 @@ const trail = $('.route-trail');
 const stops = $('.flight-stops');
 const path = $('.route');
 const ribbon = $('.route-shine');
+const flight = $('.page-flight');
+const glider = flight.querySelector('.glider');
+const tails = flight.querySelector('.flight-tails');
+const reader = traveler.querySelector('.reader');
 const controls = [...document.querySelectorAll('[data-view-mode]')];
 
 function makeBook(card, index, openProject) {
@@ -111,6 +115,7 @@ function makeBook(card, index, openProject) {
     current = next;
     numberPage();
     image.append(incoming);
+    sendPage(book, true);
     outgoing.style.zIndex = '2';
     outgoing.style.transformOrigin = direction === 1 ? '6% 62%' : '94% 62%';
     const fold = effect(outgoing, [
@@ -186,6 +191,66 @@ function sparkle(x, y, count = 1) {
   }
 }
 
+// One paper plane for the whole shelf. Fly out from the star printed on the
+// little book when a spread opens, then fold a page back on each manual flip.
+let trip;
+function stopFlight() {
+  trip?.cancel();
+  trip = null;
+  flight.hidden = true;
+}
+
+function sendPage(book, returning = false) {
+  if (!motionEnabled() || !glider.animate || !CSS.supports('offset-path', 'path("M0 0L1 1")')) return;
+  const a = reader.getBoundingClientRect();
+  const b = book.getBoundingClientRect();
+  if (!a.width || !b.width || b.bottom < 0 || b.top > innerHeight || traveler.matches('.choosing')) return;
+  if (Math.abs(a.y - b.y) > b.height * 1.3) return;
+  stopFlight();
+  const base = field.getBoundingClientRect();
+  const x = a.left + a.width * .46;
+  const y = a.top + a.height * .65;
+  const dx = b.left + b.width * (a.left < b.left ? .86 : .14) - x;
+  const dy = b.top + b.height * .05 - y;
+  const r = clamp(Math.abs(dx) * .08, 16, 38);
+  const top = Math.min(0, dy) - r * .68;
+  const mid = dx * .46;
+  const curl = Math.sign(dx) * r * 1.8;
+  const d = 'M0 0 C' + [dx * .2, 0, dx * .1, top, mid, top] +
+    ' C' + [mid + curl, top, mid - curl, top - 2 * r, mid - curl * .4, top - .3 * r] +
+    ' C' + [mid, top + r * .8, dx * .84, top - r, dx, dy];
+  flight.style.left = x - base.left + 'px';
+  flight.style.top = y - base.top + 'px';
+  flight.style.setProperty('--trail', document.body.style.getPropertyValue('--charm') ||
+    getComputedStyle(book).getPropertyValue('--accent'));
+  for (const line of tails.children) line.setAttribute('d', d);
+  glider.style.offsetPath = 'path("' + d + '")';
+  glider.style.offsetRotate = returning ? 'reverse' : 'auto';
+  // Apply the scale after the motion path, or the path itself shrinks at take-off.
+  const mirror = (dx < 0) !== returning ? 'scaleY(-1) ' : '';
+  flight.hidden = false;
+  const timing = { duration: clamp(610 + Math.abs(dx) * .61, 760, 1100),
+    direction: returning ? 'reverse' : 'normal', easing: 'ease-in-out' };
+  const trace = effect(tails, [
+    { strokeDashoffset: returning ? '0' : '.28', opacity: 0 },
+    { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 },
+    { strokeDashoffset: returning ? '-1' : '-.72', opacity: 0 }
+  ], timing);
+  const plane = trip = effect(glider, [
+    { offsetDistance: '0%', transform: mirror + 'scale(.12)' },
+    { transform: mirror + 'scale(1)', offset: .18 },
+    { transform: mirror + 'scale(1)', offset: .84 },
+    { offsetDistance: '100%', transform: mirror + 'scale(.12)' }
+  ], timing);
+  plane.oncancel = () => trace.cancel();
+  plane.onfinish = () => {
+    if (trip !== plane) return;
+    trip = null;
+    flight.hidden = true;
+    sparkle(x - base.left + (returning ? 0 : dx), y - base.top + (returning ? 0 : dy), 6);
+  };
+}
+
 // Pick Bézier controls with linearly spaced y so both the ink and the courier
 // can follow the same curve with no per-frame SVG length queries.
 function drawRoute(points) {
@@ -212,6 +277,7 @@ export function initJourney(cards, openProject) {
   let sectionTop = 0;
   let measuring = 0;
   let lastStop = -1;
+  let lastBook;
   const bookmark = mountNavigator(traveler, () => ({ stops: visible, center: target, top: sectionTop }));
   const start = () => {
     if (!frame) frame = requestAnimationFrame(fly);
@@ -260,9 +326,15 @@ export function initJourney(cards, openProject) {
     const end = route.findIndex((p, i) => i && position <= p.y);
     const a = route[end - 1], b = route[end];
     const x = a.x + (b.x - a.x) * smooth((position - a.y) / (b.y - a.y));
-    const tilt = snap ? 0 : clamp((b.x - a.x) * travel * .008 + travel * .28, -14, 14);
+    const tilt = snap ? 0 : clamp((b.x - a.x) * travel * .002 + travel * .09, -4.5, 4.5);
     traveler.style.transform = 'translate3d(' + x + 'px,' + position + 'px,0) translate(-50%,-55%) rotate(' + tilt + 'deg)';
     ribbon.style.clipPath = 'inset(0 0 calc(100% - ' + position + 'px) 0)';
+    const close = b.y - position < position - a.y ? b : a;
+    if (close.book && close !== lastBook && Math.abs(position - close.y) < close.height * .16 &&
+        Math.abs(target - position) < innerHeight * .16) {
+      lastBook = close;
+      sendPage(close.book);
+    }
     const passed = position + 2 >= b.y ? end : end - 1;
     if (lastStop !== passed) {
       for (const [i, stop] of [...stops.children].entries()) stop.classList.toggle('lit', i < passed);
@@ -278,6 +350,7 @@ export function initJourney(cards, openProject) {
 
   function measure() {
     measuring = 0;
+    stopFlight();
     route = [];
     stops.replaceChildren();
     trail.replaceChildren();
@@ -318,6 +391,7 @@ export function initJourney(cards, openProject) {
 
   function refresh() {
     bookmark.reset();
+    lastBook = null;
     works.dataset.layout = reading() ? 'journey' : 'grid';
     for (const btn of controls) btn.setAttribute('aria-pressed', String(btn.dataset.viewMode === mode));
     visible = books.filter(item => !item.card.hidden);

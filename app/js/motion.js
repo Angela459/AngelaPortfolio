@@ -93,6 +93,78 @@ export function toss(x, y, count, power = 1) {
   }
 }
 
+// Cover the jump with a star-shaped page turn. This avoids racing the browser
+// through every lazy-loaded spread when the reader returns from the footer.
+let stopReturn;
+export function bringStarHome() {
+  stopReturn?.();
+  if (reduced || !hero.animate || scrollY < innerHeight) return false;
+  const comet = document.querySelector('#comet');
+  const target = comet.getBoundingClientRect();
+  const from = document.querySelector('.peep').getBoundingClientRect();
+  const sky = document.createElement('div');
+  sky.className = 'return-sky';
+  const star = comet.querySelector('img').cloneNode();
+  star.className = 'return-star';
+  star.style.width = target.width + 'px';
+  sky.setAttribute('aria-hidden', 'true');
+  star.setAttribute('aria-hidden', 'true');
+  const x = from.left, y = from.top + from.height * .25;
+  const tx = target.left + target.width / 2;
+  const ty = target.top + scrollY + target.height / 2;
+  const cx = innerWidth / 2, cy = innerHeight / 2;
+  const events = new AbortController();
+  const options = { signal: events.signal, passive: true };
+  const cut = (x, y, r) => 'polygon(' + Array.from({ length: 10 }, (_, i) => {
+    const angle = (i / 5 - .5) * Math.PI;
+    const length = i % 2 ? r * .54 : r;
+    return (x + Math.cos(angle) * length) + 'px ' + (y + Math.sin(angle) * length) + 'px';
+  }).join(',') + ')';
+  const full = cut(cx, cy, Math.hypot(innerWidth, innerHeight));
+  const place = (x, y, a, s) => 'translate(' + x + 'px,' + y +
+    'px) translate(-50%,-50%) rotate(' + a + 'deg) scale(' + s + ')';
+  const timing = { duration: 460, easing: 'cubic-bezier(.4,0,.24,1)', fill: 'both' };
+  const middle = place(cx, cy, -185, 1.55);
+  let curtain, flight;
+  function clear() {
+    events.abort();
+    stopReturn = null;
+    curtain.cancel();
+    flight.cancel();
+    sky.remove();
+    star.remove();
+    comet.classList.remove('returning');
+  }
+  stopReturn = clear;
+  document.body.append(sky, star);
+  comet.classList.add('returning');
+  for (const event of ['wheel', 'pointerdown', 'keydown', 'resize', 'pagehide']) {
+    window.addEventListener(event, clear, options);
+  }
+  document.addEventListener('motionchange', clear, options);
+  curtain = effect(sky, [{ clipPath: cut(x, y, 0) }, { clipPath: full }], timing);
+  flight = effect(star, [
+    { transform: place(x, y, -24, .14) }, { transform: middle }
+  ], timing);
+  curtain.onfinish = () => {
+    if (events.signal.aborted) return;
+    curtain.cancel();
+    flight.cancel();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const landing = { ...timing, delay: 70 };
+    curtain = effect(sky, [{ clipPath: full }, { clipPath: cut(tx, ty, 0) }], landing);
+    flight = effect(star, [
+      { transform: middle }, { transform: place(tx, ty, -366, 1) }
+    ], landing);
+    curtain.onfinish = () => {
+      if (events.signal.aborted) return;
+      clear();
+      toss(tx, ty, 12, .6);
+    };
+  };
+  return true;
+}
+
 export function bounce(letter, delay, step, intro = false) {
   const side = step % 2 ? 1 : -1;
   const height = intro ? '-32%' : '-25%';
@@ -109,19 +181,18 @@ export function bounce(letter, delay, step, intro = false) {
 function playTitle(intro = false) {
   if (reduced) return;
   letters.forEach((letter, i) => bounce(letter, i * 68, i, intro));
-  if (!intro) cheer();
-  effect(mage.querySelector('.mage-world'), [
-    { transform: intro ? 'translate(17%,46%) rotate(15deg)' : 'rotate(-1deg)' },
-    { transform: 'translateY(-7%) rotate(-10deg)', offset: .36 },
-    { transform: 'translateY(1%) rotate(4deg) scale(1.04,.96)', offset: .68 },
-    { transform: 'translateY(-3%) rotate(-3deg)', offset: .86 },
-    { transform: 'none' }
-  ], { delay: 250, duration: 820, fill: 'backwards', easing: 'ease-out' });
   if (intro) {
+    // Book and rider share the same soft landing. The title carries the bounce.
+    effect(mage.querySelector('.mage-world'), [
+      { translate: '0 7%', opacity: 0 },
+      { translate: '0 -1%', opacity: 1, offset: .7 },
+      { translate: '0 0' }
+    ], { duration: 880, easing: 'ease-out', fill: 'backwards' });
     effect(document.querySelector('.lead'), [
       { transform: 'translateY(22px)', opacity: 0 }, { transform: 'none', opacity: 1 }
     ], { delay: 210, duration: 520, easing: 'ease-out', fill: 'backwards' });
   } else {
+    cheer();
     const bounds = replay.getBoundingClientRect();
     toss(bounds.left + bounds.width * .5, bounds.top, 19);
     effect(hero, [
@@ -131,98 +202,32 @@ function playTitle(intro = false) {
   }
 }
 
-let wave = () => {};
-export function cheer() {
-  if (!reduced) wave();
+// Pose changes are drawn cels. If a secondary drawing fails to arrive, keep
+// the greeting visible. The crystal and two expanding rings take the impact.
+function prepareCels() {
+  for (const img of document.querySelectorAll('.blink, .wish, .postkeeper img + img')) {
+    const show = () => { if (img.naturalWidth) img.classList.add('inked'); };
+    if (img.complete) show();
+    else img.addEventListener('load', show, { once: true });
+  }
 }
 
-// Each atlas contains six columns of transparent frames from Snowelle's rig.
-// A still image is always available, including before decode and with motion off.
-function animateMage() {
-  const canvas = mage.querySelector('canvas');
-  const still = mage.querySelector('.stand-in');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const sources = document.querySelector('#mage-frames').content;
-  const sheets = new Map();
-  let timer = 0;
-  let active = false;
-  let waving = 0;
-  let previous = '';
-  let bow = 0;
-
-  function sheet(pose) {
-    if (!sheets.has(pose)) {
-      const img = sources.querySelector('[data-pose="' + pose + '"]').cloneNode();
-      img.decoding = 'async';
-      sheets.set(pose, img);
-      img.addEventListener('load', paint, { once: true });
-    }
-    return sheets.get(pose);
+export function cheer() {
+  if (reduced) return;
+  const glow = mage.querySelector('.wand-light');
+  effect(glow, [
+    { scale: '1' }, { scale: '2.4', offset: .32 }, { scale: '1' }
+  ], { duration: 720, easing: 'ease-out' });
+  effect(mage.querySelector('.star-ring'), [
+    { strokeDashoffset: 0 }, { strokeDashoffset: -160 }
+  ], { duration: 980, easing: 'ease-out' });
+  for (const circle of mage.querySelectorAll('.echo')) {
+    effect(circle, [
+      { scale: '.14', opacity: 0 },
+      { opacity: 1, offset: .26 },
+      { scale: '1.4', opacity: 0 }
+    ], { delay: Number(circle.dataset.delay), duration: 820, easing: 'ease-out' });
   }
-
-  function paint() {
-    clearTimeout(timer);
-    if (!active || reduced || document.hidden) return;
-    const now = performance.now();
-    if (waving && now - waving >= 2400) waving = 0;
-    let pose = waving ? 'wave' : bow ? 'bow' : 'idle';
-    let img = sheet(pose);
-    if (pose === 'wave' && !img.complete) waving = now;
-    if (pose === 'wave' && img.complete && !img.naturalWidth) waving = 0;
-    if (!img.complete || !img.naturalWidth) {
-      pose = 'idle';
-      img = sheet(pose);
-    }
-    const index = pose === 'wave' ? Math.floor((now - waving) * .015)
-      : pose === 'bow' ? bow : Math.floor(now / 125) % 24;
-    if (img.complete && img.naturalWidth && previous !== pose + index) {
-      previous = pose + index;
-      ctx.clearRect(0, 0, 640, 640);
-      ctx.drawImage(img, index % 6 * 640, Math.floor(index / 6) * 640, 640, 640, 0, 0, 640, 640);
-      still.hidden = true;
-      canvas.hidden = false;
-    }
-    if (pose !== 'bow') timer = setTimeout(paint, pose === 'idle' ? 124 : 62);
-  }
-
-  // The bow is scrubbed by the scroll position. Reverse scroll also reverses the gesture.
-  function scrub() {
-    if (!active || reduced) return;
-    const next = Math.min(17, Math.max(0, Math.round(37 * scrollY / Math.max(1, hero.offsetHeight))));
-    if (bow === next) return;
-    bow = next;
-    if (bow > 3) waving = 0;
-    paint();
-  }
-  function refresh() {
-    if (reduced) {
-      still.hidden = false;
-      canvas.hidden = true;
-      previous = '';
-      waving = 0;
-    }
-    scrub();
-    paint();
-  }
-  wave = () => {
-    if (!active) return;
-    waving = performance.now();
-    paint();
-  };
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(([entry]) => {
-      active = entry.isIntersecting;
-      refresh();
-    }).observe(mage);
-  } else {
-    active = true;
-    refresh();
-  }
-  window.addEventListener('scroll', scrub, { passive: true });
-  window.addEventListener('resize', scrub);
-  document.addEventListener('visibilitychange', refresh);
-  document.addEventListener('motionchange', refresh);
 }
 
 function observeSections() {
@@ -257,7 +262,7 @@ export function initMotion() {
   replay.addEventListener('click', event => {
     if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && !reduced) playTitle();
   });
-  animateMage();
+  prepareCels();
   observeSections();
   if (!document.querySelector('#home').hidden && !location.hash && window.scrollY < 20) playTitle(true);
 }

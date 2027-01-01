@@ -1,6 +1,6 @@
 import { clamp, easeOut, smooth, seedBalls, reserveCapsule, tickBalls, turnDelta } from './kinetics.js?v=tome1';
 import { t } from './i18n.js?v=pop1';
-import { motionEnabled } from './motion.js?v=tome1';
+import { motionEnabled } from './motion.js?v=wish1';
 
 const svgNS = 'http://www.w3.org/2000/svg';
 const pose = (node, x, y, angle = 0, scale = 1) =>

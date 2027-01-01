@@ -1,5 +1,5 @@
 import { t } from './i18n.js?v=pop1';
-import { effect, motionEnabled } from './motion.js?v=tome1';
+import { effect, motionEnabled } from './motion.js?v=wish1';
 
 const gallery = document.querySelector('.gallery');
 const screen = gallery.querySelector('.screen');

@@ -1,5 +1,5 @@
 import { preference, t } from './i18n.js?v=pop1';
-import { effect, motionEnabled, cheer, toss, bounce } from './motion.js?v=tome1';
+import { effect, motionEnabled, cheer, toss, bounce } from './motion.js?v=wish1';
 import { nearestLetter, starArc, pointOnArc, clamp } from './kinetics.js?v=tome1';
 
 const $ = s => document.querySelector(s);
@@ -146,13 +146,14 @@ function placeStar(items, choose, cast) {
   const line = orbit.querySelector('.dots');
   const tail = orbit.querySelector('.comet-trail');
   const string = orbit.querySelector('.thread');
+  const palm = stage.querySelector('.palm-light');
   const dust = orbit.querySelector('.dust');
   const sky = $('.night-sky');
   let hold = null;
   let hover = -1;
   let frame = 0;
   let timer;
-  let origin, bounds, targets;
+  let origin, bounds, targets, hand, face, clearance, labelWidth, labelHeight;
   let flying = false;
   let keyboard = false;
 
@@ -163,6 +164,15 @@ function placeStar(items, choose, cast) {
       return { x: box.left + box.width / 2 - bounds.left, y: box.top + box.height / 2 - bounds.top };
     };
     origin = center(comet);
+    hand = center(palm);
+    clearance = comet.offsetWidth * .82 + 9;
+    const actor = palm.parentElement.getBoundingClientRect();
+    face = {
+      x: actor.left - bounds.left + actor.width * .49,
+      y: actor.top - bounds.top + actor.height * .33,
+      width: actor.width * .34,
+      height: actor.height * .24
+    };
     targets = items.map(item => center(item.letter));
   }
 
@@ -196,8 +206,52 @@ function placeStar(items, choose, cast) {
     sky.style.setProperty('--drift', (x / bounds.width - .5) * -38 + 'px');
   }
 
+  // The string trails low when pulled across Snowelle, leaving her face clear.
+  function tether(p) {
+    const dx = p.x - hand.x;
+    const distance = Math.hypot(dx, p.y - hand.y);
+    const lift = clamp(distance * .3, 14, bounds.height * .11);
+    const wrap = clamp((hand.y - p.y) / face.height, 0, 1) *
+      clamp(1 + dx / face.width, 0, 1);
+    // Sweep left of the hair on vertical pulls, relaxing to a short bow at rest.
+    const bend = Math.max(16, hand.x - face.width * 1.06);
+    const elbow = Math.min(hand.x - lift, hand.x + dx * .34);
+    const endY = Math.min(p.y, face.y - face.height * 1.08);
+    string.setAttribute('d', 'M' + hand.x + ' ' + hand.y +
+      ' C' + [elbow + (bend - elbow) * wrap, hand.y + lift * (1 - wrap * .7),
+        p.x + (bend - p.x) * wrap, hand.y + lift + (endY - hand.y - lift) * wrap, p.x, p.y]);
+  }
+
+  function positionHint(target, point) {
+    const half = labelWidth / 2;
+    const limit = half + 9;
+    let y = target.y + .096 * bounds.width;
+    const avoid = [face];
+    if (hold) avoid.push({ ...point, width: clearance * 2, height: clearance * 2 });
+    // Keep the label near its letter. If the star and the face fill the row,
+    // dock it below both. All dimensions are cached before the drag moves.
+    const options = [clamp(target.x, limit, bounds.width - limit)];
+    const occupied = [];
+    for (const box of avoid) {
+      if (Math.abs(box.y - y - labelHeight / 2) > (labelHeight + box.height) / 2 + 6) continue;
+      const gap = half + box.width / 2 + 4;
+      options.push(box.x - gap, box.x + gap);
+      occupied.push([box.x - gap, box.x + gap]);
+    }
+    let x = options.filter(v => v >= limit && v <= bounds.width - limit &&
+      occupied.every(([lo, hi]) => v <= lo || v >= hi))
+      .sort((a, b) => Math.abs(a - target.x) - Math.abs(b - target.x))[0];
+    if (x === undefined) {
+      x = options[0];
+      y = Math.max(...avoid.map(box => box.y + box.height / 2)) + 9;
+    }
+    note.style.left = x + 'px';
+    note.style.top = y + 'px';
+  }
+
   function aim(index, point = origin) {
     if (flying || hold || keyboard) night(index);
+    if (!flying && (hold || keyboard)) tether(point);
     if (index !== hover) {
       const item = items[index];
       hover = index;
@@ -207,10 +261,10 @@ function placeStar(items, choose, cast) {
       mini.className = 'rune';
       note.replaceChildren(mini, document.createTextNode(item.title));
       note.hidden = false;
-      const limit = note.offsetWidth / 2 + 10;
-      note.style.left = clamp(targets[index].x, limit, bounds.width - limit) + 'px';
-      note.style.top = (targets[index].y + .096 * bounds.width) + 'px';
+      labelWidth = note.offsetWidth;
+      labelHeight = note.offsetHeight;
     }
+    if (!flying) positionHint(targets[index], point);
     const [a, b, c] = starArc(point, targets[index]);
     line.setAttribute('d', 'M' + a.x + ' ' + a.y + 'Q' + b.x + ' ' + b.y + ' ' + c.x + ' ' + c.y);
   }
@@ -298,6 +352,7 @@ function placeStar(items, choose, cast) {
     comet.setPointerCapture(event.pointerId);
     stage.classList.add('pulling');
     night(nearestLetter(origin.x, targets));
+    tether(origin);
   });
 
   comet.addEventListener('pointermove', event => {
@@ -314,7 +369,6 @@ function placeStar(items, choose, cast) {
     point.x = clamp(point.x, 25, bounds.width - 25);
     hold.position = point;
     move(point, clamp(dx * .14, -28, 28), 1.14);
-    string.setAttribute('d', 'M' + origin.x + ' ' + origin.y + 'L' + point.x + ' ' + point.y);
     aim(nearestLetter(x, targets), point);
   });
 

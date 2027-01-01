@@ -1,5 +1,5 @@
 import { t } from './i18n.js?v=pop1';
-import { effect, motionEnabled, scrollBehavior, toss } from './motion.js?v=tome1';
+import { effect, motionEnabled, scrollBehavior, toss } from './motion.js?v=wish1';
 import { clamp } from './kinetics.js?v=tome1';
 
 // The courier doubles as a bookmark. A long route can be browsed with one
@@ -112,10 +112,10 @@ export function mountNavigator(traveler, getStops) {
     clearTimeout(landing);
     traveler.classList.add('swoop');
     landing = setTimeout(() => traveler.classList.remove('swoop'), 830);
-    effect(courier, [
-      { scale: '1' }, { scale: '.82 1.08', offset: .18 },
-      { scale: '1.12 .9', offset: .74 }, { scale: '1' }
-    ], { duration: 630, easing: 'ease-in-out' });
+    effect(courier.querySelector('.rune'), [
+      { scale: '1' }, { scale: '1.55', rotate: '150deg', offset: .38 },
+      { scale: '1', rotate: '360deg' }
+    ], { duration: 670, easing: 'ease-in-out' });
   }
 
   function edgeTurn(dir) {

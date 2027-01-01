@@ -91,15 +91,40 @@ test('the wordmark and the mage work independently from the project catalogue', 
   assert.doesNotMatch(spells, /project-card|data-project|openTicket|pickProject/);
   assert.doesNotMatch(readFileSync('app/js/play.js', 'utf8'), /data-letter|\/ 08'|['"]\/8['"]/);
   assert.doesNotMatch(html, /app\/img\/stickers\/cat\.svg|class="kitten"|集齐八件作品|all eight projects/i);
-  for (const name of ['idle.webp', 'wave.webp', 'bow.webp', 'snowelle.webp', 'traveler.png', 'doze.png']) {
-    assert.ok(assets.has('app/img/mage/' + name), name);
-  }
   assert.ok(assets.has('app/img/stickers/star.svg'));
   for (const file of assets) {
     if (/^app\/img\/stickers\/.*\.svg$/.test(file)) {
       assert.match(readFileSync(file, 'utf8'), /viewBox="0 0 \d+ \d+"/, file);
     }
   }
+});
+
+test('the mage has registered, transparent poses and the postcard keeps its saved IDs', () => {
+  const poses = new Map([
+    ['hello', 1080], ['blink', 1080], ['wish', 1080], ['reader', 768],
+    ['drowse', 480], ['letter', 768], ['thanks', 480], ['listen', 512]
+  ]);
+  const exported = [...assets].filter(path => path.startsWith('app/img/mage/'));
+  assert.equal(exported.length, poses.size);
+  const tags = html.match(/<img [^>]+>/g);
+  for (const [pose, size] of poses) {
+    const file = 'app/img/mage/' + pose + '.webp';
+    assert.ok(assets.has(file), file);
+    assert.ok(tags.some(tag =>
+      tag.includes('src="' + file + '"') && tag.includes('width="' + size + '" height="' + size + '"')), file);
+    const data = readFileSync(file);
+    // Extended WebP, alpha flag and the 24-bit canvas dimensions (minus one).
+    assert.equal(data.toString('ascii', 8, 16), 'WEBPVP8X', file);
+    assert.ok(data[20] & 0x10, file);
+    assert.equal(data.readUIntLE(24, 3) + 1, size, file);
+    assert.equal(data.readUIntLE(27, 3) + 1, size, file);
+  }
+  const card = readFileSync('app/js/postcard.js', 'utf8');
+  for (const id of ['@mage', '@star', '@letter', '@wish', '@hello']) {
+    assert.ok(card.includes("['" + id + "',"), id);
+  }
+  const preview = readFileSync('app/img/favicon/og-image.png');
+  assert.deepEqual([preview.readUInt32BE(16), preview.readUInt32BE(20)], [1200, 630]);
 });
 
 test('star trajectories start at the release point and land on the nearest letter', () => {

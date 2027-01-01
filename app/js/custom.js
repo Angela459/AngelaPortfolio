@@ -1,8 +1,8 @@
-import { initJourney } from './journey.js?v=tome1';
-import { initPlay } from './play.js?v=tome1';
+import { initJourney } from './journey.js?v=wish1';
+import { initPlay } from './play.js?v=wish1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
-import { effect, initMotion, scrollBehavior } from './motion.js?v=tome1';
-import { mountGallery } from './gallery-init.js?v=tome1';
+import { bringStarHome, effect, initMotion, scrollBehavior } from './motion.js?v=wish1';
+import { mountGallery } from './gallery-init.js?v=wish1';
 
 const home = document.querySelector('#home');
 const detail = document.querySelector('#detail');
@@ -296,6 +296,6 @@ document.querySelector('#copy-email').addEventListener('click', () => {
 });
 document.querySelector('.to-top').addEventListener('click', () => {
   if (!current) history.replaceState({ filter }, '', document.querySelector('.logo').href);
-  window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  if (current || !bringStarHome()) window.scrollTo({ top: 0, behavior: scrollBehavior() });
   document.querySelector('.logo').focus({ preventScroll: true });
 });
