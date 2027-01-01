@@ -3,8 +3,8 @@
   'use strict';
 
   const zh = {
-    pageTitle: 'Enqi Tan｜游戏玩家与开发者',
-    description: 'Enqi Tan 的个人作品集，收录了用 Unity 开发的游戏、VR 互动体验和移动应用。',
+    pageTitle: 'Snowelle｜游戏玩家与开发者',
+    description: 'Snowelle 的个人作品集，收录了用 Unity 开发的游戏、VR 互动体验和移动应用。',
     home: '首页',
     homeHint: '很高兴认识你',
     about: '关于我',
