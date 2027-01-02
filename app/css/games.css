@@ -181,7 +181,11 @@
 [data-tape="deep"] { --x: 98.35%; --y: 99.1%; --plastic: #86ccff; }
 .tape-art {
   display: block; aspect-ratio: 1.5;
-  background: var(--plastic) url("../img/cartridges.webp") var(--x) var(--y) / 204% 306% no-repeat;
+  background-color: var(--plastic);
+  background-image: url("../img/cartridges.webp"), url("../img/cartridges.preview.webp");
+  background-position: var(--x) var(--y);
+  background-size: 204% 306%;
+  background-repeat: no-repeat;
 }
 @media (scripting: enabled) {
   .game-library:not(.nearby,:target) .tape-art { background-image: none; }

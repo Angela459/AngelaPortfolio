@@ -666,7 +666,10 @@ body[data-spell] .hero {
 .hand-paper > * { position: absolute; pointer-events: none; }
 .hand-art {
   inset: 19.2% 5.7% 16.35%;
-  background: url("../img/spell-cards.webp") var(--col) var(--row) / 304% 304% no-repeat;
+  background-image: url("../img/spell-cards.webp"), url("../img/spell-cards.preview.webp");
+  background-position: var(--col) var(--row);
+  background-size: 304% 304%;
+  background-repeat: no-repeat;
   overflow: hidden;
 }
 .hand-art::after {
