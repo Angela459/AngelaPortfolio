@@ -122,6 +122,7 @@ test('both home links lead to a separate section with two routes to the two-page
   assert.match(bio, /class="skills"/);
   assert.doesNotMatch(bio, /<details|class="notebook"|class="principles"/);
   const preview = html.split('<section id="games"')[1].split('</section>')[0];
+  assert.match(preview, /<svg class="pocket-case"[\s\S]*<svg class="pixel-island"/);
   assert.equal((preview.match(/href="games\.html" data-games-link/g) || []).length, 2);
   assert.match(library, /class="back" href="\.\/#games"/);
   assert.match(library, /class="project-menu"/);

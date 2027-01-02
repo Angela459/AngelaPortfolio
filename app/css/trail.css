@@ -77,7 +77,7 @@
   transition: transform .5s var(--spring);
   filter: drop-shadow(-.25cqw 2.6cqw 0 #227a8838);
 }
-.pocket-case, .pocket-screen img { width: 100%; height: auto; }
+.pocket-case, .pixel-island { width: 100%; height: auto; }
 .pocket-screen {
   position: absolute;
   left: 21.05%;
