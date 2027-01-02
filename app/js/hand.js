@@ -5,33 +5,6 @@ export function cycle(list, current, step = 1) {
   return list[((i + step) % list.length + list.length) % list.length];
 }
 
-// Offering a face-down hand is reversible. Only the card actually played leaves the deck.
-export function makeDeck(random = Math.random) {
-  let remaining = [];
-  function offer(list, current, limit = 3) {
-    if (list.length < 2) return list.slice();
-    if (!remaining.length || (remaining.length === 1 && remaining[0] === current)) {
-      remaining = list.slice();
-    }
-    const choices = remaining.filter(item => item !== current);
-    const result = [];
-    while (choices.length && result.length < limit) {
-      result.push(choices.splice(Math.floor(random() * choices.length), 1)[0]);
-    }
-    return result;
-  }
-  function take(item) {
-    const index = remaining.indexOf(item);
-    if (index !== -1) remaining.splice(index, 1);
-    return item;
-  }
-  return {
-    offer, take,
-    reset() { remaining = []; },
-    draw(list, current) { return take(offer(list, current, 1)[0]); }
-  };
-}
-
 // An upward flick and a stationary press can each cast a full spell.
 // Moving the card back down explicitly overrides a long press.
 export function charge(pull, elapsed, distance, returning = false) {
@@ -68,7 +41,7 @@ export function gestureStep(pixels, width, velocity) {
 }
 
 function makeCard(item) {
-  const { slug, category, scene } = item.card.dataset;
+  const { slug, category } = item.card.dataset;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'hand-card';
@@ -76,7 +49,6 @@ function makeCard(item) {
   button.style.setProperty('--accent', item.color);
   button.setAttribute('aria-label', item.title);
   const paper = document.getElementById('spell-face').content.firstElementChild.cloneNode(true);
-  paper.dataset.print = scene || 'star';
   const cover = item.cover.cloneNode();
   cover.draggable = false;
   cover.alt = '';

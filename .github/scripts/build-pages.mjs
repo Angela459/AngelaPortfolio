@@ -62,6 +62,8 @@ function video(source) {
 const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', 'app'], { encoding: 'utf8' }).split('\0'));
 const assets = new Set(Array.from((html + library).matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g), m => m[1]));
 assets.add('app/img/favicon/og-image.png');
+// Game icons and portrait seals are also used independently of the current project list.
+for (const path of tracked) if (/^app\/img\/(treasures|stickers)\/[a-z-]+\.svg$/.test(path)) assets.add(path);
 for (const path of assets) {
   if (!tracked.has(path) || !/^app\/(css|fonts|img|js|videos)\//.test(path)) {
     throw new Error('Unexpected or untracked asset: ' + path);

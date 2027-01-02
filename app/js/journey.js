@@ -1,9 +1,9 @@
 import { t, translate } from './i18n.js?v=pop1';
 import { effect, motionEnabled, scrollBehavior } from './motion.js?v=motion2';
-import { clamp } from './kinetics.js?v=tome1';
-import { mountHand, makeDeck } from './hand.js?v=atlas1';
-import { mountFlight } from './flight.js?v=atlas1';
-import { charmParticle } from './spells.js?v=motion2';
+import { clamp } from './kinetics.js?v=stamp1';
+import { mountHand } from './hand.js?v=stamp1';
+import { mountFlight } from './flight.js?v=stamp1';
+import { charmParticle } from './spells.js?v=stamp1';
 
 const $ = s => document.querySelector(s);
 const works = $('#works');
@@ -268,13 +268,11 @@ export function initJourney(cards, openProject, discover) {
   const grid = field.querySelector('.project-grid');
   const rack = field.querySelector('.hand');
   const status = field.querySelector('.hand-status');
-  const shuffle = $('#shuffle');
-  const deck = makeDeck();
   const hand = mountHand(rack, books, traceCard);
   let visible = books;
   let active, partner;
   const controls = mountFlight({
-    field, hand, deck, shuffle, traveler, getBooks: () => visible, current: () => active, choose, sparkle
+    field, hand, traveler, getBooks: () => visible, current: () => active, choose, sparkle
   });
 
   function resize() {
@@ -315,7 +313,7 @@ export function initJourney(cards, openProject, discover) {
 
   function choose(book, options = {}) {
     if (!book || !visible.includes(book)) return;
-    // Only a deliberate draw or preview counts. Filtering and restoring the hand are passive.
+    // Only a deliberate card selection or preview counts. Filtering and restoring the hand are passive.
     if (!options.fold) {
       discover(book.card);
       if (options.pair) discover(options.pair.card);
@@ -360,11 +358,8 @@ export function initJourney(cards, openProject, discover) {
     controls.cancel();
     stopFlight();
     pairWith();
-    const filtered = books.filter(book => !book.card.hidden);
-    if (filtered.length !== visible.length || filtered.some((book, i) => book !== visible[i])) deck.reset();
-    visible = filtered;
+    visible = books.filter(book => !book.card.hidden);
     field.hidden = !visible.length;
-    shuffle.hidden = visible.length < 2;
     field.classList.toggle('single', visible.length < 2);
     const book = visible.find(b => b.card === preferred) ||
       (visible.includes(active) ? active : visible[0]);

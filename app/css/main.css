@@ -266,7 +266,7 @@ button:disabled { cursor: default; }
   .logo { font-size: clamp(21px,5.7vw,32px); gap: .16em; }
   #language-switch { padding: .45em .6em; min-height: 32px; font-size: 14px; border-width: 2px; }
   .stage {
-    width: min(100%,545px);
+    width: min(100%,max(320px,56svh),525px);
     height: clamp(555px,100svh,min(218vw,940px));
     display: flex;
     flex-direction: column;
@@ -380,15 +380,6 @@ button:disabled { cursor: default; }
   align-items: end;
 }
 .works .title { text-shadow: .043em .055em 0 var(--gold); }
-#shuffle {
-  font-size: clamp(16px,1.43vw,22px);
-  background: #ffdcc6;
-  border-radius: 40px;
-  padding: .75em 1.15em;
-  transform: rotate(3deg);
-  transition: transform .35s var(--spring), background .22s;
-}
-#shuffle .icon { width: 1.33em; height: 1.33em; transform: rotate(-17deg); }
 .filters { display: flex; gap: clamp(.5rem,1vw,1.3rem); margin-top: clamp(35px,3vw,60px); }
 .filters button {
   padding: .62em 1.24em;
@@ -593,8 +584,6 @@ button:disabled { cursor: default; }
   .project-card:hover h3, .email a:hover, .social a:hover { text-decoration: underline; text-underline-offset: .18em; }
   .filters button:hover { transform: translateY(-3px); }
   .filters button[aria-pressed=false]:hover { background: #ffdf97; }
-  #shuffle:hover { background: #ffc09e; transform: rotate(-2deg) scale(1.05); }
-  #shuffle:hover .icon { transform: rotate(170deg); }
   .to-top:hover .peep { transform: translateY(-7px); }
   .to-top:hover .icon { transform: translateY(-25%) rotate(-90deg); }
 }
@@ -613,7 +602,6 @@ button:disabled { cursor: default; }
   .title { font-size: clamp(41px,11vw,72px); }
   .title:lang(zh) { font-size: clamp(36px,9.85vw,64px); }
   .section-heading { gap: .5em; align-items: center; }
-  #shuffle { font-size: 14px; padding: .72em .86em; gap: .42em; }
   .filters { margin-top: 27px; gap: 2vw; }
   .filters button { flex: 0 1 auto; font-size: clamp(14px,3.5vw,18px); padding: .55em 1em; gap: .37em; min-height: 39px; }
   .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px 6vw; margin: 38px .65% 0; }
@@ -641,7 +629,6 @@ button:disabled { cursor: default; }
 }
 @media (max-width: 370px) {
   .filters button { padding-inline: .84em; }
-  #shuffle { font-size: 13px; }
   .project-card h3 { font-size: 16px; }
   .project-card p { font-size: 13px; }
   .skills, .about p { font-size: 15px; }

@@ -1,30 +1,14 @@
 import { preference, t } from './i18n.js?v=pop1';
 import { effect, motionEnabled, toss } from './motion.js?v=motion2';
-import { pickProject, clamp } from './kinetics.js?v=tome1';
-import { initSpells } from './spells.js?v=motion2';
-import { makeMachine } from './machine.js?v=motion2';
-import { makeAtlas } from './atlas.js?v=atlas1';
+import { clamp } from './kinetics.js?v=stamp1';
+import { initSpells } from './spells.js?v=stamp1';
+import { collection, portraits, games, readIds, hideGames } from './collection.js?v=stamp1';
+import { ticketRoom } from './ticket.js?v=stamp1';
+import { makeAtlas } from './atlas.js?v=stamp1';
 
-const albumKey = 'Snowelle.stickers.v1';
 const bookmarkKey = 'Snowelle.bookmarks.v1';
 const $ = s => document.querySelector(s);
-const dialog = $('#play-room');
-const prize = $('.prize');
-const machine = $('.capsules');
 const atlas = $('.atlas');
-
-function unfold(node, origin) {
-  if (!motionEnabled()) return;
-  const r = node.getBoundingClientRect();
-  const dx = origin ? origin.x - r.left - r.width / 2 : 0;
-  const dy = origin ? origin.y - r.top - r.height / 2 : 0;
-  effect(node, [
-    { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.12) rotate(-27deg)', opacity: .3 },
-    { transform: 'scale(1.05) rotate(3deg)', opacity: 1, offset: .68 },
-    { transform: 'scale(.98) rotate(-1deg)', offset: .86 },
-    { transform: 'none' }
-  ], { duration: 485, easing: 'ease-out' });
-}
 
 function stick(node, delay = 0) {
   effect(node, [
@@ -118,7 +102,7 @@ function bindPeel(item, take) {
   });
 }
 
-export function initPlay(cards, openProject) {
+export function initPlay(cards) {
   const rail = $('.stamp-rail');
   const hand = [...document.querySelectorAll('.hand-card')];
   const items = cards.map((card, index) => {
@@ -129,35 +113,45 @@ export function initPlay(cards, openProject) {
     slot.className = 'slot';
     rail.append(slot);
     const item = {
-      id: card.dataset.slug, title: card.querySelector('h3').textContent,
+      id: card.dataset.slug, group: 'works', title: card.querySelector('h3').textContent,
       index, card, peel, badge, color, slot, thumb: hand[index], stamp: badge.src,
       cover: card.querySelector('.cover > img:not(.token)').src
     };
     bindPeel(item, take);
     return item;
   });
+  const shelves = {
+    works: collection('works', items),
+    portraits: collection('portraits', portraits),
+    games: collection('games', games)
+  };
+  const { seen } = shelves.works;
   const byId = new Map(items.map(item => [item.id, item]));
-  function restore(key) {
-    let ids;
-    try { ids = JSON.parse(preference(key)); } catch { /* Ignore invalid browser data. */ }
-    return new Set(Array.isArray(ids) ? ids.map(id => byId.get(id)).filter(Boolean) : []);
-  }
-  const seen = restore(albumKey);
-  const marked = restore(bookmarkKey);
-  let last, ticket, active, pool, selection;
-  const choose = choices => pickProject(choices, seen, last);
-  const launcher = initSpells();
-  const dispenser = makeMachine(machine, { choose, award: openTicket });
+  const marked = new Set(readIds(bookmarkKey).map(id => byId.get(id)).filter(Boolean));
   const byCard = new Map(items.map(item => [item.card, item]));
-  const guide = makeAtlas(atlas, items, seen, card => {
-    leave();
-    openProject(card, false);
+  let active;
+  const launcher = initSpells();
+  const room = ticketRoom({
+    onAtlas: openAtlas,
+    reset: () => launcher.reset(),
+    onClose() {
+      if (location.hash === '#atlas') history.replaceState(history.state, '', location.pathname + location.search);
+    }
   });
+  const guide = makeAtlas(atlas, shelves, (shelf, item, origin) => {
+    const fresh = shelf.group === 'portraits' && shelf.collect(item);
+    if (fresh) updateAlbum();
+    room.ticket(shelf, item, fresh, origin);
+  });
+  const all = Object.values(shelves);
+  const total = all.reduce((sum, shelf) => sum + shelf.items.length, 0);
 
   function updateAlbum() {
+    const count = all.reduce((sum, shelf) => sum + shelf.seen.size, 0);
     document.querySelectorAll('[data-count]').forEach(node => {
-      node.textContent = seen.size + '/' + items.length;
+      node.textContent = count + '/' + total;
     });
+    guide.refresh();
     for (const item of items) {
       const won = seen.has(item);
       item.slot.classList.toggle('won', won);
@@ -170,8 +164,6 @@ export function initPlay(cards, openProject) {
       item.peel.setAttribute('aria-label', t('Bookmark ', '书签 · ') + item.title);
     }
   }
-  updateAlbum();
-  document.addEventListener('languagechange', updateAlbum);
 
   // Removing a bookmark keeps the project lit in the atlas.
   function take(item, rect) {
@@ -185,7 +177,7 @@ export function initPlay(cards, openProject) {
       const fresh = collect(item);
       if (!fresh) updateAlbum();
       const label = fresh && seen.size === items.length
-        ? t('Atlas complete!', '图鉴已集齐！') : t('Bookmarked', '已贴上书签');
+        ? t('All project stamps collected!', '作品邮票已集齐！') : t('Bookmarked', '已贴上书签');
       $('.bookmark-receipt').textContent = item.title + ' · ' + label;
       const seal = item.thumb.querySelector('.hand-seal');
       const rack = item.thumb.closest('.hand');
@@ -201,92 +193,26 @@ export function initPlay(cards, openProject) {
   }
 
   function collect(item) {
-    last = item;
-    if (seen.has(item)) return false;
-    seen.add(item);
-    preference(albumKey, JSON.stringify([...seen].map(p => p.id)));
-    updateAlbum();
-    return true;
-  }
-
-  function show(view, focus) {
-    launcher.reset();
-    if (view !== machine) dispenser.stop();
-    for (const section of [machine, prize, atlas]) section.hidden = section !== view;
-    dialog.dataset.view = view.className;
-    dialog.setAttribute('aria-labelledby', view.getAttribute('aria-labelledby'));
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
-    $(focus).focus({ preventScroll: true });
-  }
-
-  function openTicket(item) {
-    const fresh = collect(item);
-    ticket = item;
-    prize.style.setProperty('--accent', item.color);
-    $('.prize-cover').src = item.cover;
-    $('.prize-stamp').src = item.stamp;
-    $('.ticket-letter').textContent = Array.from(item.title)[0];
-    $('.prize-num').textContent = String(item.index + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
-    $('#prize-title').textContent = item.title;
-    $('.prize-hook').textContent = item.card.querySelector('.teaser')?.textContent || item.card.querySelector('.kind [data-zh]')?.textContent || item.title;
-    $('.ticket-earned').textContent = fresh && seen.size === items.length
-      ? t('Atlas complete!', '图鉴已集齐！')
-      : (fresh ? t('Atlas updated!', '图鉴点亮！') : t('In the atlas', '已点亮')) + ' ' + seen.size + '/' + items.length;
-    $('.visit').href = item.card.href;
-    $('.try-again span').textContent = t('Spin again', '再扭一个');
-    show(prize, '.visit');
-    unfold(prize);
-    stick($('.prize-stamp'), 250);
-  }
-
-  function openMachine() {
-    if (!pool.length) return;
-    dispenser.reset(pool, selection);
-    show(machine, '.turn-once');
-    unfold(machine);
+    const fresh = shelves.works.collect(item);
+    if (fresh) updateAlbum();
+    return fresh;
   }
 
   function openAtlas(item) {
-    show(atlas, '#atlas-title');
-    guide.open(item || last);
-    unfold(atlas);
+    room.show(atlas);
+    guide.open(item);
   }
 
-  function leave() {
-    dispenser.stop();
-    launcher.reset();
-    if (dialog.open && !atlas.hidden && location.hash === '#atlas') {
-      history.replaceState(history.state, '', location.pathname + location.search);
-    }
-    if (dialog.open) dialog.close();
-  }
-
-  for (const btn of document.querySelectorAll('[data-spin]')) {
-    btn.disabled = !items.length;
-    btn.addEventListener('click', () => {
-      pool = items;
-      const button = $('[data-filter="all"]');
-      const category = button.querySelector('span')?.textContent || '';
-      selection = category + ' · ' + pool.length + t(pool.length === 1 ? ' project' : ' projects', ' 件作品');
-      openMachine();
-    });
-  }
   document.querySelectorAll('[data-atlas]').forEach(btn => {
     btn.addEventListener('click', () => openAtlas(btn.classList.contains('my-stamp') ? active : undefined));
   });
-  $('.atlas-prize').addEventListener('click', () => openAtlas(ticket));
-  $('.visit').addEventListener('click', event => {
-    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const origin = $('.prize-stamp').getBoundingClientRect();
-    leave();
-    openProject(ticket.card, false, origin);
+  hideGames(shelves.games, (game, fresh, button) => {
+    room.ticket(shelves.games, game, fresh, button.getBoundingClientRect());
+  }, () => {
+    shelves.works.restore();
+    shelves.portraits.restore();
+    updateAlbum();
   });
-  $('.try-again').addEventListener('click', openMachine);
-  $('.leave-play').addEventListener('click', leave);
-  dialog.addEventListener('cancel', event => { event.preventDefault(); leave(); });
-  dialog.addEventListener('click', event => { if (event.target === dialog) leave(); });
 
   return {
     openAtlas,
@@ -295,7 +221,8 @@ export function initPlay(cards, openProject) {
       if (item) collect(item);
     },
     changePage(card, origin) {
-      leave();
+      room.close();
+      launcher.reset();
       active = byCard.get(card);
       if (!active) return;
       const stamp = $('.my-stamp img');

@@ -87,16 +87,15 @@ const physics = await import('data:text/javascript;base64,' +
 const hand = await import('data:text/javascript;base64,' +
   readFileSync('app/js/hand.js').toString('base64'));
 
-test('the album offers a hand and a draw, with no view switch or paging arrows', () => {
-  const album = html.slice(html.indexOf('<section id="works"'), html.indexOf('<section id="about"'));
+test('the hand keeps its gestures and drops the blind draw and the capsule machine', () => {
+  const album = html.slice(html.indexOf('<section id="works"'), html.indexOf('<section id="games"'));
   assert.match(album, /class="hand-row"/);
   assert.match(album, /class="double-binding"/);
   assert.match(album, /class="cast-stage" aria-hidden="true"/);
   assert.match(album, /aria-describedby="hand-help"/);
-  assert.match(album, /id="shuffle"[^>]*>[\s\S]*?class="draw-stack"/);
   assert.match(album, /class="turn-page"[\s\S]*?href="#i-photos"/);
   assert.doesNotMatch(album, /data-view-mode|速览|href="#i-arrow"/);
-  assert.equal((html.match(/\bdata-spin\b/g) || []).length, 1, 'Keep only the home capsule machine');
+  assert.doesNotMatch(pages, /id="shuffle"|draw-stack|data-spin|扭蛋|抽一张|machine\.js/);
 });
 
 test('the hand uses the original project covers with a title, number and suit', () => {
@@ -114,15 +113,17 @@ test('the hand uses the original project covers with a title, number and suit', 
   assert.doesNotMatch(css, /spell-cards/);
 });
 
-test('the home actions and navigation both lead to the text-only games list', () => {
+test('both home links lead to a separate section with two routes to the two-page text list', () => {
   const nav = html.match(/<nav\b[\s\S]+?<\/nav>/)?.[0];
-  assert.match(nav, /href="#about"[\s\S]+href="games\.html" data-games-link/);
+  assert.match(nav, /href="#works"[\s\S]+href="#games"[\s\S]+href="#about"/);
   const actions = html.match(/<div class="actions">([\s\S]+?)<\/div>/)?.[1];
-  assert.match(actions, /<a [^>]*href="games\.html" data-games-link[^>]*>[\s\S]*?data-zh="我玩过的游戏">Games I’ve played<\/span><\/a>/);
+  assert.match(actions, /<a [^>]*href="#games"[^>]*>[\s\S]*?data-zh="我玩过的游戏">Games I’ve played<\/span><\/a>/);
   const bio = html.split('<section id="about"')[1].split('</section>')[0];
   assert.match(bio, /class="skills"/);
   assert.doesNotMatch(bio, /<details|class="notebook"|class="principles"/);
-  assert.doesNotMatch(html, /id="games"|class="cartridge"|sample-label/);
+  const preview = html.split('<section id="games"')[1].split('</section>')[0];
+  assert.equal((preview.match(/href="games\.html" data-games-link/g) || []).length, 2);
+  assert.match(library, /class="back" href="\.\/#games"/);
   assert.match(library, /class="project-menu"/);
   assert.match(library, /<h1 data-zh="我玩过的游戏">Games I’ve played<\/h1>/);
   assert.deepEqual([...library.matchAll(/class="sheet" id="([^"]+)"/g)].map(m => m[1]), ['sheet-1', 'sheet-2']);
@@ -130,12 +131,16 @@ test('the home actions and navigation both lead to the text-only games list', ()
   assert.doesNotMatch(library, /<(?:img|canvas|video|picture|select|details)\b|class="project-card|data-filter|data-tape/);
   const sections = [...library.matchAll(/<section class="genre" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
   assert.ok(sections.length > 1);
+  const groups = library.split(/<div class="sheet" /).slice(1);
+  for (const sheet of groups) assert.match(sheet, /class="spread">\s*<section class="genre"/);
+  assert.ok(groups[1].includes('id="handheld"'));
   assert.equal(new Set(sections.map(m => m[1])).size, sections.length);
   const titles = [new Set(), new Set()];
   for (const [, id, section] of sections) {
     assert.ok(section.includes('id="' + id + '-title"'));
     assert.match(section, /<h2[^>]+><span data-zh="[^"]+">[^<]+<\/span><\/h2>/);
-    const games = [...section.matchAll(/<li(?: lang="zh-CN")?(?: data-zh="([^"]+)")?>([^<]+)<\/li>/g)];
+    const text = section.replace(/<li><button type="button" data-find="[a-z]+" ([^>]+)>([^<]+)<\/button><\/li>/g, '<li $1>$2</li>');
+    const games = [...text.matchAll(/<li(?: lang="zh-CN")?(?: data-zh="([^"]+)")?>([^<]+)<\/li>/g)];
     assert.ok(games.length > 0, id);
     assert.equal(games.length, section.match(/<li\b/g).length);
     for (const [, zh, en] of games) {
@@ -173,17 +178,73 @@ test('both pages use the gamepad mark and ship browser and home-screen icons', (
   assert.match(readFileSync('.github/scripts/build-pages.mjs', 'utf8'), /copy\('favicon\.ico'\)/);
 });
 
-test('the atlas uses the project catalogue, existing progress and all four landscapes', () => {
+const collectionSource = readFileSync('app/js/collection.js', 'utf8');
+const shared = await import('data:text/javascript;base64,' + Buffer.from(collectionSource.replace(
+  /^import .*?;/, 'const store = new Map(); export const preference = (k, v) => v === undefined ? store.get(k) : store.set(k, v); const t = en => en;'
+)).toString('base64'));
+
+test('three stamp collections open a ticket without any links back to a project', () => {
   const play = readFileSync('app/js/play.js', 'utf8');
   const guide = readFileSync('app/js/atlas.js', 'utf8');
-  assert.match(play, /Snowelle\.stickers\.v1/);
+  const ticket = readFileSync('app/js/ticket.js', 'utf8');
   assert.match(play, /Snowelle\.bookmarks\.v1/);
-  assert.match(play, /makeAtlas\(atlas, items, seen,/);
+  assert.match(play, /makeAtlas\(atlas, shelves,/);
+  assert.match(play, /room\.ticket\(shelf, item/);
+  assert.match(ticket, /class="prize-paper"[\s\S]+class="perforation"[\s\S]+class="barcode"/);
+  assert.doesNotMatch(guide + ticket, /\?project=|openProject|createElement\(['"]a['"]\)/);
   assert.match(html, /class="atlas-entries"/);
   assert.doesNotMatch(html, /data-post\b|明信片|贴纸邮局|class="studio"|id="save-card"/);
   assert.deepEqual([...html.matchAll(/data-paper="([^"]+)"/g)].map(m => m[1]), ['day', 'dusk', 'night', 'aurora']);
+  assert.deepEqual([...html.matchAll(/data-shelf="([^"]+)"/g)].map(m => m[1]), ['works', 'portraits', 'games']);
   for (const id of ['day', 'dusk', 'night', 'aurora']) assert.ok(guide.includes(id + ': ['));
   assert.match(guide, /function paintScene\(/);
+});
+
+test('each hidden game has a title in the library, its own icon, and exactly one clue location', () => {
+  const { games, portraits } = shared;
+  for (const group of [games, portraits]) {
+    assert.ok(group.length > 0);
+    assert.equal(new Set(group.map(item => item.id)).size, group.length);
+  }
+  const targets = [...pages.matchAll(/<button [^>]*data-find="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(targets.sort(), games.map(g => g.id).sort());
+  for (const sheet of library.split(/<div class="sheet" /).slice(1)) assert.match(sheet, /data-find=/);
+  assert.equal(new Set(games.map(item => item.stamp)).size, games.length);
+  for (const item of games) {
+    const [en, zh] = item.title;
+    assert.ok(library.includes('>' + en + '<') && library.includes('data-zh="' + zh + '"'), en);
+    assert.ok(item.hint.every(Boolean) && item.note.every(Boolean) && item.clue.every(Boolean));
+    assert.equal(item.stamp, 'app/img/treasures/' + item.id + '.svg');
+    assert.match(readFileSync(item.stamp, 'utf8'), /viewBox="0 0 \d+ \d+"/);
+  }
+  for (const item of portraits) {
+    assert.ok(assets.has(item.stamp.split('?')[0]), item.id);
+    assert.ok(existsSync(item.seal), item.seal);
+  }
+});
+
+test('stamp progress survives reordering, restores across pages and never counts removed or duplicate entries', () => {
+  const { preference, collection, games, portraits } = shared;
+  const works = [{ id: 'a' }, { id: 'b' }];
+  preference('Snowelle.stickers.v1', '["b","b","removed"]');
+  preference('Snowelle.games.v1', '{');
+  preference('Snowelle.portraits.v1', '{}');
+  const shelf = collection('works', works);
+  assert.deepEqual([...shelf.seen], [works[1]]);
+  assert.equal(shelf.collect(works[1]), false);
+  assert.equal(shelf.collect({ id: 'removed' }), false);
+  assert.equal(shelf.collect(works[0]), true);
+  assert.equal(collection('works', [works[1], works[0]]).seen.size, 2);
+  const home = collection('games', games);
+  const list = collection('games', games);
+  assert.equal(home.seen.size, 0);
+  assert.equal(home.collect(games[0]), true);
+  assert.equal(list.collect(games[0]), false);
+  assert.equal(list.collect(games.at(-1)), true);
+  home.restore();
+  assert.deepEqual([...home.seen], [games[0], games.at(-1)]);
+  assert.equal(collection('portraits', portraits).seen.size, 0);
+  assert.equal(shelf.seen.size, 2);
 });
 
 test('the visible hand arcs symmetrically and a lone card stays upright', () => {
@@ -200,53 +261,6 @@ test('the visible hand arcs symmetrically and a lone card stays upright', () => 
       assert.ok(a.bow < step / 2 && b.tilt < 25);
       assert.equal(a.bow > 0 && a.tilt < 0, count > 1);
     }
-  }
-});
-
-test('each shuffle visits the whole category before repeating, including across rounds', () => {
-  const deck = hand.makeDeck(() => .37);
-  assert.equal(deck.draw([], null), undefined);
-  for (const n of [1, 2, 3, 8, 9, 37, 105]) {
-    const all = Array.from({ length: n }, (_, i) => ({ i }));
-    for (const list of [all, all.filter(card => card.i % 2 === 0)]) {
-      deck.reset();
-      let active = list[0];
-      assert.equal(hand.cycle(list, active, -1), list.at(-1));
-      assert.equal(hand.cycle(list, list.at(-1)), active);
-      for (let round = 0; round < 3; round++) {
-        const picks = new Set();
-        for (let i = 0; i < list.length; i++) {
-          const next = deck.draw(list, active);
-          if (list.length > 1) assert.notEqual(next, active);
-          picks.add(next);
-          active = next;
-        }
-        assert.deepEqual(picks, new Set(list));
-      }
-    }
-  }
-});
-
-test('previewing or cancelling a blind draw leaves every unplayed card in the deck', () => {
-  for (const count of [0, 1, 2, 3, 8, 37]) {
-    const cards = Array.from({ length: count }, (_, i) => ({ i }));
-    const deck = hand.makeDeck(() => .63);
-    let current = cards[0];
-    const preview = deck.offer(cards, current);
-    assert.equal(preview.length, count <= 1 ? count : Math.min(3, count - 1));
-    assert.deepEqual(deck.offer(cards, current), preview);
-    const played = new Set();
-    while (played.size < count) {
-      const fan = deck.offer(cards, current);
-      assert.equal(new Set(fan).size, fan.length);
-      assert.ok(fan.length > 0 && fan.length <= 3);
-      assert.ok(fan.every(card => !played.has(card) && (count === 1 || card !== current)));
-      current = deck.take(fan.at(-1));
-      played.add(current);
-    }
-    assert.deepEqual(played, new Set(cards));
-    deck.reset();
-    assert.deepEqual(deck.offer(cards, cards[0]), preview);
   }
 });
 
@@ -339,48 +353,5 @@ test('star trajectories start at the release point and land on the nearest lette
     assert.deepEqual(physics.pointOnArc(arc, 1), target);
     const halfway = physics.pointOnArc(arc, .5);
     assert.ok(halfway.y < (start.y + target.y) / 2 && halfway.y > 0);
-  }
-});
-
-test('a filtered capsule pool can be empty, a singleton or larger than the chamber', () => {
-  for (const count of [0, 1, 3, 9, 12, 14, 21, 57]) {
-    const cards = Array.from({ length: count }, (_, id) => ({ id }));
-    const subset = cards.filter(card => card.id % 3 === 0);
-    const seen = new Set();
-    let last;
-    for (const pool of [subset, cards]) {
-      while (pool.some(card => !seen.has(card))) {
-        last = physics.pickProject(pool, seen, last, () => .9);
-        assert.ok(pool.includes(last) && !seen.has(last));
-        seen.add(last);
-      }
-      const again = physics.pickProject(pool, seen, last, () => 0);
-      if (pool.length > 1) assert.notEqual(again, last);
-      else assert.equal(again, pool[0]);
-    }
-    assert.equal(seen.size, count);
-    const balls = physics.seedBalls(cards);
-    assert.equal(balls.length, count === 0 ? 0 : 12);
-    for (const card of cards) {
-      const selected = physics.reserveCapsule(balls, card, () => .25);
-      assert.equal(selected.id, card);
-      assert.ok(balls.includes(selected));
-    }
-  }
-});
-
-test('a turn crosses the angle boundary smoothly and every capsule stays inside the chamber', () => {
-  const offset = physics.turnDelta(Math.PI - .06, -Math.PI + .08);
-  assert.ok(Math.abs(offset - .14) < 1e-8);
-  const cards = [0, 1, 2, 3];
-  const balls = physics.seedBalls(cards);
-  assert.deepEqual(new Set(balls.map(ball => ball.id)), new Set(cards));
-  balls.forEach((b, i) => { b.vx = 480 * Math.cos(i); b.vy = -340 - 36 * i; });
-  for (let i = 0; i < 310; i++) {
-    physics.tickBalls(balls, 1 / 120, i < 98 ? 35 : 0);
-    for (const b of balls) {
-      assert.ok(b.x >= 65 && b.x <= 355 && b.y >= 116 && b.y <= 254);
-      assert.ok(Number.isFinite(b.angle));
-    }
   }
 });

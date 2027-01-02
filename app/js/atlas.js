@@ -1,3 +1,4 @@
+import { label, shelfKey } from './collection.js?v=stamp1';
 import { effect } from './motion.js?v=motion2';
 import { preference, t } from './i18n.js?v=pop1';
 
@@ -180,11 +181,11 @@ export function paintScene(ctx, scene) {
 
 const sceneKey = 'Snowelle.atlas.scene.v1';
 
-export function makeAtlas(root, items, seen, visit) {
+export function makeAtlas(root, shelves, inspect) {
   const print = root.querySelector('.atlas-print');
   const canvas = print.querySelector('canvas');
   const medal = print.querySelector('.atlas-medal');
-  const star = medal.src;
+  const star = medal.getAttribute('src');
   const caption = print.querySelector('.atlas-caption');
   const help = root.querySelector('.atlas-help');
   const list = root.querySelector('.atlas-entries');
@@ -212,50 +213,112 @@ export function makeAtlas(root, items, seen, visit) {
     });
   }
 
+  const reader = print.querySelector('.atlas-reader');
+  const defaultPose = reader.getAttribute('src');
+  const tabs = [...root.querySelectorAll('[data-shelf]')];
+  let current;
+  let entries = [];
+
   function preview(item) {
-    const lit = item && seen.has(item);
-    const src = item ? item.stamp : star;
-    if (medal.src !== src) {
-      medal.src = src;
+    const lit = item && current.seen.has(item);
+    const portrait = item?.group === 'portraits';
+    const src = (portrait ? item.seal : item?.stamp) || star;
+    print.classList.toggle('portrait', portrait);
+    reader.setAttribute('src', portrait ? item.stamp : defaultPose);
+    if (medal.getAttribute('src') !== src) {
+      medal.setAttribute('src', src);
       effect(medal, [
         { transform: 'rotate(-20deg) scale(.6)', opacity: .5 },
         { transform: 'rotate(9deg) scale(1.14)', opacity: 1, offset: .65 },
         { transform: 'none' }
       ], { duration: 320, easing: 'ease-out' });
     }
-    medal.classList.toggle('dim', Boolean(item && !lit));
-    caption.textContent = item ? item.title : t('My project collection', '我的作品集');
+    medal.classList.toggle('dim', Boolean(item && !lit && !portrait));
+    caption.textContent = item ? entryTitle(item) : t('My project collection', '我的作品集');
     caption.classList.toggle('wide', caption.textContent.length > 21);
   }
 
-  const entries = items.map(item => {
+  function entryTitle(item) {
+    return item.clue && !current.seen.has(item) ? t(...item.clue) : label(item);
+  }
+
+  function createEntry(item, i) {
     const row = document.createElement('li');
-    const link = document.createElement('a');
+    const button = document.createElement('button');
     const name = document.createElement('span');
     const number = document.createElement('small');
-    number.textContent = String(item.index + 1).padStart(2, '0');
-    const badge = item.badge.cloneNode();
+    number.textContent = String(i + 1).padStart(2, '0');
+    const badge = new Image();
     badge.className = 'atlas-badge';
     badge.alt = '';
-    name.textContent = item.title;
-    name.translate = false;
-    link.className = 'atlas-entry';
-    link.style.setProperty('--accent', item.color);
-    link.append(number, badge, name);
-    link.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>');
-    link.addEventListener('pointerenter', event => {
+    badge.src = item.stamp;
+    button.type = 'button';
+    button.className = 'atlas-entry';
+    button.dataset.entry = item.id;
+    button.style.setProperty('--accent', item.color);
+    button.append(number, badge, name);
+    button.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>');
+    button.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') preview(item);
     });
-    link.addEventListener('focus', () => preview(item));
-    link.addEventListener('click', event => {
-      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      visit(item.card);
-    });
-    row.append(link);
+    button.addEventListener('focus', () => preview(item));
+    button.addEventListener('click', () => inspect(current, item, button.getBoundingClientRect()));
+    row.append(button);
     list.append(row);
-    return { link, item };
-  });
+    return { button, item, name };
+  }
+
+  function refresh() {
+    for (const button of tabs) {
+      const shelf = shelves[button.dataset.shelf];
+      button.setAttribute('aria-pressed', String(current === shelf));
+      button.querySelector('small').textContent = shelf.seen.size + '/' + shelf.items.length;
+    }
+    if (!current) return;
+    const { group, items, seen } = current;
+    const complete = seen.size === items.length;
+    help.textContent = {
+      works: complete ? t('All project stamps collected.', '作品邮票已集齐。')
+        : t('Play a card or view a project to collect its stamp.', '出牌或查看作品，就能点亮对应的邮票。'),
+      portraits: t('Open a portrait to stamp it. You can enlarge the artwork.', '点开立绘盖章，放大看看夏雪儿。'),
+      games: complete ? t('You found every hidden game!', '藏起来的游戏都被你找到了！')
+        : t('Find the hidden games across the site. Open a grey stamp for a clue.', '游戏藏在网站各处，点灰色邮票看线索。')
+    }[group];
+    for (const { button, item, name } of entries) {
+      const lit = seen.has(item);
+      name.textContent = entryTitle(item);
+      button.classList.toggle('lit', lit);
+      const action = lit ? t('View stamp', '查看邮票') : group === 'portraits'
+        ? t('View portrait', '查看立绘') : t('Read clue', '查看线索');
+      button.setAttribute('aria-label', name.textContent + ' · ' + action);
+    }
+  }
+
+  function select(shelf, item) {
+    if (current !== shelf) {
+      current = shelf;
+      preference(shelfKey, shelf.group);
+      list.dataset.group = shelf.group;
+      list.replaceChildren();
+      entries = shelf.items.map(createEntry);
+      list.scrollTop = 0;
+    }
+    refresh();
+    featured = item || [...shelf.seen].at(-1) || shelf.items[0];
+    preview(featured);
+    const button = entries.find(entry => entry.item === featured)?.button;
+    if (button && (button.offsetTop < list.scrollTop || button.offsetTop + button.offsetHeight > list.scrollTop + list.clientHeight)) {
+      list.scrollTop = button.offsetTop - (list.clientHeight - button.offsetHeight) / 2;
+    }
+    if (item && button) {
+      button.focus({ preventScroll: true });
+      button.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  }
+
+  for (const button of tabs) {
+    button.addEventListener('click', () => select(shelves[button.dataset.shelf]));
+  }
   list.addEventListener('pointerleave', () => preview(featured));
   list.addEventListener('focusout', event => {
     if (!list.contains(event.relatedTarget)) preview(featured);
@@ -264,24 +327,11 @@ export function makeAtlas(root, items, seen, visit) {
   function open(item) {
     if (!painted) {
       paint();
-      // A shared #atlas URL can open before the local lettering fonts have loaded.
       document.fonts?.ready.then(paint);
     }
-    help.textContent = !items.length ? t('More projects coming soon.', '作品正在准备中。')
-      : seen.size === items.length ? t('Atlas complete! Open any project to revisit it.', '图鉴已集齐！点开任意作品，重温这段旅程。')
-      : t('View a project or draw its card to light it up.', '查看作品或抽到它的卡牌，就能点亮图鉴。');
-    for (const { link, item } of entries) {
-      const lit = seen.has(item);
-      link.classList.toggle('lit', lit);
-      link.href = item.card.href;
-      link.setAttribute('aria-label', item.title + (lit ? t(', discovered', '，已点亮') : t(', undiscovered', '，待点亮')));
-    }
-    featured = item || [...seen].at(-1);
-    preview(featured);
-    list.scrollTop = 0;
-    const active = entries.find(entry => entry.item === featured)?.link;
-    if (active) list.scrollTop = Math.max(0, active.offsetTop - (list.clientHeight - active.offsetHeight) / 2);
+    const group = item?.group || preference(shelfKey);
+    select(Object.hasOwn(shelves, group) ? shelves[group] : shelves.works, item);
   }
 
-  return { open };
+  return { open, refresh };
 }

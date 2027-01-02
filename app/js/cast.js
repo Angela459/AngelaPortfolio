@@ -1,7 +1,6 @@
-import { t } from './i18n.js?v=pop1';
 import { motionEnabled } from './motion.js?v=motion2';
-import { clamp } from './kinetics.js?v=tome1';
-import { createStage } from './scenes.js?v=cast1';
+import { clamp } from './kinetics.js?v=stamp1';
+import { createStage } from './scenes.js?v=stamp1';
 
 const middle = rect => ({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
 const local = (rect, base) => ({ x: middle(rect).x - base.left, y: middle(rect).y - base.top });
@@ -100,76 +99,13 @@ export function createCast(field, animate) {
     };
   }
 
-  function fan(choices, source) {
-    const base = air.getBoundingClientRect();
-    const center = { x: base.width / 2, y: grid.offsetHeight * .46 };
-    const count = choices.length;
-    const width = Math.min(189, grid.offsetHeight * .43, base.width / (Math.max(2, count) * 1.29));
-    const gap = width * 1.14;
-    const middle = (count - 1) / 2;
-    const origin = local(source.getBoundingClientRect(), base);
-    if (motionEnabled()) stage.mystery(center);
-    else {
-      const underlay = document.createElement('div');
-      underlay.className = 'static-mat';
-      underlay.style.height = grid.offsetHeight + 'px';
-      air.append(underlay);
-    }
-    const prompt = document.createElement('p');
-    prompt.className = 'draw-prompt';
-    prompt.textContent = count === 1 ? t('Release to reveal!', '松手揭晓！') : t('Slide to pick · Release to reveal', '左右挑牌 · 松手揭晓');
-    place(prompt, { x: center.x, y: center.y + width * .91 + 18 });
-    air.append(prompt);
-    const tiles = choices.map((item, i) => {
-      const k = i - middle;
-      const to = { x: center.x + k * gap, y: center.y + Math.abs(k) * width * .09 };
-      const tile = document.createElement('div');
-      tile.className = 'mystery';
-      tile.style.rotate = k * 12 + 'deg';
-      tile.style.width = width + 'px';
-      tile.innerHTML = '<div class="card-back"></div>';
-      place(tile, to);
-      air.append(tile);
-      animate(tile, [
-        { transform: travel(to, origin, 39, .22), opacity: .4 },
-        { transform: 'rotate(-6deg) scale(1.045)', opacity: 1, offset: .78 },
-        { transform: 'none' }
-      ], 293, (count - i - 1) * 45);
-      return tile;
-    });
-    let index;
-    function select(i) {
-      const next = clamp(i, 0, count - 1);
-      if (next === index) return;
-      tiles[index]?.classList.remove('chosen');
-      index = next;
-      tiles[index].classList.add('chosen');
-    }
-    select(count - 1);
-    return {
-      point(x, y, originX) {
-        // Up by the stack, a short lateral movement is enough. Over the fan,
-        // pick the actual card under the finger.
-        select(y < base.top ? count - 1 + Math.round((x - originX) / Math.min(98, gap * .83))
-          : Math.round(middle + (x - base.left - center.x) / gap));
-      },
-      step(dir) { select(index + dir); },
-      chosen() {
-        const start = tiles[index].firstElementChild.getBoundingClientRect();
-        return { item: choices[index], start };
-      }
-    };
-  }
-
   // Deal from one stack, turning each face up at its own slot. The ghosts
   // live above the clipped rail. Their stationary buttons remain tappable.
-  function dealHand(items, pile) {
+  function dealHand(items) {
     if (!motionEnabled() || !rack.clientWidth) return;
     const base = air.getBoundingClientRect();
     const box = rack.getBoundingClientRect();
-    const stack = pile.getBoundingClientRect();
-    const source = stack.width && stack.bottom > 0 ? local(stack, base) :
-      { x: base.width * .5, y: box.top - base.top + box.height * .5 };
+    const source = { x: base.width * .5, y: box.top - base.top + box.height * .46 };
     const visible = items.map(item => ({ item, rect: item.paper.getBoundingClientRect() }))
       .filter(({ rect }) => rect.right > box.left && rect.left < box.right);
     for (const [i, { item, rect }] of visible.entries()) {
@@ -184,7 +120,7 @@ export function createCast(field, animate) {
       air.append(back);
       const delay = Math.min(10, i) * 42;
       const flight = animate(back, [
-        { transform: travel(to, source, 27, stack.width / rect.width || .9), opacity: .35 },
+        { transform: travel(to, source, 18, .54), opacity: .35 },
         { transform: travel(to, via, -32, 1.07), opacity: 1, offset: .43 },
         { transform: 'rotate(-9deg) scale(1.04) rotateY(0deg)', offset: .79 },
         { transform: 'rotateY(90deg)' }
@@ -221,7 +157,7 @@ export function createCast(field, animate) {
     }
   }
 
-  function launch(item, source, from, high, target, width, impact, faceDown, split) {
+  function launch(item, source, from, high, target, width, impact, split) {
     const sign = from.x > high.x ? -1 : 1;
     const { node, rotor } = card(item, width, from);
     const initial = clamp(source.width / width, .12, 1.8);
@@ -255,8 +191,8 @@ export function createCast(field, animate) {
     else node.remove();
     const turn = deg => 'rotateX(' + deg[0] + 'deg) rotateY(' + deg[1] + 'deg)';
     animate(rotor, [
-      { transform: turn([0, faceDown ? -180 : 0]) },
-      { transform: turn([-16, faceDown ? -172 : -154]), offset: .23 },
+      { transform: turn([0, 0]) },
+      { transform: turn([-16, -154]), offset: .23 },
       { transform: turn([7, -193]), offset: .4 },
       { transform: turn([0, -363]), offset: .619 },
       { transform: turn([5, -352]), offset: .82 },
@@ -290,7 +226,7 @@ export function createCast(field, animate) {
     ], 250, impact + 105);
   }
 
-  function play(item, { start, faceDown = false, power = .46, dir = 1, pair, pairStart } = {}) {
+  function play(item, { start, power = .46, dir = 1, pair, pairStart } = {}) {
     const bounds = air.getBoundingClientRect();
     const source = start || item.paper.getBoundingClientRect();
     const from = local(source, bounds);
@@ -301,14 +237,14 @@ export function createCast(field, animate) {
     const desktopSize = Math.min(h * .49, w * .225);
     const width = pair ? Math.min(w * .303, h * .377)
       : (mobile.matches ? mobileSize : desktopSize) * (1 + power * .12);
-    const impact = pair ? 887 : !start ? 365 : faceDown ? 693 : Math.round(435 + power * 208);
+    const impact = pair ? 887 : !start ? 365 : Math.round(435 + power * 208);
     let right;
-    launch(item, source, from, high, target, width, impact, faceDown, pair);
+    launch(item, source, from, high, target, width, impact, pair);
     land(item, impact, dir);
     if (pair) {
       const held = pairStart || pair.paper.getBoundingClientRect();
       right = { item: pair, focus: { x: w - high.x, y: high.y }, target: local(pair.link.getBoundingClientRect(), bounds) };
-      launch(pair, held, local(held, bounds), right.focus, right.target, width, impact, false, true);
+      launch(pair, held, local(held, bounds), right.focus, right.target, width, impact, true);
       land(pair, impact, -dir);
       animate(field.querySelector('.double-binding'), [
         { scale: '.12 .83' }, { scale: '1.035 1.04', offset: .72 }, { scale: '1 1' }
@@ -319,5 +255,5 @@ export function createCast(field, animate) {
     return impact;
   }
 
-  return { play, hold, fan, clear, dealHand };
+  return { play, hold, clear, dealHand };
 }

@@ -1,24 +1,23 @@
 import { t } from './i18n.js?v=pop1';
 import { effect, motionEnabled } from './motion.js?v=motion2';
-import { clamp } from './kinetics.js?v=tome1';
-import { createCast } from './cast.js?v=fan1';
-import { cycle, gestureStep, charge } from './hand.js?v=atlas1';
+import { clamp } from './kinetics.js?v=stamp1';
+import { createCast } from './cast.js?v=stamp1';
+import { cycle, gestureStep, charge } from './hand.js?v=stamp1';
 
 const ease = 'cubic-bezier(.2,.78,.2,1)';
 const bounds = node => node.getBoundingClientRect();
 const middle = rect => ({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
 
-export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, current, choose, sparkle }) {
+export function mountFlight({ field, traveler, hand, getBooks, current, choose, sparkle }) {
   const grid = field.querySelector('.project-grid');
   const rack = field.querySelector('.hand');
-  const pile = shuffle.querySelector('.draw-stack i:last-child');
   const cast = createCast(field, animate);
   const hint = traveler.querySelector('.tug');
   const nap = traveler.querySelector('.doze');
   const byButton = new Map(getBooks().map(item => [item.thumb, item]));
   const running = new Set();
   let grip, suppress, sleep, swoop, edgeTimer, preview;
-  let press, chargeFrame, draw, ignoreDraw;
+  let press, chargeFrame;
 
   function animate(node, frames, duration, delay = 0, easing = ease) {
     const animation = effect(node, frames, { duration, delay, easing, fill: 'backwards' });
@@ -95,74 +94,6 @@ export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, cu
     traveler.classList.add('swoop');
     swoop = setTimeout(() => traveler.classList.remove('swoop'), impact + 267);
   }
-
-  function clearDraw() {
-    const d = draw;
-    draw = undefined;
-    if (!d) return;
-    clearTimeout(d.timer);
-    if (d.id != null && shuffle.hasPointerCapture(d.id)) shuffle.releasePointerCapture(d.id);
-    shuffle.classList.remove('picking');
-    if (d.fan) clearFlight();
-  }
-
-  function openFan(d) {
-    if (draw !== d || d.fan) return;
-    clearTimeout(d.timer);
-    clearFlight();
-    shuffle.classList.add('picking');
-    d.fan = cast.fan(deck.offer(getBooks(), current()), pile);
-  }
-
-  function dealRandom() {
-    const item = deck.draw(getBooks(), current());
-    if (item) choose(item, { start: bounds(pile), faceDown: true, power: .87 });
-  }
-
-  function commitDraw() {
-    if (!draw?.fan) return;
-    const { item, start } = draw.fan.chosen();
-    clearDraw();
-    choose(deck.take(item), { start, faceDown: true, power: 1 });
-  }
-
-  shuffle.addEventListener('pointerdown', e => {
-    if (e.button || draw || grip || !e.isPrimary || getBooks().length < 2) return;
-    ignoreDraw = false;
-    shuffle.setPointerCapture(e.pointerId);
-    const d = draw = { id: e.pointerId, x: e.clientX, y: e.clientY };
-    d.timer = setTimeout(() => openFan(d), 235);
-  });
-  shuffle.addEventListener('pointermove', e => {
-    if (e.pointerId !== draw?.id) return;
-    if (Math.hypot(e.clientX - draw.x, e.clientY - draw.y) > 12) openFan(draw);
-    draw.fan?.point(e.clientX, e.clientY, draw.x);
-  });
-  shuffle.addEventListener('pointerup', e => {
-    if (e.pointerId !== draw?.id) return;
-    if (draw.fan) { ignoreDraw = true; commitDraw(); }
-    else clearDraw();
-  });
-  shuffle.addEventListener('click', e => {
-    if (!ignoreDraw || !e.detail) dealRandom();
-    ignoreDraw = false;
-  });
-  for (const name of ['lostpointercapture', 'pointercancel']) {
-    shuffle.addEventListener(name, e => { if (e.pointerId === draw?.id) clearDraw(); });
-  }
-  shuffle.addEventListener('keydown', e => {
-    if (e.key === ' ' && !draw && !grip && !e.repeat) {
-      e.preventDefault();
-      openFan(draw = {});
-    } else if (draw?.fan && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
-      e.preventDefault();
-      draw.fan.step(e.key === 'ArrowRight' ? 1 : -1);
-    }
-  });
-  shuffle.addEventListener('keyup', e => {
-    if (e.key === ' ') { e.preventDefault(); commitDraw(); }
-  });
-  shuffle.addEventListener('blur', clearDraw);
 
   function indicate(item) {
     if (preview === item) return;
@@ -278,7 +209,7 @@ export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, cu
 
   function begin(e) {
     suppress = false;
-    if (grip || draw || e.button || !e.isPrimary || e.target.closest('.peel,.turn-page')) return;
+    if (grip || e.button || !e.isPrimary || e.target.closest('.peel,.turn-page,[data-find]')) return;
     const thumb = e.target.closest('.hand-card');
     const area = e.target.closest('.project-grid,.traveler,.hand');
     if (!area || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (!thumb && getBooks().length < 2)) return;
@@ -371,7 +302,6 @@ export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, cu
   }
 
   function cancel() {
-    clearDraw();
     reset();
     clearFlight();
     clearTimeout(swoop);
@@ -380,8 +310,7 @@ export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, cu
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (draw) { ignoreDraw = true; clearDraw(); }
-    else if (grip) { suppress = true; reset(true); }
+    if (grip) { suppress = true; reset(true); }
     else if (field.classList.contains('paired') && field.contains(document.activeElement)) choose(current(), { fold: true });
   });
 
@@ -424,7 +353,7 @@ export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, cu
   field.addEventListener('keydown', e => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const items = getBooks();
-    if (grip || draw) return;
+    if (grip) return;
     if (items.length < 2) return;
     let target, dir = 1;
     const focused = byButton.get(e.target.closest('.hand-card'));
@@ -445,7 +374,7 @@ export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, cu
   });
   let lastWheel = -Infinity, sum = 0, direction;
   grid.addEventListener('wheel', e => {
-    if (e.ctrlKey || e.metaKey || grip || draw || getBooks().length < 2) return;
+    if (e.ctrlKey || e.metaKey || grip || getBooks().length < 2) return;
     const x = e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     if (!x || (!e.shiftKey && Math.abs(x) < Math.abs(e.deltaY) * 1.2)) return;
     if (e.cancelable) e.preventDefault();
@@ -460,7 +389,7 @@ export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, cu
     }
   }, { passive: false });
   window.addEventListener('blur', cancel);
-  window.addEventListener('resize', () => { if (grip || draw) cancel(); });
+  window.addEventListener('resize', () => { if (grip) cancel(); });
   rack.addEventListener('pointermove', e => {
     if (grip || e.pointerType !== 'mouse') return;
     const card = e.target.closest('.hand-card');
@@ -472,6 +401,6 @@ export function mountFlight({ field, traveler, hand, deck, shuffle, getBooks, cu
   });
   document.addEventListener('motionchange', cancel);
   return { show, update, cancel, dealHand() {
-    if (!grip && !draw) cast.dealHand(getBooks(), pile);
+    if (!grip) cast.dealHand(getBooks());
   } };
 }

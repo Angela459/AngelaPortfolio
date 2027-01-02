@@ -3,15 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <script>
-    // Keep bookmarks to the former home section working.
-    if (location.hash === '#games') {
-      const target = new URL('games.html', location.href);
-      const language = new URL(location.href).searchParams.get('lang');
-      if (language) target.searchParams.set('lang', language);
-      location.replace(target);
-    }
-  </script>
   <title>Snowelle | Gamer &amp; Developer</title>
   <meta name="description" content="Explore Snowelle’s games, VR experiences and mobile apps through screenshots, design boards and video demos.">
   <meta name="theme-color" content="#ffb114">
@@ -36,25 +27,28 @@
   <meta name="twitter:image" content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png?v=violet1">
   <link rel="preload" href="app/fonts/snowelle/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="app/css/main.css?v=pad1">
+  <link rel="stylesheet" href="app/css/main.css?v=stamp1">
   <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
-  <link rel="stylesheet" href="app/css/play.css?v=pad1">
-  <link rel="stylesheet" href="app/css/journey.css?v=atlas1">
-  <link rel="stylesheet" href="app/css/cast.css?v=fan1">
-  <link rel="modulepreload" href="app/js/spells.js?v=motion2">
-  <link rel="modulepreload" href="app/js/hand.js?v=atlas1">
-  <link rel="modulepreload" href="app/js/scenes.js?v=cast1">
-  <link rel="modulepreload" href="app/js/cast.js?v=fan1">
-  <link rel="modulepreload" href="app/js/flight.js?v=atlas1">
-  <link rel="modulepreload" href="app/js/journey.js?v=atlas1">
-  <link rel="modulepreload" href="app/js/kinetics.js?v=tome1">
-  <link rel="modulepreload" href="app/js/machine.js?v=motion2">
-  <link rel="modulepreload" href="app/js/atlas.js?v=atlas1">
-  <link rel="modulepreload" href="app/js/play.js?v=atlas1">
+  <link rel="stylesheet" href="app/css/ticket.css?v=stamp1">
+  <link rel="stylesheet" href="app/css/play.css?v=stamp1">
+  <link rel="stylesheet" href="app/css/journey.css?v=stamp1">
+  <link rel="stylesheet" href="app/css/cast.css?v=stamp1">
+  <link rel="stylesheet" href="app/css/trail.css?v=stamp1">
+  <link rel="modulepreload" href="app/js/spells.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/hand.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/scenes.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/cast.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/flight.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/journey.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/kinetics.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/atlas.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/play.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/collection.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/ticket.js?v=stamp1">
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
   <link rel="modulepreload" href="app/js/gallery-init.js?v=motion2">
   <link rel="modulepreload" href="app/js/motion.js?v=motion2">
-  <script type="module" src="app/js/custom.js?v=pad1"></script>
+  <script type="module" src="app/js/custom.js?v=stamp1"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -138,39 +132,28 @@
       <path d="M6 10 79 67 111 111 147 106Z" fill="#fffef5"/>
       <path d="M81 8 138 18M146 8 164 12" stroke="#ff7667" stroke-width="8"/>
     </g>
-    <!-- The gilt edge and cut-paper title are printed on both dealt and held cards. -->
-    <linearGradient id="gilt" x1="0" y1="0" x2=".8" y2="1">
-      <stop stop-color="#fff9ab"/><stop offset=".22" stop-color="#ffc642"/>
-      <stop offset=".42" stop-color="#fff6ac"/><stop offset=".72" stop-color="#ff9d45"/>
-      <stop offset=".91" stop-color="#ffe966"/><stop offset="1" stop-color="#fff9be"/>
-    </linearGradient>
-    <g id="fan-jewel" stroke="#271d46" stroke-linejoin="round">
-      <path d="M32 0 58 16 58 44 32 62 5 45 5 16Z" fill="url(#gilt)" stroke-width="4"/>
-      <path d="M32 7 52 19 51 41 32 55 12 41 12 20Z" fill="var(--stone,#6852d0)" stroke-width="3"/>
-      <path d="M13 21 32 9 30 16 18 25 14 39Z" fill="#fff9" stroke="none"/>
-      <path d="M51 20 50 41 32 54 32 45 45 38Z" fill="#160a435e" stroke="none"/>
-      <path d="M18 20 29 13" stroke-linecap="round" stroke="white" stroke-width="3"/>
-    </g>
-    <g id="spell-frame" stroke="#282045" stroke-width="4" stroke-linejoin="round">
-      <rect x="3" y="3" width="194" height="268" rx="17" stroke-width="6" fill="none"/>
-      <path d="M21 7H179Q193 7 193 21V253Q193 267 179 267H21Q7 267 7 253V21Q7 7 21 7Z
-               M15 36Q29 36 29 21H171Q171 36 185 36V233Q165 233 165 254H35Q35 233 15 233Z"
-            fill-rule="evenodd" fill="url(#gilt)" stroke-width="2.8"/>
-      <path d="M14 105V38Q31 35 31 17H167Q168 35 186 38V105L177 74 136 67Q99 83 64 67L24 75Z" fill="var(--accent,#ae98fe)"/>
-      <path d="M18 14H172L185 25V56L171 67 115 66 100 72 85 66H24L16 54Z" fill="url(#gilt)" stroke-width="3.3"/>
-      <path d="M18 18H170Q171 25 181 27V52Q173 53 170 61H114L100 66 86 61H27L18 51Z" fill="#fff8df" stroke-width="2.5"/>
-      <path d="M39 23H166L177 31 170 20Z" fill="white" stroke="none"/>
-      <use href="#fan-jewel" transform="translate(-3 6)"/>
-      <path d="M11 207Q30 242 70 226L100 214 130 226Q171 241 189 207L183 251Q174 251 171 263H29Q26 251 17 251Z" fill="var(--accent,#ae98fe)"/>
-      <path d="M11 228Q50 245 100 224Q150 245 189 228L176 259H24Z" fill="url(#gilt)" stroke-width="3"/>
-      <path d="M27 232 60 223H140L173 232 165 242 172 253 139 259H61L28 253 35 242Z" fill="#352550" stroke="url(#gilt)" stroke-width="3"/>
-      <g fill="#ffe765" stroke="none">
-        <use href="#sd-star" transform="translate(53 241) scale(.86)"/>
-        <use href="#sd-star" transform="translate(147 241) scale(.86)"/>
-        <use href="#sd-star" transform="translate(100 78) scale(.61)"/>
+    <!-- The same cut-paper border travels with the card during the cast. -->
+    <g id="spell-frame" stroke="#22223f" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M21 3H179Q197 3 197 21V253Q197 271 179 271H21Q3 271 3 253V21Q3 3 21 3Z
+               M24 14H176Q186 14 186 24V177Q186 185 178 186L25 195Q14 196 14 185V24Q14 14 24 14Z"
+            fill="#fffdf3" fill-rule="evenodd" stroke-width="4"/>
+      <g transform="rotate(-4 62 184)">
+        <rect x="18" y="169" width="88" height="31" rx="15.5" fill="#22223f" stroke-width="4"/>
+        <rect x="17" y="166" width="88" height="31" rx="15.5" fill="var(--accent)" stroke-width="4"/>
+        <path d="M30 181h8m-4-4v8" stroke-width="3.5"/>
       </g>
-      <path d="M8 246 18 234 28 246 18 259ZM172 246 182 234 192 246 182 259Z" fill="var(--stone,#cf55a0)" stroke-width="3"/>
-      <path d="M9 61V129M191 122V198" stroke="white" stroke-width="2.5"/>
+      <g transform="rotate(-9 33 33)">
+        <circle cx="34" cy="37" r="24" fill="#22223f" stroke-width="4.5"/>
+        <circle cx="33" cy="33" r="24" fill="var(--accent)" stroke-width="4.5"/>
+        <path d="M19 25Q22 20 27 19" stroke="#fffdf3" stroke-width="3.5" fill="none"/>
+      </g>
+      <path d="M150 5H187L196 14V41Z" fill="var(--accent)" stroke="none"/>
+      <rect x="3" y="3" width="194" height="268" rx="18" stroke-width="6" fill="none"/>
+      <path d="M177 37l-6 9m17-1-8 7" stroke="white" stroke-width="4"/>
+      <path d="M19 257H55M62 257H73" stroke="var(--accent)" stroke-width="7"/>
+      <g fill="var(--accent)" stroke="none">
+        <circle cx="159" cy="256" r="3.7"/><circle cx="171" cy="256" r="3.7"/><circle cx="183" cy="256" r="3.7"/>
+      </g>
     </g>
     <g id="sd-star"><path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/></g>
     <symbol id="i-book" viewBox="0 0 28 26">
@@ -226,15 +209,6 @@
       <symbol id="i-zoomout" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15 21 21M7 10H13"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12 10 18 20 6"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8A5.5 5.5 0 0 1 12 5A5.5 5.5 0 0 1 22 8C22 14 15 18 12 21Z" stroke="none" fill="currentColor"/></symbol>
-      <symbol id="i-ball" viewBox="0 0 32 32">
-        <g transform="rotate(-32 16 16)">
-          <circle cx="16" cy="16" r="13" fill="#fff8e9" stroke-width="2.4"/>
-          <path d="M3 16A13 13 0 0 0 29 16Z" fill="#ff796c" stroke-width="2.4"/>
-          <path d="M10 11Q14 6 19 9" stroke="#ee8c67" stroke-width="3"/>
-          <circle cx="16" cy="16" r="3.7" fill="#ffd155" stroke-width="2.1"/>
-        </g>
-      </symbol>
-      <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 9A8.5 8.5 0 1 1 5 17M4 3V10H11"/></symbol>
     </defs>
   </svg>
 
@@ -245,8 +219,8 @@
         <svg viewBox="0 8 128 112" aria-hidden="true"><use href="app/img/favicon/color-1/icon.svg?v=pad1#gamepad"/></svg>Snowelle
       </a>
       <a class="nav-link" href="#works" data-zh="作品">Work</a>
+      <a class="nav-link" href="#games" aria-label="Games I’ve played" data-zh-aria-label="我玩过的游戏"><span data-zh="玩过的游戏">Games</span></a>
       <a class="nav-link" href="#about" data-zh="关于我">About</a>
-      <a class="nav-link" href="games.html" data-games-link aria-label="Games I’ve played" data-zh-aria-label="我玩过的游戏"><span data-zh="玩过的游戏">Games</span></a>
       <button type="button" id="language-switch" lang="zh-CN" aria-label="切换到中文">中文</button>
     </nav>
   </header>
@@ -350,14 +324,14 @@
             <use href="#sd-star"/><use href="#sd-star" fill="#ffbcdc"/>
           </g>
         </svg>
+        <button type="button" class="find breeze" data-find="glider"></button>
         <div class="target-name" role="status" hidden></div>
         <div class="lead">
           <p class="intro" data-zh="玩游戏，也做游戏。">I play games. I make them, too.</p>
           <p class="specialties" data-zh="游戏开发 · VR 体验 · 移动应用">Games, VR &amp; mobile apps</p>
           <div class="actions">
             <a class="button" href="#works"><span data-zh="看作品">My work</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-            <a class="button games-cta" href="games.html" data-games-link><svg viewBox="0 8 128 112" aria-hidden="true"><use href="app/img/favicon/color-1/icon.svg?v=pad1#gamepad"/></svg><span data-zh="我玩过的游戏">Games I’ve played</span></a>
-            <button type="button" class="show-capsules" data-spin><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg><span data-zh="扭蛋机">Spin</span></button>
+            <a class="button games-cta" href="#games"><svg viewBox="0 8 128 112" aria-hidden="true"><use href="app/img/favicon/color-1/icon.svg?v=pad1#gamepad"/></svg><span data-zh="我玩过的游戏">Games I’ve played</span></a>
             <button type="button" class="show-atlas" data-atlas><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="游戏图鉴">Game Atlas</span><small class="atlas-count" data-count></small></button>
           </div>
         </div>
@@ -385,13 +359,9 @@
               <path fill="#ff765d" d="M6 39 12 5 28 6 19 40ZM27 44 44 14 59 26 36 49ZM40 52 62 43V59L40 60Z"/>
             </svg>
           </h2>
-          <button type="button" id="shuffle" aria-describedby="draw-help" hidden>
-            <span class="draw-stack" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="draw-label"><span data-zh="抽一张">Draw a card</span><small data-zh="按住挑牌">Hold to pick</small></span>
-          </button>
-          <span id="draw-help" class="sr-only" data-zh="轻点随机抽一张。按住摊开暗牌，左右挑选，松手揭晓，Esc 取消。">Tap to draw. Hold and slide to choose a face-down card, release to reveal, or press Escape to cancel.</span>
         </div>
         <div class="collection-bar">
+          <button type="button" class="find tower" data-find="spire"></button>
           <div class="filters" role="group" aria-label="Filter projects" data-zh-aria-label="筛选作品">
             <button type="button" data-filter="all" aria-pressed="true"><span data-zh="全部">All</span><sup></sup></button>
             <button type="button" data-filter="games" aria-pressed="false"><span data-zh="游戏">Games</span><sup></sup></button>
@@ -435,6 +405,7 @@
               </svg>
             </div>
           </div>
+          <button type="button" class="find knot" data-find="thread"></button>
           <div class="project-grid">
             <svg class="double-binding" aria-hidden="true" viewBox="0 0 1000 380" preserveAspectRatio="none" fill="none" stroke="#262141" stroke-width="4" stroke-linejoin="round">
               <path fill="#312454" d="M4 33Q243 0 500 35Q737 0 996 33V372Q750 340 500 378Q245 340 4 372Z"/>
@@ -942,16 +913,19 @@
           <div class="dealing" aria-hidden="true"></div>
           <div class="sr-only hand-status" role="status" aria-atomic="true"></div>
         </div>
-        <button type="button" class="atlas-strip" data-atlas>
-          <span class="postkeeper" aria-hidden="true">
-            <img src="app/img/mage/letter.webp?v=violet1" loading="lazy" width="768" height="768" alt="">
-            <img src="app/img/mage/thanks.webp?v=violet1" loading="lazy" width="480" height="480" alt="">
-            <svg class="letter-heart icon"><use href="#i-heart"/></svg>
-          </span>
-          <span class="atlas-heading"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="游戏图鉴">Game Atlas</span> <small data-count></small></span>
-          <span class="stamp-rail" aria-hidden="true"></span>
-          <span class="atlas-open"><span data-zh="查看图鉴">Open atlas</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
-        </button>
+        <div class="atlas-stop">
+          <button type="button" class="find lamplight" data-find="bench"></button>
+          <button type="button" class="atlas-strip" data-atlas>
+            <span class="postkeeper" aria-hidden="true">
+              <img src="app/img/mage/letter.webp?v=violet1" loading="lazy" width="768" height="768" alt="">
+              <img src="app/img/mage/thanks.webp?v=violet1" loading="lazy" width="480" height="480" alt="">
+              <svg class="letter-heart icon"><use href="#i-heart"/></svg>
+            </span>
+            <span class="atlas-heading"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="游戏图鉴">Game Atlas</span> <small data-count></small></span>
+            <span class="stamp-rail" aria-hidden="true"></span>
+            <span class="atlas-open"><span data-zh="查看图鉴">Open atlas</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+          </button>
+        </div>
       </div>
     </section>
     <div class="sr-only bookmark-receipt" role="status"></div>
@@ -1002,6 +976,43 @@
       </span>
     </template>
 
+    <section id="games" class="games-preview" aria-labelledby="games-title">
+      <div class="wrap">
+        <h2 id="games-title" class="title"><span data-zh="我玩过的游戏">Games I’ve played</span></h2>
+        <div class="pocket-scene">
+          <svg class="pocket-orbit" viewBox="0 0 760 520" aria-hidden="true">
+            <ellipse cx="378" cy="260" rx="354" ry="181" transform="rotate(-22 378 260)" fill="none" stroke="white" stroke-width="5" stroke-dasharray="11 13" />
+            <g fill="#fffdf3">
+              <use href="#sd-star" transform="translate(669 446) scale(2.8)"/>
+              <use href="#sd-star" transform="translate(709 414) scale(1.35)"/>
+              <use href="#sd-star" transform="translate(68 92) scale(1.95)"/>
+            </g>
+            <g fill="#ffcf48" stroke="#22223f" stroke-width="2.8" stroke-linejoin="round">
+              <use href="#sd-gem" transform="translate(134 37) rotate(-10) scale(1.16)"/>
+              <path d="M502 439l15 19 27-2-16 22 8 25-26-9-19 16-1-26-22-14 24-7Z"/>
+            </g>
+          </svg>
+          <a class="pocket" href="games.html" data-games-link aria-label="Open the full game list" data-zh-aria-label="打开完整游戏清单">
+            <img class="pocket-case" src="app/img/stickers/handheld.svg" alt="" width="760" height="422" loading="lazy" draggable="false">
+            <span class="pocket-screen" aria-hidden="true">
+              <img src="app/img/stickers/island.svg" width="440" height="270" loading="lazy" draggable="false" alt="">
+              <span class="screen-flare"></span>
+              <span class="press-start" translate="no">PRESS START</span>
+            </span>
+          </a>
+          <button type="button" class="find gift" data-find="parcel"></button>
+        </div>
+        <div class="game-sampler">
+          <dl>
+            <div><dt data-zh="卡牌与构筑">Deckbuilders</dt><dd data-zh="杀戮尖塔、邪恶冥刻等">Slay the Spire · Inscryption…</dd></div>
+            <div><dt data-zh="探索与生存">Exploration</dt><dd data-zh="旷野之息、星际拓荒等">Zelda: Breath of the Wild · Outer Wilds…</dd></div>
+            <div><dt data-zh="解谜与逻辑">Puzzles</dt><dd data-zh="传送门 2、取景器等">Portal 2 · Viewfinder…</dd></div>
+          </dl>
+          <a class="button full-library" href="games.html" data-games-link><span data-zh="查看完整清单">See all games</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+        </div>
+      </div>
+    </section>
+
     <section id="about" class="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="bio">
@@ -1015,6 +1026,7 @@
             <p data-zh="游戏给了我这样一个地方。现在我自己也做游戏了，回头想想，这到底是偶然还是必然呢？">Games gave me that space. Now I make them, too. Looking back, I still wonder whether I stumbled into game development or was headed here all along.</p>
           </div>
           <div class="profile">
+            <button type="button" class="find harvest" data-find="berry"></button>
             <svg class="profile-star" viewBox="-33 -33 66 66" aria-hidden="true">
               <use href="#sd-burst" fill="#ffb114"/><path d="M-6 -7V-3M6 -7V-3M-7 4Q0 14 7 4" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
             </svg>
@@ -1060,6 +1072,7 @@
       <div id="extras"></div>
       <nav class="project-turn" aria-label="More work" data-zh-aria-label="浏览更多作品">
         <a class="prev-project" href="#works"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span data-zh="上一个">Previous</span></a>
+        <button type="button" class="find fruit" data-find="pom"></button>
         <a class="next-project" href="#works"><span><span data-zh="下一个作品">Next project</span><b translate="no"></b></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </nav>
     </div>
@@ -1082,113 +1095,13 @@
         <img class="peep" src="app/img/mage/listen.webp?v=violet1" alt="" width="512" height="512" loading="lazy">
         <span><span data-zh="回到顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </button>
-      <small translate="no">© Snowelle <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></small>
+      <small translate="no">© Snowelle <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><button type="button" class="find ember" data-find="fire"></button></small>
     </div>
   </footer>
 
   <dialog id="play-room" aria-label="Snowelle" class="play-room">
     <div class="play-inner">
       <button type="button" class="leave-play icon-button" aria-label="Close" data-zh-aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-      <section class="capsules" hidden aria-labelledby="turn-title">
-        <h2 id="turn-title" data-zh="星愿扭蛋机">Starlight Gacha</h2>
-        <p class="turn-selection"></p>
-        <div class="cabinet">
-          <svg viewBox="0 0 420 504" aria-hidden="true" class="toy" stroke="#252448" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-            <defs>
-              <linearGradient id="glass" x2="0" y2="100%">
-                <stop stop-color="#90e2ef"/><stop offset=".62" stop-color="#dbfbfb"/><stop offset="1" stop-color="#a1d8ee"/>
-              </linearGradient>
-              <linearGradient id="enamel" x2="0" y2="100%">
-                <stop stop-color="#ff7964"/><stop offset="1" stop-color="#f45459"/>
-              </linearGradient>
-              <g id="shell-top" stroke-width="4">
-                <path d="M-37 0A37 37 0 0 1 37 0Q0 14-37 0Z" fill="#fffbef"/>
-                <path d="M-24 -12Q-19 -25-4 -26" stroke="#fff" stroke-width="7"/>
-                <path d="M-35 -3Q-8 7 35 -3" stroke="#e8e0ed" stroke-width="4"/>
-              </g>
-              <g id="shell-bottom" stroke-width="4">
-                <path d="M-37 0A37 37 0 0 0 37 0Q0 14-37 0Z" fill="currentColor"/>
-                <path d="M-27 17Q-17 34 4 29" stroke="#252448" opacity=".18" stroke-width="7"/>
-                <circle cx="0" cy="6" r="7" fill="#fffde9" stroke-width="3.5"/>
-              </g>
-              <clipPath id="globe"><path d="M67 73Q19 107 31 204Q35 265 79 306H342Q386 265 389 204Q402 107 353 73Z"/></clipPath>
-              <clipPath id="chute"><rect x="229" y="352" width="105" height="94" rx="17"/></clipPath>
-            </defs>
-            <ellipse cx="210" cy="478" rx="188" ry="22" fill="#252448" stroke="none" opacity=".33"/>
-            <rect x="72" y="445" width="67" height="40" rx="14" fill="#37324f"/>
-            <rect x="283" y="445" width="67" height="40" rx="14" fill="#37324f"/>
-            <path d="M67 73Q19 107 31 204Q35 265 79 306H342Q386 265 389 204Q402 107 353 73Z" fill="url(#glass)"/>
-            <g clip-path="url(#globe)">
-              <path d="M18 82H390V109Q220 141 19 106Z" stroke="none" fill="#3866a7" opacity=".18"/>
-              <g class="balls"></g>
-              <path d="M56 172Q54 135 75 112M57 195V203M367 121Q378 152 375 177" stroke="white" stroke-width="12" opacity=".85"/>
-              <path d="M74 84H99L345 294H286Z" fill="white" opacity=".13" stroke="none"/>
-              <path d="M31 266Q224 333 389 268L363 316 66 326Z" fill="#252448" opacity=".14" stroke="none"/>
-            </g>
-            <path d="M142 40Q137 3 183 9H237Q283 3 278 40Z" fill="#ffe779"/>
-            <use href="#sd-gem" transform="translate(187 -1) scale(.72)"/>
-            <path d="M79 29Q210 5 343 29Q377 34 379 81Q210 104 41 81Q41 34 79 29Z" fill="url(#enamel)"/>
-            <path d="M65 54Q77 37 104 37M318 38 333 42" stroke="#ffbea1" stroke-width="7"/>
-            <text x="210" y="73" text-anchor="middle" fill="#fff3d5" stroke="none" font-family="Lilita One, sans-serif" font-size="47">Snowelle</text>
-            <g fill="#ffe881" stroke-width="3.5">
-              <use href="#sd-burst" transform="translate(82 62) scale(.44)"/>
-              <use href="#sd-burst" transform="translate(337 62) scale(.44)"/>
-            </g>
-            <path d="M61 298H359L383 416Q394 465 347 472H73Q25 470 37 416Z" fill="#b73a57"/>
-            <path d="M59 292H360L380 407Q388 448 346 454H74Q31 448 40 407Z" fill="url(#enamel)"/>
-            <rect x="43" y="284" width="334" height="30" rx="14" fill="#ffeea0"/>
-            <path d="M65 294H277M297 294H335" stroke="#fffdf6" stroke-width="6"/>
-            <rect x="218" y="341" width="127" height="113" rx="23" fill="#ffbd58" stroke-width="5"/>
-            <rect x="229" y="352" width="105" height="94" rx="17" fill="#312d53" stroke-width="5"/>
-            <path d="M249 330H286M301 330H316" stroke="#fff7df" stroke-width="7"/>
-            <g clip-path="url(#chute)"><g class="drop-ball"></g></g>
-            <path d="M283 378 283 414M266 400 283 417 300 400" stroke-width="8" stroke="#d4cdfd" class="drop-arrow"/>
-            <circle cx="137" cy="392" r="62" fill="#c04051" stroke="none"/>
-            <circle cx="137" cy="385" r="62" fill="#ffffe8"/>
-            <circle cx="137" cy="385" r="48" fill="#8273e8"/>
-            <path d="M86 350Q122 303 182 343M175 329 184 345 165 345" stroke="#252448" stroke-width="5"/>
-            <g transform="translate(137 385)">
-              <g class="lever">
-                <rect x="-46" y="-12" width="92" height="36" rx="14" fill="#484497"/>
-                <rect x="-47" y="-21" width="94" height="36" rx="14" fill="#ffcc46"/>
-                <path d="M-33 -12H27" stroke-width="6" stroke="#fff6b2"/>
-                <circle cx="0" cy="-2" r="21" fill="#fffbe7" stroke-width="4"/>
-                <use href="#sd-gem" transform="translate(-20 -22) scale(.62)"/>
-              </g>
-            </g>
-            <path d="M55 378 64 333M361 386 365 410" stroke="#ffae8a" stroke-width="7"/>
-            <g class="split-ball" visibility="hidden">
-              <use class="top-half" href="#shell-top"/>
-              <use class="lower-half" href="#shell-bottom"/>
-              <image class="inside" x="-46" y="-46" width="92" height="92"/>
-            </g>
-          </svg>
-          <button type="button" class="crank" data-zh-aria-label="转动水晶旋钮" aria-label="Turn the crystal dial"></button>
-        </div>
-        <button type="button" class="turn-once"><span data-zh="扭一个！">Give it a spin!</span><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg></button>
-        <p class="turn-note" data-zh="可以点一下，也可以顺时针拧水晶。">Tap once or turn the crystal clockwise.</p>
-      </section>
-      <section class="prize" hidden aria-labelledby="prize-title">
-        <div class="prize-paper">
-          <div class="prize-picture">
-            <img class="prize-cover" src="app/img/stickers/star.svg" decoding="async" loading="lazy" alt="" width="1024" height="1400">
-            <span class="ticket-letter" aria-hidden="true"></span>
-          </div>
-          <div class="perforation"></div>
-          <div class="ticket-copy">
-            <div class="prize-no" translate="no">Snowelle <span class="prize-num"></span></div>
-            <h2 id="prize-title" translate="no" tabindex="-1">Dream Pirate</h2>
-            <p class="prize-hook"></p>
-            <div class="ticket-foot"><div class="barcode"></div><span class="ticket-earned"></span></div>
-          </div>
-        </div>
-        <img class="prize-stamp" src="app/img/stickers/star.svg" width="160" height="160" alt="">
-        <div class="prize-actions">
-          <a class="button visit" href="#works"><span data-zh="打开作品">Open project</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-          <button type="button" class="atlas-prize"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="查看图鉴">Open atlas</span></button>
-          <button type="button" class="try-again"><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg><span></span></button>
-        </div>
-      </section>
       <section class="atlas" hidden aria-labelledby="atlas-title">
         <div class="atlas-head">
           <h2 id="atlas-title" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="游戏图鉴">Game Atlas</span></h2>
@@ -1210,8 +1123,13 @@
             </div>
           </div>
           <div class="atlas-catalog">
+            <div class="atlas-tabs" role="group" aria-label="Stamp collections" data-zh-aria-label="邮票分类">
+              <button type="button" data-shelf="works"><span data-zh="我的作品">Work</span><small></small></button>
+              <button type="button" data-shelf="portraits"><span data-zh="角色立绘">Snowelle</span><small></small></button>
+              <button type="button" data-shelf="games"><span data-zh="游戏收藏">Games</span><small></small></button>
+            </div>
             <p class="atlas-help" id="atlas-help"></p>
-            <ul class="atlas-entries" aria-label="Snowelle’s projects" data-zh-aria-label="Snowelle 的作品" aria-describedby="atlas-help"></ul>
+            <ul class="atlas-entries" aria-label="Stamps" data-zh-aria-label="图鉴邮票" aria-describedby="atlas-help"></ul>
           </div>
         </div>
       </section>

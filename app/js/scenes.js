@@ -1,6 +1,6 @@
 // All art is drawn in local album coordinates. The foreground stays transparent
 // between plays so the real links and screenshots never need to move to canvas.
-import { clamp, easeOut, smooth } from './kinetics.js?v=tome1';
+import { clamp, easeOut, smooth } from './kinetics.js?v=stamp1';
 
 const ink = '#242040', cream = '#fff9df', gold = '#ffce42';
 const tau = Math.PI * 2;
@@ -446,7 +446,7 @@ function chargeCircle(view, target, card, item, elapsed, power, companion) {
   }
 }
 
-// One bounded animation loop serves the hand, the blind draw and the reveal.
+// One bounded animation loop serves the hand and the reveal.
 // Cancel it synchronously on the next play, route change or motion preference.
 export function createStage(field) {
   const layer = field.querySelector('.cast-stage');
@@ -488,9 +488,6 @@ export function createStage(field) {
     stop,
     aim(item, target, state) {
       run((view, t) => chargeCircle(view, target, state.point, item, t, state.power, state.partner));
-    },
-    mystery(center) {
-      run((view, t) => panel(view, '', t, easeOut(unit(t / 160)), center));
     },
     reveal(item, focus, target, impact, power, right) {
       run((view, t) => {

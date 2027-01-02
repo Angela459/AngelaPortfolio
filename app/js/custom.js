@@ -1,5 +1,5 @@
-import { initJourney } from './journey.js?v=atlas1';
-import { initPlay } from './play.js?v=atlas1';
+import { initJourney } from './journey.js?v=stamp1';
+import { initPlay } from './play.js?v=stamp1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
 import { bringStarHome, effect, initMotion, scrollBehavior } from './motion.js?v=motion2';
 import { mountGallery } from './gallery-init.js?v=motion2';
@@ -11,8 +11,8 @@ const extras = document.querySelector('#extras');
 const cards = [...document.querySelectorAll('.project-card')];
 const buttons = [...document.querySelectorAll('[data-filter]')];
 const gamesLinks = document.querySelectorAll('[data-games-link]');
-const navLinks = [...document.querySelectorAll('.nav-link:not([data-games-link])')];
-const homeLinks = document.querySelectorAll('.site-header a:not([data-games-link]), .actions a:not([data-games-link]), .skip-link, .back');
+const navLinks = [...document.querySelectorAll('.nav-link')];
+const homeLinks = document.querySelectorAll('.site-header a, .actions a, .skip-link, .back');
 const sections = navLinks.map(link => document.querySelector(link.hash));
 const next = document.querySelector('.next-project');
 const previous = document.querySelector('.prev-project');
@@ -263,7 +263,7 @@ async function copy(text, success) {
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 initLanguage();
 const journey = initJourney(cards, openProject, card => play.discover(card));
-const play = initPlay(cards, openProject);
+const play = initPlay(cards);
 restore(true);
 initMotion();
 document.addEventListener('languagechange', () => { updateLinks(); updateHeader(); });

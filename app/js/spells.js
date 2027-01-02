@@ -1,6 +1,6 @@
 import { preference, t } from './i18n.js?v=pop1';
 import { effect, motionEnabled, cheer, toss, bounce } from './motion.js?v=motion2';
-import { nearestLetter, starArc, pointOnArc, clamp } from './kinetics.js?v=tome1';
+import { nearestLetter, starArc, pointOnArc, clamp } from './kinetics.js?v=stamp1';
 
 const $ = s => document.querySelector(s);
 const stage = $('.stage');

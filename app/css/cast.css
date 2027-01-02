@@ -1,53 +1,10 @@
-/* The top stack and the flying cards use one reversible, printed card back. */
-.draw-stack, .draw-label { display: grid; align-items: center; justify-items: center; pointer-events: none; }
-.works #shuffle {
-  position: relative;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  transform: rotate(2deg);
-  border: .12em solid var(--ink);
-  border-radius: 1.5em;
-  background: #ffcd4b;
-  box-shadow: 0 .16em var(--ink),inset 0 .16em #ffe995;
-  padding: .34em 1em .38em 3.55em;
-  min-height: 2.7em;
-  white-space: nowrap;
-}
-.works #shuffle:hover { background: #ffbe46; transform: rotate(-2deg) scale(1.05); }
-.draw-label { line-height: 1.05; gap: .22em; }
-.draw-label small { font-size: max(.62em,11px); color: #533730; font-weight: 600; }
-.draw-stack { position: absolute; left: 1.63em; top: 50%; }
-.draw-stack i, .card-back {
+.card-back {
   background: center / 100% 100% no-repeat url("../img/stickers/winged-star.svg");
   aspect-ratio: 200 / 274;
   border-radius: 10% / 7.3%;
 }
-.draw-stack i {
-  position: absolute; width: 2.08em;
-  transform-origin: 50% 88%;
-  rotate: -25deg;
-  transition: rotate .38s var(--spring), translate .25s, scale .24s;
-  filter: drop-shadow(0 2px var(--ink));
-}
-.draw-stack i:nth-child(2) { rotate: 0deg; }
-.draw-stack i:nth-child(3) { rotate: 18deg; }
-#shuffle:is(:hover,:focus-visible) i:first-child { rotate: -42deg; }
-#shuffle:is(:hover,:focus-visible) i:nth-child(2) { translate: 0 -19%; }
-#shuffle:is(:hover,:focus-visible) i:nth-child(3) { rotate: 32deg; }
-#shuffle:active .draw-stack i, #shuffle.picking .draw-stack i { rotate: 0deg; scale: .88; }
-#shuffle:active { box-shadow: inset 0 .14em #f18d2b; }
-@media (max-width:760px) {
-  .works .section-heading { align-items: center; }
-  .works #shuffle { padding: .34em .9em .35em 3.24em; }
-  .draw-stack { left: 1.5em; }
-  .draw-stack i { width: 1.93em; }
-}
 @media (max-width:374px) {
-  .works #shuffle { font-size: 12px; padding-right: .61em; padding-left: 3.52em; }
   .works .title { font-size: 9.64vw; }
-  .draw-label small { font-size: 10px; }
 }
 .hand-card.lifting .hand-paper { opacity: .3; scale: .82; translate: 0 5%; rotate: 0deg; }
 .hand-card.lifting .hand-flash { display: none; }
@@ -82,38 +39,21 @@
 .card-rotor .hand-paper { transform: translateZ(1.25px); transition: none; }
 .card-rotor .card-back { transform: rotateY(180deg) translateZ(1.25px); }
 .card-rotor .hand-flash { display: none; }
-.card-rotor > *::after, .mystery .card-back::after {
+.card-rotor > *::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
   background: linear-gradient(120deg,transparent 34%,#7cfff747 39%,#fff8 46%,#f5b4ff26 48%,#fff9 52%,transparent 58%) 128% 0/320% 100%;
   animation: flash-card .7s ease-in-out infinite;
 }
 @keyframes flash-card { to { background-position: -34% 0; } }
-.playing-card.charged .card-rotor > *, .mystery.chosen .card-back {
+.playing-card.charged .card-rotor > * {
   box-shadow: 0 0 0 3px white,0 0 0 7px #ffbf2f,0 4px 0 8px var(--ink),0 0 27px 11px #ffe658a1;
 }
 .playing-card.charged .hand-seal { scale: 1.17; }
 .playing-card.held { transition: scale .2s var(--spring); }
-.dealing .mystery, .draw-prompt { position: absolute; translate: -50% -50%; }
-.mystery { transform-origin: center; }
-.mystery .card-back {
-  position: relative;
-  transition: scale .25s var(--spring), translate .25s var(--spring), rotate .2s;
-  box-shadow: 0 4px var(--ink), 0 16px 19px #25194065;
-}
-.mystery.chosen { z-index: 3; }
-.mystery.chosen .card-back { translate: 0 -9%; scale: 1.12; rotate: -4deg; }
-.mystery:not(.chosen) .card-back::after { display: none; }
-.draw-prompt {
-  z-index: 4; margin: 0; color: var(--cream); background: var(--ink);
-  font: 650 clamp(14px,1.45vw,21px)/1.15 var(--text);
-  padding: .55em 1.15em; border-radius: 2em; white-space: nowrap;
-  border: 2px solid var(--cream); box-shadow: .09em .16em #422b79; rotate: -2deg;
-}
 .cast-echo {
   aspect-ratio: 200 / 274; position: absolute; border: 3px solid var(--ink);
   border-radius: 10% / 7.3%; translate: -50% -50%;
 }
-.still .mystery .card-back { outline: 2px solid var(--ink); }
 
 /* A linked play reuses both original spreads, including the photo controls and
    project links. The spine fits between them in place of the flight path. */
