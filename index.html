@@ -30,11 +30,14 @@
   <link rel="stylesheet" href="app/css/main.css?v=motion2">
   <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
   <link rel="stylesheet" href="app/css/play.css?v=hand1">
-  <link rel="stylesheet" href="app/css/journey.css?v=hand1">
+  <link rel="stylesheet" href="app/css/journey.css?v=cast1">
+  <link rel="stylesheet" href="app/css/cast.css?v=cast1">
   <link rel="modulepreload" href="app/js/spells.js?v=motion2">
-  <link rel="modulepreload" href="app/js/hand.js?v=hand1">
-  <link rel="modulepreload" href="app/js/flight.js?v=hand1">
-  <link rel="modulepreload" href="app/js/journey.js?v=hand1">
+  <link rel="modulepreload" href="app/js/hand.js?v=cast1">
+  <link rel="modulepreload" href="app/js/scenes.js?v=cast1">
+  <link rel="modulepreload" href="app/js/cast.js?v=cast1">
+  <link rel="modulepreload" href="app/js/flight.js?v=cast1">
+  <link rel="modulepreload" href="app/js/journey.js?v=cast1">
   <link rel="modulepreload" href="app/js/kinetics.js?v=tome1">
   <link rel="modulepreload" href="app/js/machine.js?v=motion2">
   <link rel="modulepreload" href="app/js/postcard.js?v=motion2">
@@ -42,7 +45,7 @@
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
   <link rel="modulepreload" href="app/js/gallery-init.js?v=motion2">
   <link rel="modulepreload" href="app/js/motion.js?v=motion2">
-  <script type="module" src="app/js/custom.js?v=hand1"></script>
+  <script type="module" src="app/js/custom.js?v=cast1"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -129,11 +132,6 @@
     <g id="sd-star"><path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/></g>
     <symbol id="i-book" viewBox="0 0 28 26">
       <path d="M14 6Q10 3 2 4V21Q8 20 14 23Q20 20 26 21V4Q19 3 14 6V23M6 10L10 11M6 14L10 15M18 11L22 10M18 15L22 14"/>
-    </symbol>
-    <symbol id="i-hand" viewBox="0 0 36 35">
-      <rect x="6" y="7" width="17" height="24" rx="3" fill="#a18afa" transform="rotate(-21 14 19)"/>
-      <rect x="13" y="5" width="18" height="25" rx="3" fill="#fffdf0" transform="rotate(16 22 18)"/>
-      <path d="m23 10 1.3 5.3 4.5 2.7-5.1 1.5-3.3 4-1.1-5-4-3.2 5-.6Z" fill="#ffbc1a" stroke-width="1.8"/>
     </symbol>
     <symbol id="i-photos" viewBox="0 0 26 26">
       <rect x="3" y="7" width="17" height="15" rx="2.5"/>
@@ -360,7 +358,11 @@
               <path fill="#ff765d" d="M6 39 12 5 28 6 19 40ZM27 44 44 14 59 26 36 49ZM40 52 62 43V59L40 60Z"/>
             </svg>
           </h2>
-          <button type="button" id="shuffle" hidden><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><span data-zh="抽一张">Draw a card</span></button>
+          <button type="button" id="shuffle" aria-describedby="draw-help" hidden>
+            <span class="draw-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="draw-label"><span data-zh="抽一张">Draw a card</span><small data-zh="按住挑牌">Hold to pick</small></span>
+          </button>
+          <span id="draw-help" class="sr-only" data-zh="轻点随机抽一张。按住摊开暗牌，左右挑选，松手揭晓，Esc 取消。">Tap to draw. Hold and slide to choose a face-down card, release to reveal, or press Escape to cancel.</span>
         </div>
         <div class="collection-bar">
           <div class="filters" role="group" aria-label="Filter projects" data-zh-aria-label="筛选作品">
@@ -407,6 +409,15 @@
             </div>
           </div>
           <div class="project-grid">
+            <svg class="double-binding" aria-hidden="true" viewBox="0 0 1000 380" preserveAspectRatio="none" fill="none" stroke="#262141" stroke-width="4" stroke-linejoin="round">
+              <path fill="#312454" d="M4 33Q243 0 500 35Q737 0 996 33V372Q750 340 500 378Q245 340 4 372Z"/>
+              <path fill="#ffb849" d="M5 26Q240 3 500 32Q740 3 995 26V364Q749 332 500 371Q247 332 5 364Z"/>
+              <path fill="#ffdf95" d="M13 27Q240 -5 500 28Q755 -5 987 27V353Q750 315 500 365Q247 315 13 353Z"/>
+              <path fill="#fffaf0" d="M24 16Q242 -13 500 26Q740 -13 976 16V344Q748 322 500 357Q254 322 24 344Z"/>
+              <path fill="#f0dbbf" stroke="none" d="M449 21L499 29 551 20Q506 175 534 348L500 355 463 348Q495 170 449 21Z"/>
+              <path d="M500 26V357M492 38Q478 192 492 339M508 38Q522 192 508 339" stroke-width="2.5"/>
+              <path fill="#fa7594" d="M524 348L534 378 548 361 568 372 555 341Z"/>
+            </svg>
             <!-- Each article is independent. Add, remove or move the whole block. -->
             <article class="entry">
               <a class="project-card sky" data-category="games" data-project="business-insight" href="?project=dream-pirate" data-scene="sail" style="--lean:-3deg">
@@ -889,9 +900,18 @@
             </article>
           </div>
           <div class="hand" role="group" aria-label="Choose a project" data-zh-aria-label="选择作品" aria-describedby="hand-help" hidden>
-            <span class="sr-only" id="hand-help" data-zh="点击小卡或向上抽牌切换作品。再次点选中的卡片可以翻照片。左右键切换作品，Home 和 End 跳到首尾。">Tap a card or pull it up to select a project. Tap the selected card to flip photos. Browse with the left and right keys, Home or End.</span>
+            <span class="sr-only" id="hand-help" data-zh="点按出牌，也可以按住蓄力或向上甩牌。拖回原位取消。拖到另一张牌上可以展开双页。按 Shift 加回车与当前作品配对。再次点选中的卡片可以翻照片。左右键切换作品，Home 和 End 跳到首尾。">Tap to play a card, hold to charge or flick it up. Pull back to cancel. Stack two cards or press Shift and Enter to pair one with the current work. Tap the selected card to flip photos. Browse with the left and right keys, Home or End.</span>
             <div class="hand-row"></div>
           </div>
+          <p class="hand-tip" aria-hidden="true">
+            <svg viewBox="0 0 46 36" fill="none" stroke="currentColor" stroke-width="2.7">
+              <rect x="5" y="7" width="19" height="25" rx="3" fill="#fca08a" transform="rotate(-17 14 20)"/>
+              <rect x="20" y="4" width="19" height="26" rx="3" fill="#b49bfd" transform="rotate(13 30 17)"/>
+              <path d="M30 9L32 15L37 17L31 19L29 24L27 18L22 16L28 14Z" fill="#ffdb57" stroke-width="1.7"/>
+            </svg>
+            <span data-zh="按住蓄力，叠两张牌看双页">Hold to cast · Stack two cards to pair</span>
+          </p>
+          <div class="cast-stage" aria-hidden="true"></div>
           <div class="dealing" aria-hidden="true"></div>
           <div class="sr-only hand-status" role="status" aria-atomic="true"></div>
         </div>

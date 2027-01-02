@@ -1,8 +1,8 @@
 import { t, translate } from './i18n.js?v=pop1';
 import { effect, motionEnabled, scrollBehavior } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=tome1';
-import { mountHand, makeDeck } from './hand.js?v=hand1';
-import { mountFlight } from './flight.js?v=hand1';
+import { mountHand, makeDeck } from './hand.js?v=cast1';
+import { mountFlight } from './flight.js?v=cast1';
 import { charmParticle } from './spells.js?v=motion2';
 
 const $ = s => document.querySelector(s);
@@ -119,7 +119,7 @@ function makeBook(card, index, openProject) {
     current = next;
     numberPage();
     image.append(incoming);
-    if (entry.classList.contains('current')) sendPage(book);
+    if (entry.matches('.current,.partner')) sendPage(book);
     outgoing.style.zIndex = '2';
     outgoing.style.transformOrigin = direction === 1 ? '6% 62%' : '94% 62%';
     const fold = effect(outgoing, [
@@ -228,7 +228,7 @@ function sendPage(book) {
 
 // Connect the courier to the selected card, including when the hand is scrolling.
 function traceCard(x) {
-  if (!field.offsetWidth || traveler.hidden) return;
+  if (!field.offsetWidth || traveler.hidden || field.classList.contains('paired')) return;
   const w = field.clientWidth;
   const left = traveler.offsetLeft;
   const top = traveler.offsetTop + traveler.offsetHeight * .38;
@@ -269,14 +269,14 @@ export function initJourney(cards, openProject) {
   const deck = makeDeck();
   const hand = mountHand(rack, books, traceCard);
   let visible = books;
-  let active;
+  let active, partner;
   const controls = mountFlight({
-    field, hand, traveler, getBooks: () => visible, current: () => active, choose, sparkle
+    field, hand, deck, shuffle, traveler, getBooks: () => visible, current: () => active, choose, sparkle
   });
 
   function resize() {
     if (!active || !field.offsetWidth) return;
-    traveler.style.top = (stacked.matches
+    traveler.style.top = (partner ? grid.offsetHeight * (stacked.matches ? .48 : .39) : stacked.matches
       ? active.book.offsetTop + active.book.offsetHeight * .39
       : grid.offsetHeight * .415) + 'px';
     hand.resize();
@@ -291,6 +291,25 @@ export function initJourney(cards, openProject) {
     active = book;
   }
 
+  // A linked play opens two live pages. Their galleries, bookmarks and detail
+  // links stay attached to the same entries used for single-card browsing.
+  function pairWith(other) {
+    if (partner) {
+      partner.entry.classList.remove('partner');
+      partner.entry.inert = partner !== active;
+      partner.thumb.setAttribute('aria-pressed', String(partner === active));
+    }
+    partner = other && other !== active && visible.includes(other) ? other : undefined;
+    field.classList.toggle('paired', !!partner);
+    if (partner) {
+      partner.entry.classList.add('partner');
+      partner.entry.inert = false;
+      partner.load();
+      partner.thumb.setAttribute('aria-pressed', 'true');
+      status.textContent = active.title + ' × ' + partner.title;
+    }
+  }
+
   function choose(book, options = {}) {
     if (!book || !visible.includes(book)) return;
     // A hand near the top of a small viewport can have its book offscreen.
@@ -300,11 +319,14 @@ export function initJourney(cards, openProject) {
         works.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
       }
     }
-    if (book === active) {
+    if (book === active && !partner && !options.pair) {
+      if (options.start) controls.show(book, book, options);
       book.flip();
       return;
     }
     const old = active;
+    const wasPaired = !!partner;
+    pairWith();
     const keyboard = old?.entry.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
     stopFlight();
     if (old) {
@@ -313,32 +335,23 @@ export function initJourney(cards, openProject) {
     }
     present(book);
     hand.select(book);
+    if (options.pair) pairWith(options.pair);
+    if (wasPaired || partner) resize();
     if (keyboard) book.card.focus({ preventScroll: true });
-    controls.show(old, book, options);
-    history.replaceState({ ...history.state, album: book.card.dataset.slug }, '', location.href);
-  }
-
-  // Fan the visible cards out of one stack, even when the album has many pages.
-  function fanOut() {
-    if (!motionEnabled() || !rack.clientWidth) return;
-    const width = rack.clientWidth;
-    const stack = rack.scrollLeft + width / 2;
-    const cards = visible.map(({ thumb }) => ({ thumb, dx: stack - thumb.offsetLeft - thumb.offsetWidth / 2 }))
-      .filter(({ dx }) => Math.abs(dx) < width / 2 + 60);
-    for (const [i, { thumb, dx }] of cards.entries()) {
-      effect(thumb, [
-        { translate: dx + 'px 24%', rotate: '-10deg', opacity: 0 },
-        { opacity: 1, offset: .23 },
-        { translate: (-dx * .018) + 'px -4%', rotate: '1deg', offset: .76 },
-        { translate: '0 0', rotate: '0deg' }
-      ], { duration: 360, delay: Math.min(i, 9) * 21, easing: 'ease-out', fill: 'backwards' });
+    if (!options.fold) controls.show(old, book, options);
+    else {
+      controls.cancel();
+      effect(book.popup, [{ scale: '.77', rotate: '-9deg' }, { scale: '1.05', rotate: '1deg', offset: .7 },
+        { scale: '1', rotate: '0deg' }], { duration: 335, easing: 'ease-out' });
     }
+    history.replaceState({ ...history.state, album: book.card.dataset.slug, companion: partner?.card.dataset.slug }, '', location.href);
   }
 
   // Filters, history navigation and returning from a detail all share this path.
   function refresh(preferred, animate = false) {
     controls.cancel();
     stopFlight();
+    pairWith();
     const filtered = books.filter(book => !book.card.hidden);
     if (filtered.length !== visible.length || filtered.some((book, i) => book !== visible[i])) deck.reset();
     visible = filtered;
@@ -353,11 +366,12 @@ export function initJourney(cards, openProject) {
     }
     active = book;
     if (book) present(book);
-    controls.update();
     hand.filter(visible, book);
+    if (preferred && !animate) pairWith(visible.find(p => p.card.dataset.slug === history.state?.companion));
+    controls.update();
     resize();
     if (!animate || !book) return;
-    fanOut();
+    controls.dealHand();
     effect(book.popup, [
       { transform: 'perspective(850px) rotateX(-39deg) scale(.93)' },
       { transform: 'perspective(850px) rotateX(3deg) rotate(var(--slant))', offset: .74 },
@@ -365,15 +379,6 @@ export function initJourney(cards, openProject) {
     ], { duration: 425, easing: 'ease-out' });
   }
 
-  shuffle.addEventListener('click', () => {
-    const next = deck.draw(visible, active);
-    if (!next) return;
-    hand.locate(next);
-    effect(shuffle.querySelector('.icon'), [
-      { rotate: '0deg' }, { rotate: '-24deg' }, { rotate: '18deg' }, { rotate: '0deg' }
-    ], { duration: 390 });
-    choose(next, { start: next.paper.getBoundingClientRect() });
-  });
   document.addEventListener('languagechange', () => {
     for (const book of books) book.numberPage();
     controls.update();
@@ -386,10 +391,10 @@ export function initJourney(cards, openProject) {
   refresh();
   if (window.IntersectionObserver) {
     const entrance = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .3)) return;
       entrance.disconnect();
-      fanOut();
-    }, { threshold: .15 });
+      controls.dealHand();
+    }, { threshold: .3 });
     entrance.observe(rack);
   }
   return { refresh, suspend() { controls.cancel(); stopFlight(); } };

@@ -5,29 +5,46 @@ export function cycle(list, current, step = 1) {
   return list[((i + step) % list.length + list.length) % list.length];
 }
 
-// Sample without replacement. A fresh shuffle never repeats the previous draw.
+// Offering a face-down hand is reversible. Only the card actually played leaves the deck.
 export function makeDeck(random = Math.random) {
   let remaining = [];
-  return {
-    reset() { remaining = []; },
-    draw(list, current) {
-      if (list.length < 2) return list[0];
-      if (!remaining.length || (remaining.length === 1 && remaining[0] === current)) {
-        remaining = list.slice();
-      }
-      const choices = remaining.filter(item => item !== current);
-      const chosen = choices[Math.floor(random() * choices.length)];
-      remaining.splice(remaining.indexOf(chosen), 1);
-      return chosen;
+  function offer(list, current, limit = 3) {
+    if (list.length < 2) return list.slice();
+    if (!remaining.length || (remaining.length === 1 && remaining[0] === current)) {
+      remaining = list.slice();
     }
+    const choices = remaining.filter(item => item !== current);
+    const result = [];
+    while (choices.length && result.length < limit) {
+      result.push(choices.splice(Math.floor(random() * choices.length), 1)[0]);
+    }
+    return result;
+  }
+  function take(item) {
+    const index = remaining.indexOf(item);
+    if (index !== -1) remaining.splice(index, 1);
+    return item;
+  }
+  return {
+    offer, take,
+    reset() { remaining = []; },
+    draw(list, current) { return take(offer(list, current, 1)[0]); }
   };
+}
+
+// An upward flick and a stationary press can each cast a full spell.
+// Moving the card back down explicitly overrides a long press.
+export function charge(pull, elapsed, distance, returning = false) {
+  const strength = Math.min(1, Math.max(0, pull / distance, (elapsed - 100) / 560));
+  const armed = pull >= 26 || (!returning && elapsed >= 260);
+  return { armed, power: armed ? strength : 0 };
 }
 
 // Keep cover titles legible. Beyond this capacity, the same hand pans sideways.
 export function dimensions(count, width, height) {
   const inset = Math.min(23, Math.round(width * .037));
   const min = width >= 590 && width < 750 ? 76 : 82;
-  const max = Math.min(146, Math.max(92, height * .135), Math.max(91, width * .132));
+  const max = Math.min(146, Math.max(90, height * .13), Math.max(91, width * .132));
   const step = Math.min(max, Math.max(min, (width - 2 * inset) / Math.max(1, count)));
   const space = Math.floor(step * 2) / 2;
   const length = Math.max(width, count * space + 2 * inset);
@@ -95,8 +112,8 @@ export function mountHand(viewport, books, route) {
     for (let i = first; i < last; i++) {
       const x = Math.max(-1, Math.min(1, (center(i) - w / 2) / radius));
       const style = items[i].thumb.style;
-      style.setProperty('--tilt', (x * 8).toFixed(2) + 'deg');
-      style.setProperty('--bow', (x * x * layout.step * .115).toFixed(2) + 'px');
+      style.setProperty('--tilt', (x * 12).toFixed(2) + 'deg');
+      style.setProperty('--bow', (x * x * layout.step * .18).toFixed(2) + 'px');
     }
     route(center(items.indexOf(active)));
   }

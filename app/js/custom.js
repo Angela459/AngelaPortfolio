@@ -1,4 +1,4 @@
-import { initJourney } from './journey.js?v=hand1';
+import { initJourney } from './journey.js?v=cast1';
 import { initPlay } from './play.js?v=hand1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
 import { bringStarHome, effect, initMotion, scrollBehavior } from './motion.js?v=motion2';
@@ -97,7 +97,8 @@ function applyFilter(name, animate = false) {
 
 function remember(focus) {
   history.replaceState({ ...history.state, filter, focus, top: scrollY,
-    album: document.querySelector('.entry.current .project-card')?.dataset.slug }, '', location.href);
+    album: document.querySelector('.entry.current .project-card')?.dataset.slug,
+    companion: document.querySelector('.entry.partner .project-card')?.dataset.slug }, '', location.href);
 }
 
 function render(card, stickerOrigin) {
@@ -205,7 +206,8 @@ function goHome(event) {
     // A shared detail URL has no preceding album entry to restore.
     if (current?.hidden && link.hash === '#works') applyFilter('all');
     const album = current?.dataset.slug || history.state?.album;
-    history[changedPage ? 'replaceState' : 'pushState']({ filter, album }, '', link.href);
+    const companion = changedPage ? undefined : history.state?.companion;
+    history[changedPage ? 'replaceState' : 'pushState']({ filter, album, companion }, '', link.href);
   }
   render(undefined);
   const target = document.querySelector(link.hash);

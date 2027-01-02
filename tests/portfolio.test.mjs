@@ -88,7 +88,10 @@ const hand = await import('data:text/javascript;base64,' +
 test('the album offers a hand and a draw, with no view switch or paging arrows', () => {
   const album = html.slice(html.indexOf('<section id="works"'), html.indexOf('<section id="about"'));
   assert.match(album, /class="hand-row"/);
-  assert.match(album, /id="shuffle"[^>]*>[\s\S]*?href="#i-hand"/);
+  assert.match(album, /class="double-binding"/);
+  assert.match(album, /class="cast-stage" aria-hidden="true"/);
+  assert.match(album, /aria-describedby="hand-help"/);
+  assert.match(album, /id="shuffle"[^>]*>[\s\S]*?class="draw-stack"/);
   assert.match(album, /class="turn-page"[\s\S]*?href="#i-photos"/);
   assert.doesNotMatch(album, /data-view-mode|速览|href="#i-arrow"/);
   assert.equal((html.match(/\bdata-spin\b/g) || []).length, 1, 'Keep only the home capsule machine');
@@ -116,6 +119,41 @@ test('each shuffle visits the whole category before repeating, including across 
       }
     }
   }
+});
+
+test('previewing or cancelling a blind draw leaves every unplayed card in the deck', () => {
+  for (const count of [0, 1, 2, 3, 8, 37]) {
+    const cards = Array.from({ length: count }, (_, i) => ({ i }));
+    const deck = hand.makeDeck(() => .63);
+    let current = cards[0];
+    const preview = deck.offer(cards, current);
+    assert.equal(preview.length, count <= 1 ? count : Math.min(3, count - 1));
+    assert.deepEqual(deck.offer(cards, current), preview);
+    const played = new Set();
+    while (played.size < count) {
+      const fan = deck.offer(cards, current);
+      assert.equal(new Set(fan).size, fan.length);
+      assert.ok(fan.length > 0 && fan.length <= 3);
+      assert.ok(fan.every(card => !played.has(card) && (count === 1 || card !== current)));
+      current = deck.take(fan.at(-1));
+      played.add(current);
+    }
+    assert.deepEqual(played, new Set(cards));
+    deck.reset();
+    assert.deepEqual(deck.offer(cards, cards[0]), preview);
+  }
+});
+
+test('charge responds to a fast upward flick or a hold and cancels on retraction', () => {
+  const idle = { armed: false, power: 0 };
+  const full = { armed: true, power: 1 };
+  assert.deepEqual(hand.charge(4, 75, 120), idle);
+  assert.deepEqual(hand.charge(25, 250, 120), idle);
+  assert.deepEqual(hand.charge(30, 45, 120), { armed: true, power: .25 });
+  assert.deepEqual(hand.charge(195, 80, 120), full);
+  assert.deepEqual(hand.charge(0, 660, 120), full);
+  assert.deepEqual(hand.charge(6, 930, 120, true), idle);
+  assert.deepEqual(hand.charge(126, 1050, 120, true), full);
 });
 
 test('the hand fills the available space and keeps long lists horizontally scrollable', () => {

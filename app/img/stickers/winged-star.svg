@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 274" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="check" width="36" height="44" patternUnits="userSpaceOnUse">
+      <path d="M18 0L36 22 18 44 0 22Z" fill="#5541ba"/>
+      <circle cx="18" cy="22" r="2.2" fill="#a79bff"/>
+    </pattern>
+    <path id="spark" d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15Z"/>
+    <g id="trim">
+      <path d="M15 64V36Q36 36 36 15H164Q164 36 185 36V64" fill="none" stroke="#fff4d2" stroke-width="3"/>
+      <use href="#spark" x="22" y="22" transform="translate(6 6) scale(.72)" fill="#fff9dc"/>
+      <use href="#spark" x="178" y="22" transform="translate(50 6) scale(.72)" fill="#fff9dc"/>
+      <path d="M35 41Q54 22 87 30L100 20L113 30Q146 22 165 41Q140 30 116 42L100 54L84 42Q60 30 35 41Z" fill="#ffcb43" stroke="#292249" stroke-width="3"/>
+      <path d="M100 24L111 35L100 48L89 35Z" fill="#fd818a" stroke="#302247" stroke-width="3"/>
+      <path d="M100 30V39" fill="none" stroke="white" stroke-width="3"/>
+      <path d="M49 64Q69 40 85 52M151 64Q131 40 115 52" fill="none" stroke="#d8bdff" stroke-width="3"/>
+      <use href="#spark" fill="#fffef5" transform="translate(67 57) scale(.55)"/>
+      <use href="#spark" fill="#fffef5" transform="translate(133 57) scale(.55)"/>
+    </g>
+    <g id="wing" stroke="#252344" stroke-width="4.5">
+      <path fill="#fffaf2" d="M75 125Q37 119 17 83Q6 87 12 107Q18 125 28 128Q14 128 22 142Q29 154 41 154Q25 161 48 169Q66 174 79 165Z"/>
+      <path d="M19 109Q22 133 59 141Q31 142 19 109M25 139Q37 152 59 154Q35 156 25 139M39 161Q58 165 66 161Q51 173 39 161" fill="#e1bcff" stroke="none"/>
+      <path d="M28 128Q38 135 53 136M41 154L54 154" fill="none" stroke-width="3.6"/>
+    </g>
+    <path id="friend" d="M91 91Q100 77 109 91L123 112 148 118Q160 121 152 132L136 150 138 171Q139 185 125 179L100 168 75 179Q61 185 62 171L64 150 48 132Q40 121 52 118L77 112Z"/>
+  </defs>
+  <rect x="3" y="3" width="194" height="268" rx="18" fill="#fff7cf" stroke="#242144" stroke-width="6"/>
+  <rect x="9" y="9" width="182" height="256" rx="12" fill="#7155da" stroke="#332454" stroke-width="3"/>
+  <rect x="10" y="10" width="180" height="254" rx="12" fill="url(#check)"/>
+  <use href="#trim"/>
+  <use href="#trim" transform="rotate(180 100 137)"/>
+  <circle cx="100" cy="137" r="72" fill="#322775" stroke="#ab9cff" stroke-width="3"/>
+  <circle cx="100" cy="137" r="65" fill="none" stroke="#ffdf78" stroke-width="3.5" stroke-dasharray="1 8.28"/>
+  <circle cx="100" cy="137" r="58" fill="#9670f5" stroke="#fff6dc" stroke-width="2"/>
+  <use href="#wing"/><use href="#wing" transform="translate(200) scale(-1 1)"/>
+  <use href="#friend" y="5" fill="#211c43" stroke="#211c43" stroke-width="5"/>
+  <use href="#friend" fill="#ff992c" stroke="#211c43" stroke-width="5"/>
+  <path d="M92 93Q100 80 108 93L122 114 147 120Q156 122 149 129L131 146 132 167Q133 175 122 170L100 160 76 171Q66 176 66 169L68 145 51 130Q44 122 54 120L78 114Z" fill="#ffdf43"/>
+  <path d="M68 123L83 119 93 104" stroke="#fffccd" stroke-width="5" fill="none"/>
+  <g fill="#282044"><ellipse cx="87" cy="134" rx="4.4" ry="7.4"/><ellipse cx="113" cy="134" rx="4.4" ry="7.4"/></g>
+  <path d="M93 145Q100 154 107 145" fill="none" stroke="#282044" stroke-width="3.6"/>
+  <path d="M74 143H79M121 143H126" fill="none" stroke="#ff8059" stroke-width="6"/>
+  <g fill="#fffde4"><use href="#spark" x="46" y="82"/><use href="#spark" x="153" y="191"/></g>
+  <g fill="#ffe479"><use href="#spark" x="153" y="80"/><use href="#spark" x="46" y="192"/></g>
+</svg>
