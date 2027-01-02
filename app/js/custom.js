@@ -1,5 +1,5 @@
 import { initJourney } from './journey.js?v=arc1';
-import { initPlay } from './play.js?v=arc1';
+import { initPlay } from './play.js?v=plum1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
 import { bringStarHome, effect, initMotion, scrollBehavior } from './motion.js?v=motion2';
 import { mountGallery } from './gallery-init.js?v=motion2';

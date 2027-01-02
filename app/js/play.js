@@ -2,10 +2,10 @@ import { preference, t } from './i18n.js?v=pop1';
 import { effect, motionEnabled, toss } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=stamp1';
 import { initSpells } from './spells.js?v=arc1';
-import { collection, portraits, games, readIds } from './collection.js?v=arc1';
-import { initHunt } from './hunt.js?v=arc1';
-import { ticketRoom } from './ticket.js?v=arc1';
-import { makeAtlas } from './atlas.js?v=arc1';
+import { collection, portraits, games, readIds } from './collection.js?v=plum1';
+import { initHunt } from './hunt.js?v=plum1';
+import { ticketRoom } from './ticket.js?v=plum1';
+import { makeAtlas } from './atlas.js?v=plum1';
 
 const bookmarkKey = 'Snowelle.bookmarks.v1';
 const $ = s => document.querySelector(s);

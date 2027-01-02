@@ -1,5 +1,5 @@
 import { t, preference } from './i18n.js?v=pop1';
-import { label, shelfKey } from './collection.js?v=arc1';
+import { label, shelfKey } from './collection.js?v=plum1';
 import { motionEnabled, scrollBehavior } from './motion.js?v=motion2';
 import { bends, constellation, mirror, moves, patterns, restorePuzzle, skies, trace } from './puzzles.js?v=arc1';
 

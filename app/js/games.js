@@ -1,7 +1,7 @@
 import { initLanguage, lang, t } from './i18n.js?v=pop1';
-import { initHunt } from './hunt.js?v=arc1';
-import { collection, games } from './collection.js?v=arc1';
-import { ticketRoom } from './ticket.js?v=arc1';
+import { initHunt } from './hunt.js?v=plum1';
+import { collection, games } from './collection.js?v=plum1';
+import { ticketRoom } from './ticket.js?v=plum1';
 import { motionEnabled, scrollBehavior } from './motion.js?v=motion2';
 
 const list = document.querySelector('#list');

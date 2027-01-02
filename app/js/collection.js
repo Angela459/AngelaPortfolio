@@ -35,7 +35,7 @@ export const portraits = [
     note: ['She peeks over the edge. Take your time, she’s listening.', '她从纸边探出头来。慢慢说，她有在认真听。']
   }
 ].map(item => ({
-  ...item, group: 'portraits', stamp: 'app/img/mage/' + item.id + '.webp?v=violet1',
+  ...item, group: 'portraits', stamp: 'app/img/mage/' + item.id + '.webp?v=plum1',
   seal: 'app/img/stickers/' + item.seal + '.svg'
 }));
 

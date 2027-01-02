@@ -54,8 +54,8 @@
   translate: -50% -50%;
   background: radial-gradient(circle, #fffaff 3%, #f2cbff75 22%, transparent 68%);
 }
-.wand-light { left: 77.3%; top: 29.25%; }
-.palm-light { left: 36.1%; top: 41.4%; }
+.wand-light { left: 77.8%; top: 29.55%; }
+.palm-light { left: 35.9%; top: 41%; }
 .wand-light::after, .palm-light::after {
   content: "";
   position: absolute;

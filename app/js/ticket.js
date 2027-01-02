@@ -1,5 +1,5 @@
 import { lang, t } from './i18n.js?v=pop1';
-import { label } from './collection.js?v=arc1';
+import { label } from './collection.js?v=plum1';
 import { effect, motionEnabled } from './motion.js?v=motion2';
 
 function unfold(node, origin) {

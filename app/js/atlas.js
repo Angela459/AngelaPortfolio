@@ -1,4 +1,4 @@
-import { label, shelfKey } from './collection.js?v=arc1';
+import { label, shelfKey } from './collection.js?v=plum1';
 import { effect } from './motion.js?v=motion2';
 import { preference, t } from './i18n.js?v=pop1';
 

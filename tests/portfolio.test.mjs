@@ -399,6 +399,12 @@ test('the mage has registered transparent poses and the share preview is ready',
   // The blink and expression frames must refresh along with the base artwork.
   const version = tags[0].match(/\.webp(\?v=[\w-]+)"/)?.[1];
   assert.ok(version && tags.every(tag => tag.includes('.webp' + version + '"')));
+  for (const { id, stamp } of shared.portraits) {
+    assert.equal(stamp, 'app/img/mage/' + id + '.webp' + version, id);
+  }
+  for (const key of ['property="og:image"', 'name="twitter:image"']) {
+    assert.ok(html.includes(key + ' content="https://snowelleportfolio.github.io/app/img/favicon/og-image.png' + version + '"'), key);
+  }
   for (const [pose, size] of poses) {
     const file = 'app/img/mage/' + pose + '.webp';
     assert.ok(assets.has(file), file);
