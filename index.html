@@ -29,19 +29,20 @@
   <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="app/css/main.css?v=motion2">
   <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
-  <link rel="stylesheet" href="app/css/play.css?v=wish1">
-  <link rel="stylesheet" href="app/css/journey.css?v=violet1">
+  <link rel="stylesheet" href="app/css/play.css?v=hand1">
+  <link rel="stylesheet" href="app/css/journey.css?v=hand1">
   <link rel="modulepreload" href="app/js/spells.js?v=motion2">
-  <link rel="modulepreload" href="app/js/flight.js?v=motion2">
-  <link rel="modulepreload" href="app/js/journey.js?v=motion2">
+  <link rel="modulepreload" href="app/js/hand.js?v=hand1">
+  <link rel="modulepreload" href="app/js/flight.js?v=hand1">
+  <link rel="modulepreload" href="app/js/journey.js?v=hand1">
   <link rel="modulepreload" href="app/js/kinetics.js?v=tome1">
   <link rel="modulepreload" href="app/js/machine.js?v=motion2">
   <link rel="modulepreload" href="app/js/postcard.js?v=motion2">
-  <link rel="modulepreload" href="app/js/play.js?v=motion2">
+  <link rel="modulepreload" href="app/js/play.js?v=hand1">
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
   <link rel="modulepreload" href="app/js/gallery-init.js?v=motion2">
   <link rel="modulepreload" href="app/js/motion.js?v=motion2">
-  <script type="module" src="app/js/custom.js?v=motion2"></script>
+  <script type="module" src="app/js/custom.js?v=hand1"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -129,9 +130,15 @@
     <symbol id="i-book" viewBox="0 0 28 26">
       <path d="M14 6Q10 3 2 4V21Q8 20 14 23Q20 20 26 21V4Q19 3 14 6V23M6 10L10 11M6 14L10 15M18 11L22 10M18 15L22 14"/>
     </symbol>
-    <symbol id="i-grid" viewBox="0 0 26 26">
-      <rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="15" y="3" width="8" height="8" rx="1.5"/>
-      <rect x="3" y="15" width="8" height="8" rx="1.5"/><rect x="15" y="15" width="8" height="8" rx="1.5"/>
+    <symbol id="i-hand" viewBox="0 0 36 35">
+      <rect x="6" y="7" width="17" height="24" rx="3" fill="#a18afa" transform="rotate(-21 14 19)"/>
+      <rect x="13" y="5" width="18" height="25" rx="3" fill="#fffdf0" transform="rotate(16 22 18)"/>
+      <path d="m23 10 1.3 5.3 4.5 2.7-5.1 1.5-3.3 4-1.1-5-4-3.2 5-.6Z" fill="#ffbc1a" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-photos" viewBox="0 0 26 26">
+      <rect x="3" y="7" width="17" height="15" rx="2.5"/>
+      <path d="M7 4h13q3 0 3 3v11M4 18l5-5 5 5 3-3 3 3"/>
+      <circle cx="15" cy="11.5" r="1" fill="currentColor" stroke="none"/>
     </symbol>
     <symbol id="i-wand" viewBox="0 0 32 32">
       <path d="M5 27 21 11" stroke-width="7"/><path d="M5 27 21 11" stroke="#d4baff" stroke-width="2.7"/>
@@ -353,7 +360,7 @@
               <path fill="#ff765d" d="M6 39 12 5 28 6 19 40ZM27 44 44 14 59 26 36 49ZM40 52 62 43V59L40 60Z"/>
             </svg>
           </h2>
-          <button type="button" id="shuffle" data-spin><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg><span data-zh="扭个作品">Spin for a project</span></button>
+          <button type="button" id="shuffle" hidden><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><span data-zh="抽一张">Draw a card</span></button>
         </div>
         <div class="collection-bar">
           <div class="filters" role="group" aria-label="Filter projects" data-zh-aria-label="筛选作品">
@@ -362,18 +369,14 @@
             <button type="button" data-filter="vr" aria-pressed="false"><span>VR</span><sup></sup></button>
             <button type="button" data-filter="apps" aria-pressed="false"><span data-zh="应用">Apps</span><sup></sup></button>
           </div>
-          <div class="views" role="group" aria-label="View" data-zh-aria-label="浏览方式">
-            <button type="button" data-view-mode="journey" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="旅行册">Journey</span></button>
-            <button type="button" data-view-mode="grid" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-zh="速览">Grid</span></button>
-          </div>
         </div>
         <p class="empty-shelf" data-zh="下一站正在准备中。" hidden>Our next stop is in the works.</p>
-        <div class="journey-field">
+        <div class="journey-field" role="region" aria-label="Project album" data-zh-aria-label="作品旅行册">
           <div class="flight-map">
             <svg class="route" aria-hidden="true" fill="none" stroke-linecap="round">
-              <path class="route-bed"/><path class="route-ink"/><path class="route-shine"/>
+              <path class="route-bed"/><path class="route-ink"/>
             </svg>
-            <div class="flight-stops" aria-hidden="true"></div>
+            <svg class="waypoint" aria-hidden="true" viewBox="0 0 64 64"><use href="#sd-gem"/></svg>
             <button type="button" class="traveler" aria-describedby="travel-help" aria-label="Fly to the next stop">
               <span class="courier" aria-hidden="true">
                 <svg viewBox="0 0 256 142" class="magic-seat">
@@ -386,12 +389,9 @@
                 <span class="dream"><i>z</i><i>z</i><i>z</i></span>
                 <span class="rune"></span>
               </span>
-              <span class="tug" aria-hidden="true">
-                <span data-zh="拖我飞">Drag me</span>
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </span>
+              <span class="tug" aria-hidden="true" data-zh="左右滑">Swipe</span>
             </button>
-            <span class="sr-only" id="travel-help" data-zh="点夏雪儿飞往下一站，上下拖动选站，松开出发。也可以用上下键选站，回车出发，Esc 取消。">Tap Snowelle to fly ahead, or drag up or down and release to pick a stop. Use arrow keys and Enter, or Escape to cancel.</span>
+            <span class="sr-only" id="travel-help" data-zh="左右滑动切换作品。点夏雪儿看下一个，或横向拖动她选作品。按左右键切换，Home 和 End 到首尾。">Swipe to change projects. Tap Snowelle for the next one or drag her sideways to choose. Use the left and right keys to browse, Home and End to jump.</span>
             <div class="route-trail" aria-hidden="true"></div>
             <div class="page-flight" aria-hidden="true" hidden>
               <svg class="flight-tails" width="1" height="1" fill="none" stroke-linecap="round">
@@ -888,6 +888,12 @@
               </template>
             </article>
           </div>
+          <div class="hand" role="group" aria-label="Choose a project" data-zh-aria-label="选择作品" aria-describedby="hand-help" hidden>
+            <span class="sr-only" id="hand-help" data-zh="点击小卡或向上抽牌切换作品。再次点选中的卡片可以翻照片。左右键切换作品，Home 和 End 跳到首尾。">Tap a card or pull it up to select a project. Tap the selected card to flip photos. Browse with the left and right keys, Home or End.</span>
+            <div class="hand-row"></div>
+          </div>
+          <div class="dealing" aria-hidden="true"></div>
+          <div class="sr-only hand-status" role="status" aria-atomic="true"></div>
         </div>
         <button type="button" class="mail-strip" data-post>
           <span class="postkeeper" aria-hidden="true">
@@ -901,20 +907,7 @@
         </button>
       </div>
     </section>
-    <div class="flight-ticket" hidden>
-      <div class="itinerary">
-        <span class="sky-label" data-zh="松手出发">Release to fly</span>
-        <div class="ticket-reel" aria-hidden="true"></div>
-        <div class="destination" role="status" aria-atomic="true"></div>
-        <small data-zh="上下选站" aria-hidden="true">Up or down to choose</small>
-      </div>
-    </div>
     <div class="sr-only mail-receipt" role="status"></div>
-    <button type="button" class="stamp-pouch" hidden>
-      <img width="160" height="160" src="app/img/stickers/star.svg" alt="">
-      <span class="pouch-label"></span> <small data-count></small>
-      <svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg>
-    </button>
     <template id="pop-book">
       <div class="pop-book">
         <div class="scenery" aria-hidden="true">
@@ -940,9 +933,9 @@
           </button>
         </div>
         <button type="button" class="turn-page">
-          <span data-zh="翻一张">Flip</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-photos"/></svg>
+          <span data-zh="翻照片">Flip</span>
           <span class="page-number" aria-live="polite"></span>
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </button>
       </div>
     </template>

@@ -82,6 +82,63 @@ test('the static build can find every module, image, font and icon', () => {
 // Use the same browser module on CI without changing how the build scripts load JS.
 const physics = await import('data:text/javascript;base64,' +
   readFileSync('app/js/kinetics.js').toString('base64'));
+const hand = await import('data:text/javascript;base64,' +
+  readFileSync('app/js/hand.js').toString('base64'));
+
+test('the album offers a hand and a draw, with no view switch or paging arrows', () => {
+  const album = html.slice(html.indexOf('<section id="works"'), html.indexOf('<section id="about"'));
+  assert.match(album, /class="hand-row"/);
+  assert.match(album, /id="shuffle"[^>]*>[\s\S]*?href="#i-hand"/);
+  assert.match(album, /class="turn-page"[\s\S]*?href="#i-photos"/);
+  assert.doesNotMatch(album, /data-view-mode|速览|href="#i-arrow"/);
+  assert.equal((html.match(/\bdata-spin\b/g) || []).length, 1, 'Keep only the home capsule machine');
+});
+
+test('each shuffle visits the whole category before repeating, including across rounds', () => {
+  const deck = hand.makeDeck(() => .37);
+  assert.equal(deck.draw([], null), undefined);
+  for (const n of [1, 2, 3, 8, 9, 37, 105]) {
+    const all = Array.from({ length: n }, (_, i) => ({ i }));
+    for (const list of [all, all.filter(card => card.i % 2 === 0)]) {
+      deck.reset();
+      let active = list[0];
+      assert.equal(hand.cycle(list, active, -1), list.at(-1));
+      assert.equal(hand.cycle(list, list.at(-1)), active);
+      for (let round = 0; round < 3; round++) {
+        const picks = new Set();
+        for (let i = 0; i < list.length; i++) {
+          const next = deck.draw(list, active);
+          if (list.length > 1) assert.notEqual(next, active);
+          picks.add(next);
+          active = next;
+        }
+        assert.deepEqual(picks, new Set(list));
+      }
+    }
+  }
+});
+
+test('the hand fills the available space and keeps long lists horizontally scrollable', () => {
+  for (const width of [296, 365, 668, 920, 1200, 1480]) {
+    for (const count of [0, 1, 2, 8, 25, 105]) {
+      const { step, length, inset } = hand.dimensions(count, width, 840);
+      assert.ok(step >= 76 && step <= 146);
+      assert.ok(length >= width && inset > 0);
+      assert.equal(inset * 2 + step * count, length);
+      if (count <= 2 || (width >= 668 && count === 8)) assert.equal(length, width);
+      if (count >= 25) assert.ok(length > width);
+    }
+  }
+});
+
+test('a horizontal throw follows the release direction and ignores minor movement', () => {
+  assert.equal(hand.gestureStep(4, 320, 1.2), 0);
+  assert.equal(hand.gestureStep(20, 640, .1), 0);
+  assert.equal(hand.gestureStep(-19, 640, -.5), 1);
+  assert.equal(hand.gestureStep(-19, 640, .5), 0);
+  assert.equal(hand.gestureStep(-56, 375, 0), 1);
+  assert.equal(hand.gestureStep(115, 1280, 0), -1);
+});
 
 test('the wordmark and the mage work independently from the project catalogue', () => {
   const letters = [...html.matchAll(/data-letter="(.)" aria-label="(.)"/g)];

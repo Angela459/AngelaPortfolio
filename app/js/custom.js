@@ -1,5 +1,5 @@
-import { initJourney } from './journey.js?v=motion2';
-import { initPlay } from './play.js?v=motion2';
+import { initJourney } from './journey.js?v=hand1';
+import { initPlay } from './play.js?v=hand1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
 import { bringStarHome, effect, initMotion, scrollBehavior } from './motion.js?v=motion2';
 import { mountGallery } from './gallery-init.js?v=motion2';
@@ -32,7 +32,6 @@ for (const btn of buttons) {
 }
 document.querySelector('.empty-shelf').hidden = cards.length !== 0;
 document.querySelector('.project-turn').hidden = cards.length < 2;
-document.querySelector('.views').hidden = !cards.length;
 
 function findProject(key) {
   if (!key) return;
@@ -89,22 +88,16 @@ function applyFilter(name, animate = false) {
   if (!buttons.some(btn => !btn.hidden && btn.dataset.filter === name)) name = 'all';
   filter = name;
   buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === name)));
-  let i = 0;
   for (const card of cards) {
     card.hidden = name !== 'all' && name !== card.dataset.category;
     card.closest('.entry').hidden = card.hidden;
-    if (card.hidden || !animate || journey.reading()) continue;
-    effect(card, [
-      { transform: 'translateY(20px) rotate(-4deg) scale(.83)', opacity: .2 },
-      { transform: 'translateY(-6px) rotate(1deg) scale(1.03)', opacity: 1, offset: .7 },
-      { transform: 'none' }
-    ], { delay: Math.min(7, i++) * 43, duration: 400, easing: 'ease-out', fill: 'backwards' });
   }
-  journey.refresh();
+  journey.refresh(undefined, animate);
 }
 
 function remember(focus) {
-  history.replaceState({ ...history.state, filter, focus, top: scrollY }, '', location.href);
+  history.replaceState({ ...history.state, filter, focus, top: scrollY,
+    album: document.querySelector('.entry.current .project-card')?.dataset.slug }, '', location.href);
 }
 
 function render(card, stickerOrigin) {
@@ -124,6 +117,7 @@ function render(card, stickerOrigin) {
   detail.hidden = !current;
   document.body.classList.toggle('in-project', !!current);
   if (current) {
+    journey.suspend();
     const template = current.closest('.entry').querySelector('template');
     const fragment = template.content.cloneNode(true);
     translate(fragment);
@@ -174,20 +168,19 @@ function render(card, stickerOrigin) {
       { transform: 'none' }
     ], { duration: 500, easing: 'ease-out' });
   } else {
-    journey.refresh();
+    journey.refresh(findProject(history.state?.album));
   }
   updateLinks();
   updateHeader();
 }
 
-function openProject(card, fromCollection = true, stickerOrigin) {
-  const fromGrid = current ? history.state?.fromGrid : fromCollection;
+function openProject(card, fromAlbum = true, stickerOrigin) {
   if (!current) {
-    remember(fromGrid ? card.dataset.slug : undefined);
-    history.pushState({ fromGrid, filter }, '', projectLink(card));
+    remember(fromAlbum ? card.dataset.slug : undefined);
+    history.pushState({ fromAlbum, filter }, '', projectLink(card));
   } else {
     // Paging through projects keeps the Back button one step away from the collection.
-    history.replaceState({ fromGrid, filter }, '', projectLink(card));
+    history.replaceState(history.state, '', projectLink(card));
   }
   render(card, stickerOrigin);
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -202,14 +195,17 @@ function goHome(event) {
   if (!regularClick(event)) return;
   event.preventDefault();
   const link = event.currentTarget;
-  if (current && link.hash === '#works' && history.state?.fromGrid) {
+  if (current && link.hash === '#works' && history.state?.fromAlbum) {
     history.back();
     return;
   }
   const changedPage = !!current;
   if (!changedPage) remember();
   if (location.hash !== link.hash || changedPage) {
-    history[changedPage ? 'replaceState' : 'pushState']({ filter }, '', link.href);
+    // A shared detail URL has no preceding album entry to restore.
+    if (current?.hidden && link.hash === '#works') applyFilter('all');
+    const album = current?.dataset.slug || history.state?.album;
+    history[changedPage ? 'replaceState' : 'pushState']({ filter, album }, '', link.href);
   }
   render(undefined);
   const target = document.querySelector(link.hash);
@@ -239,7 +235,7 @@ function restore(initial = false) {
   } else if (!initial || card) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  if (!card) journey.refresh();
+  if (!card) journey.refresh(findProject(state.album));
   updateHeader();
 }
 
@@ -283,7 +279,7 @@ for (const link of [...cards, previous, next]) {
     if (!regularClick(event)) return;
     event.preventDefault();
     const project = link === previous ? adjacent(-1) : link === next ? adjacent(1) : link;
-    const badge = !current && journey.reading() ? project.closest('.entry').querySelector('.cutout') : link.querySelector('.token');
+    const badge = current ? null : project?.closest('.entry').querySelector('.cutout');
     if (project) openProject(project, true, badge?.getBoundingClientRect());
   });
 }

@@ -1,24 +1,23 @@
-import { preference, t, translate } from './i18n.js?v=pop1';
-import { effect, motionEnabled } from './motion.js?v=motion2';
-import { clamp, smooth } from './kinetics.js?v=tome1';
-import { mountNavigator } from './flight.js?v=motion2';
+import { t, translate } from './i18n.js?v=pop1';
+import { effect, motionEnabled, scrollBehavior } from './motion.js?v=motion2';
+import { clamp } from './kinetics.js?v=tome1';
+import { mountHand, makeDeck } from './hand.js?v=hand1';
+import { mountFlight } from './flight.js?v=hand1';
 import { charmParticle } from './spells.js?v=motion2';
 
-const viewKey = 'Snowelle.worksView';
 const $ = s => document.querySelector(s);
 const works = $('#works');
 const field = $('.journey-field');
 const plate = $('#pop-book');
 const traveler = $('.traveler');
 const trail = $('.route-trail');
-const stops = $('.flight-stops');
+const gem = $('.waypoint');
 const path = $('.route');
-const ribbon = $('.route-shine');
 const flight = $('.page-flight');
 const glider = flight.querySelector('.glider');
 const tails = flight.querySelector('.flight-tails');
 const reader = traveler.querySelector('.reader');
-const controls = [...document.querySelectorAll('[data-view-mode]')];
+const stacked = matchMedia('(max-width: 623px)');
 
 function makeBook(card, index, openProject) {
   const entry = card.closest('.entry');
@@ -39,7 +38,12 @@ function makeBook(card, index, openProject) {
   const title = card.querySelector('h3').textContent;
   const number = String(index + 1).padStart(2, '0');
   card.querySelector('.sticker').textContent = number;
-  entry.style.setProperty('--accent', getComputedStyle(card).getPropertyValue('--accent').trim() || '#ffd057');
+  const theme = getComputedStyle(card);
+  const color = theme.getPropertyValue('--accent').trim() || '#ffd057';
+  const sky = theme.getPropertyValue('--wash').trim() || '#ffeedd';
+  entry.style.setProperty('--accent', color);
+  entry.classList.toggle('long-title', title.length > 17);
+  card.draggable = false;
   entry.style.setProperty('--slant', card.style.getPropertyValue('--lean') || '-2deg');
   entry.prepend(plate.content.cloneNode(true));
   const count = document.createElement('span');
@@ -49,7 +53,7 @@ function makeBook(card, index, openProject) {
   card.querySelector('.kind').prepend(count);
   const cta = document.createElement('span');
   cta.className = 'see-story';
-  cta.innerHTML = '<span data-zh="看作品">View project</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg>';
+  cta.innerHTML = '<span data-zh="看作品">View project</span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>';
   card.append(cta);
   const book = entry.querySelector('.pop-book');
   const art = book.querySelector('.chapter-art');
@@ -63,14 +67,12 @@ function makeBook(card, index, openProject) {
   const total = pictures.length;
   let current = 0;
   let flipping = false;
-  let grip;
-  let swiped = false;
   link.href = card.href;
   link.setAttribute('aria-label', title);
   turn.hidden = total < 2;
   translate(entry);
 
-  function spread(start, eager) {
+  function spread(start) {
     const stack = document.createElement('span');
     stack.className = 'spread';
     const big = pictures[start];
@@ -82,7 +84,7 @@ function makeBook(card, index, openProject) {
       img.alt = '';
       img.draggable = false;
       img.decoding = 'async';
-      img.loading = eager ? 'eager' : 'lazy';
+      img.loading = 'eager';
       img.addEventListener('error', () => {
         if (shot.dataset.pageSrc) img.src = shot.getAttribute('src');
         else {
@@ -98,9 +100,11 @@ function makeBook(card, index, openProject) {
 
   function numberPage() {
     page.textContent = (current + 1) + ' / ' + total;
-    turn.setAttribute('aria-label', t('Flip the page', '翻一张') + ' · ' + title + ' · ' + page.textContent);
+    turn.setAttribute('aria-label', t('Flip photo', '翻照片') + ' · ' + title + ' · ' + page.textContent);
   }
-  image.append(spread(0, false));
+  function load() {
+    if (!image.childElementCount) image.append(spread(0));
+  }
   numberPage();
 
   async function flip(direction = 1) {
@@ -108,14 +112,14 @@ function makeBook(card, index, openProject) {
     flipping = true;
     const next = (current + direction + total) % total;
     const outgoing = image.lastElementChild;
-    const incoming = spread(next, true);
+    const incoming = spread(next);
     turn.setAttribute('aria-busy', 'true');
     await Promise.allSettled([...incoming.children].map(img => img.decode?.()));
     turn.removeAttribute('aria-busy');
     current = next;
     numberPage();
     image.append(incoming);
-    sendPage(book, true);
+    if (entry.classList.contains('current')) sendPage(book);
     outgoing.style.zIndex = '2';
     outgoing.style.transformOrigin = direction === 1 ? '6% 62%' : '94% 62%';
     const fold = effect(outgoing, [
@@ -134,41 +138,13 @@ function makeBook(card, index, openProject) {
   }
 
   turn.addEventListener('click', () => flip());
-  turn.addEventListener('keydown', e => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    e.preventDefault();
-    flip(e.key === 'ArrowLeft' ? -1 : 1);
-  });
-  link.addEventListener('pointerdown', e => {
-    if (e.button || !e.isPrimary || total < 2 || flipping) return;
-    swiped = false;
-    grip = { id: e.pointerId, x: e.clientX, y: e.clientY };
-    link.setPointerCapture(e.pointerId);
-  });
-  link.addEventListener('pointermove', e => {
-    if (grip?.id !== e.pointerId) return;
-    const dx = e.clientX - grip.x;
-    const dy = e.clientY - grip.y;
-    if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy)) return;
-    swiped = true;
-    if (motionEnabled()) image.style.transform = 'perspective(840px) rotateY(' + clamp(dx / 4, -26, 26) + 'deg)';
-  });
-  link.addEventListener('pointerup', e => {
-    if (grip?.id !== e.pointerId) return;
-    const dx = e.clientX - grip.x;
-    if (swiped && Math.abs(dx) > 28) flip(dx < 0 ? 1 : -1);
-  });
-  link.addEventListener('lostpointercapture', () => {
-    grip = null;
-    image.style.transform = '';
-  });
   link.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
-    if (!swiped) openProject(card, true, book.querySelector('.cutout').getBoundingClientRect());
-    swiped = false;
+    openProject(card, true, book.querySelector('.cutout').getBoundingClientRect());
   });
-  return { entry, card, book, numberPage };
+  return { entry, card, book, link, cover, color, sky, number, title, load, flip, numberPage,
+    popup: book.querySelector('.popup') };
 }
 
 function sparkle(x, y, count = 1) {
@@ -191,8 +167,7 @@ function sparkle(x, y, count = 1) {
   }
 }
 
-// One paper plane for the whole shelf. Fly out from the star printed on the
-// little book when a spread opens, then fold a page back on each manual flip.
+// A flipped photo sends a paper plane back to the reader.
 let trip;
 function stopFlight() {
   trip?.cancel();
@@ -200,11 +175,11 @@ function stopFlight() {
   flight.hidden = true;
 }
 
-function sendPage(book, returning = false) {
+function sendPage(book) {
   if (!motionEnabled() || !glider.animate || !CSS.supports('offset-path', 'path("M0 0L1 1")')) return;
   const a = reader.getBoundingClientRect();
   const b = book.getBoundingClientRect();
-  if (!a.width || !b.width || b.bottom < 0 || b.top > innerHeight || traveler.matches('.choosing')) return;
+  if (!a.width || !b.width || b.bottom < 0 || b.top > innerHeight || traveler.hidden) return;
   if (Math.abs(a.y - b.y) > b.height * 1.3) return;
   stopFlight();
   const base = field.getBoundingClientRect();
@@ -225,16 +200,16 @@ function sendPage(book, returning = false) {
     getComputedStyle(book).getPropertyValue('--accent'));
   for (const line of tails.children) line.setAttribute('d', d);
   glider.style.offsetPath = 'path("' + d + '")';
-  glider.style.offsetRotate = returning ? 'reverse' : 'auto';
+  glider.style.offsetRotate = 'reverse';
   // Apply the scale after the motion path, or the path itself shrinks at take-off.
-  const mirror = (dx < 0) !== returning ? 'scaleY(-1) ' : '';
+  const mirror = dx >= 0 ? 'scaleY(-1) ' : '';
   flight.hidden = false;
   const timing = { duration: clamp(610 + Math.abs(dx) * .61, 760, 1100),
-    direction: returning ? 'reverse' : 'normal', easing: 'ease-in-out' };
+    direction: 'reverse', easing: 'ease-in-out' };
   const trace = effect(tails, [
-    { strokeDashoffset: returning ? '0' : '.28', opacity: 0 },
+    { strokeDashoffset: '0', opacity: 0 },
     { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 },
-    { strokeDashoffset: returning ? '-1' : '-.72', opacity: 0 }
+    { strokeDashoffset: '-1', opacity: 0 }
   ], timing);
   const plane = trip = effect(glider, [
     { offsetDistance: '0%', transform: mirror + 'scale(.12)' },
@@ -247,181 +222,175 @@ function sendPage(book, returning = false) {
     if (trip !== plane) return;
     trip = null;
     flight.hidden = true;
-    sparkle(x - base.left + (returning ? 0 : dx), y - base.top + (returning ? 0 : dy), 6);
+    sparkle(x - base.left, y - base.top, 6);
   };
 }
 
-// Pick Bézier controls with linearly spaced y so both the ink and the courier
-// can follow the same curve with no per-frame SVG length queries.
-function drawRoute(points) {
-  let d = 'M' + points[0].x + ' ' + points[0].y;
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1], b = points[i];
-    const third = (b.y - a.y) / 3;
-    d += 'C' + [a.x, a.y + third, b.x, b.y - third, b.x, b.y].join(' ');
+// Connect the courier to the selected card, including when the hand is scrolling.
+function traceCard(x) {
+  if (!field.offsetWidth || traveler.hidden) return;
+  const w = field.clientWidth;
+  const left = traveler.offsetLeft;
+  const top = traveler.offsetTop + traveler.offsetHeight * .38;
+  const card = field.querySelector('.hand-card[aria-pressed="true"]');
+  if (!card) return;
+  const rack = field.querySelector('.hand');
+  const y = rack.offsetTop + card.offsetTop + 7;
+  const bend = field.querySelector('.project-grid').offsetHeight;
+  const end = clamp(x + rack.offsetLeft, -30, w + 30);
+  let d, gemX, gemY;
+  if (stacked.matches) {
+    const edge = w * 1.034;
+    d = 'M' + left + ' ' + top + ' C' + [edge, top + 5, edge, top + 17, edge, top + 62] +
+      ' V' + (bend - 10) + ' Q' + [edge, bend + 15, edge - 30, bend + 15] +
+      ' C' + [edge - 46, bend + 15, end, bend + 12, end, y];
+    gemX = edge;
+    gemY = top + 78;
+  } else {
+    const mid = bend - w * .026;
+    const span = mid - top;
+    d = 'M' + left + ' ' + top + ' C' + [left + w * .037, top + span * .36,
+      left, top + span * .76, left, mid] +
+      ' C' + [left, bend + w * .046, end, bend + 2, end, y];
+    gemX = left + w * .009;
+    gemY = top + span * .69;
   }
   path.querySelectorAll('path').forEach(line => line.setAttribute('d', d));
+  gem.style.left = gemX + 'px';
+  gem.style.top = gemY + 'px';
 }
 
 export function initJourney(cards, openProject) {
   const books = cards.map((card, i) => makeBook(card, i, openProject));
-  let mode = preference(viewKey) === 'grid' ? 'grid' : 'journey';
-  const reading = () => mode === 'journey' && books.length > 0;
-  let visible = [];
-  let route = [];
-  let target = 0;
-  let position = 0;
-  let lastDust = 0;
-  let lastFrame = 0;
-  let frame = 0;
-  let sectionTop = 0;
-  let measuring = 0;
-  let lastStop = -1;
-  let lastBook;
-  const bookmark = mountNavigator(traveler, () => ({ stops: visible, center: target, top: sectionTop }));
-  const start = () => {
-    if (!frame) frame = requestAnimationFrame(fly);
-  };
-
-  function read() {
-    if (!route.length || document.querySelector('#home').hidden) return;
-    const center = scrollY - sectionTop + innerHeight * .54;
-    const prev = target;
-    target = clamp(center, route[0].y, route.at(-1).y);
-    if (prev !== target || lastStop < 0) bookmark.update();
-    const animated = motionEnabled();
-    for (const p of visible) {
-      // At rest the current book stays open. Reverse the fold when it leaves the viewport.
-      const delta = p.y - center;
-      const range = innerHeight * .43 + p.height * .3;
-      const entered = animated ? clamp((range - Math.abs(delta)) /
-        Math.min(innerHeight * .5, p.height * .74), 0, 1) : 1;
-      const progress = smooth(entered);
-      const value = Math.round(progress * 1000);
-      const wind = animated ? Math.round(clamp(delta / range, -1, 1) * 100) : 0;
-      if (wind !== p.wind) {
-        p.book.style.setProperty('--wind', wind / 100);
-        p.wind = wind;
-      }
-      if (p.last === value) continue;
-      p.last = value;
-      p.entry.classList.toggle('unfolded', value === 1000);
-      p.book.style.setProperty('--fold', (1 - progress) * -74 + 'deg');
-      p.book.style.setProperty('--lift', (1 - progress) * 14 + '%');
-      p.book.style.setProperty('--open', progress);
-      p.book.style.setProperty('--fan', (1 - progress) * 14 + 'deg');
-    }
-    if (position !== target) start();
-  }
-
-  function fly(now) {
-    frame = 0;
-    if (!route.length) return;
-    const elapsed = clamp(now - lastFrame, 7, 52);
-    lastFrame = now;
-    const delta = target - position;
-    const snap = !motionEnabled() || Math.abs(delta) > innerHeight * 1.6 || Math.abs(delta) < .5;
-    const travel = snap ? delta : delta * (1 - Math.exp(-elapsed / 88));
-    position = snap ? target : position + travel;
-    const end = route.findIndex((p, i) => i && position <= p.y);
-    const a = route[end - 1], b = route[end];
-    const x = a.x + (b.x - a.x) * smooth((position - a.y) / (b.y - a.y));
-    const tilt = snap ? 0 : clamp((b.x - a.x) * travel * .002 + travel * .09, -4.5, 4.5);
-    traveler.style.transform = 'translate3d(' + x + 'px,' + position + 'px,0) translate(-50%,-55%) rotate(' + tilt + 'deg)';
-    ribbon.style.clipPath = 'inset(0 0 calc(100% - ' + position + 'px) 0)';
-    const close = b.y - position < position - a.y ? b : a;
-    if (close.book && close !== lastBook && Math.abs(position - close.y) < close.height * .16 &&
-        Math.abs(target - position) < innerHeight * .16) {
-      lastBook = close;
-      sendPage(close.book);
-    }
-    const passed = position + 2 >= b.y ? end : end - 1;
-    if (lastStop !== passed) {
-      for (const [i, stop] of [...stops.children].entries()) stop.classList.toggle('lit', i < passed);
-      if (!snap && lastStop >= 0) sparkle(x, position, 10);
-      lastStop = passed;
-    }
-    if (Math.abs(lastDust - position) > 24) {
-      if (!snap) sparkle(x, position);
-      lastDust = position;
-    }
-    if (!snap) start();
-  }
-
-  function measure() {
-    measuring = 0;
-    stopFlight();
-    route = [];
-    stops.replaceChildren();
-    trail.replaceChildren();
-    if (!reading() || !visible.length || !field.offsetWidth) return;
-    const box = field.getBoundingClientRect();
-    const width = box.width;
-    sectionTop = scrollY + box.top;
-    const slim = matchMedia('(max-width: 760px)').matches;
-    const middle = width * (slim ? .057 : .5);
-    const edge = slim ? 34 : Math.min(83, width * .067);
-    route.push({ x: middle, y: edge });
-    visible.forEach((p, i) => {
-      const rect = p.entry.getBoundingClientRect();
-      const side = i % 2 ? -1 : 1;
-      p.x = middle + width * side * (slim ? .012 : .046);
-      p.y = rect.top - box.top + rect.height * (slim ? .43 : .5);
-      p.height = rect.height;
-      p.last = -1;
-      route.push(p);
-      const stop = document.createElement('span');
-      stop.className = 'waypoint';
-      stop.style.cssText = 'left:' + p.x + 'px;top:' + p.y + 'px;';
-      stop.innerHTML = '<svg viewBox="0 0 64 64"><use href="#sd-gem"/></svg>';
-      stops.append(stop);
-    });
-    route.push({ x: middle, y: box.height - edge });
-    drawRoute(route);
-    lastStop = -1;
-    read();
-    position = target;
-    lastDust = position;
-    start();
-  }
+  const grid = field.querySelector('.project-grid');
+  const rack = field.querySelector('.hand');
+  const status = field.querySelector('.hand-status');
+  const shuffle = $('#shuffle');
+  const deck = makeDeck();
+  const hand = mountHand(rack, books, traceCard);
+  let visible = books;
+  let active;
+  const controls = mountFlight({
+    field, hand, traveler, getBooks: () => visible, current: () => active, choose, sparkle
+  });
 
   function resize() {
-    if (!measuring) measuring = requestAnimationFrame(measure);
+    if (!active || !field.offsetWidth) return;
+    traveler.style.top = (stacked.matches
+      ? active.book.offsetTop + active.book.offsetHeight * .39
+      : grid.offsetHeight * .415) + 'px';
+    hand.resize();
   }
 
-  function refresh() {
-    bookmark.reset();
-    lastBook = null;
-    works.dataset.layout = reading() ? 'journey' : 'grid';
-    for (const btn of controls) btn.setAttribute('aria-pressed', String(btn.dataset.viewMode === mode));
-    visible = books.filter(item => !item.card.hidden);
-    visible.forEach(({ entry }, i) => entry.classList.toggle('reverse', i % 2 === 1));
+  function present(book) {
+    book.entry.classList.add('current');
+    book.entry.inert = false;
+    book.load();
+    works.style.setProperty('--sky-color', book.sky);
+    status.textContent = book.number + ' · ' + book.title;
+    active = book;
+  }
+
+  function choose(book, options = {}) {
+    if (!book || !visible.includes(book)) return;
+    // A hand near the top of a small viewport can have its book offscreen.
+    if (options.start || document.activeElement?.matches('.hand-card')) {
+      const area = grid.getBoundingClientRect();
+      if (area.top < $('.site-header').offsetHeight - 20 || area.top > innerHeight * .68) {
+        works.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+      }
+    }
+    if (book === active) {
+      book.flip();
+      return;
+    }
+    const old = active;
+    const keyboard = old?.entry.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+    stopFlight();
+    if (old) {
+      old.entry.classList.remove('current');
+      old.entry.inert = true;
+    }
+    present(book);
+    hand.select(book);
+    if (keyboard) book.card.focus({ preventScroll: true });
+    controls.show(old, book, options);
+    history.replaceState({ ...history.state, album: book.card.dataset.slug }, '', location.href);
+  }
+
+  // Fan the visible cards out of one stack, even when the album has many pages.
+  function fanOut() {
+    if (!motionEnabled() || !rack.clientWidth) return;
+    const width = rack.clientWidth;
+    const stack = rack.scrollLeft + width / 2;
+    const cards = visible.map(({ thumb }) => ({ thumb, dx: stack - thumb.offsetLeft - thumb.offsetWidth / 2 }))
+      .filter(({ dx }) => Math.abs(dx) < width / 2 + 60);
+    for (const [i, { thumb, dx }] of cards.entries()) {
+      effect(thumb, [
+        { translate: dx + 'px 24%', rotate: '-10deg', opacity: 0 },
+        { opacity: 1, offset: .23 },
+        { translate: (-dx * .018) + 'px -4%', rotate: '1deg', offset: .76 },
+        { translate: '0 0', rotate: '0deg' }
+      ], { duration: 360, delay: Math.min(i, 9) * 21, easing: 'ease-out', fill: 'backwards' });
+    }
+  }
+
+  // Filters, history navigation and returning from a detail all share this path.
+  function refresh(preferred, animate = false) {
+    controls.cancel();
+    stopFlight();
+    const filtered = books.filter(book => !book.card.hidden);
+    if (filtered.length !== visible.length || filtered.some((book, i) => book !== visible[i])) deck.reset();
+    visible = filtered;
+    field.hidden = !visible.length;
+    shuffle.hidden = visible.length < 2;
+    field.classList.toggle('single', visible.length < 2);
+    const book = visible.find(b => b.card === preferred) ||
+      (visible.includes(active) ? active : visible[0]);
+    for (const p of books) {
+      p.entry.inert = p !== book;
+      p.entry.classList.toggle('current', p === book);
+    }
+    active = book;
+    if (book) present(book);
+    controls.update();
+    hand.filter(visible, book);
     resize();
+    if (!animate || !book) return;
+    fanOut();
+    effect(book.popup, [
+      { transform: 'perspective(850px) rotateX(-39deg) scale(.93)' },
+      { transform: 'perspective(850px) rotateX(3deg) rotate(var(--slant))', offset: .74 },
+      { transform: 'perspective(850px) rotateX(0deg) rotate(var(--slant))' }
+    ], { duration: 425, easing: 'ease-out' });
   }
 
-  for (const btn of controls) {
-    btn.addEventListener('click', () => {
-      if (mode === btn.dataset.viewMode) return;
-      mode = btn.dataset.viewMode;
-      preference(viewKey, mode);
-      refresh();
-    });
-  }
-  if (window.ResizeObserver) {
-    const observer = new ResizeObserver(resize);
-    observer.observe(field);
-    observer.observe($('.hero'));
-    observer.observe(works);
-  }
-  document.fonts?.ready.then(resize);
-  document.addEventListener('motionchange', resize);
+  shuffle.addEventListener('click', () => {
+    const next = deck.draw(visible, active);
+    if (!next) return;
+    hand.locate(next);
+    effect(shuffle.querySelector('.icon'), [
+      { rotate: '0deg' }, { rotate: '-24deg' }, { rotate: '18deg' }, { rotate: '0deg' }
+    ], { duration: 390 });
+    choose(next, { start: next.paper.getBoundingClientRect() });
+  });
   document.addEventListener('languagechange', () => {
     for (const book of books) book.numberPage();
-    bookmark.update();
+    controls.update();
     resize();
   });
+  document.fonts?.ready.then(resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(grid);
   window.addEventListener('resize', resize);
-  window.addEventListener('scroll', read, { passive: true });
+  works.dataset.layout = 'journey';
   refresh();
-  return { reading, refresh };
+  if (window.IntersectionObserver) {
+    const entrance = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      entrance.disconnect();
+      fanOut();
+    }, { threshold: .15 });
+    entrance.observe(rack);
+  }
+  return { refresh, suspend() { controls.cancel(); stopFlight(); } };
 }

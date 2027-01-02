@@ -215,23 +215,7 @@
   .sky-clouds { bottom: -8%; height: 18%; }
 }
 
-/* Collectibles in the gallery */
-.cover.tilted {
-  transform: perspective(800px) rotate(var(--lean)) rotateX(var(--pitch)) rotateY(var(--yaw)) translateY(var(--lift));
-  transition-timing-function: ease-out;
-  transition-duration: .15s;
-}
-.cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: linear-gradient(109deg, transparent calc(var(--light) - 18%), #fff5 var(--light), transparent calc(var(--light) + 16%));
-  pointer-events: none;
-  border-radius: inherit;
-  transition: opacity .16s;
-}
-.cover.tilted::after { opacity: 1; }
+/* Postcard stickers */
 .cover .token {
   position: absolute;
   top: -5.2%;
@@ -244,8 +228,7 @@
   opacity: 0;
   transition: opacity .24s, transform .27s var(--spring);
 }
-.won .token, .project-card:is(:focus-visible,:hover) .token { transform: rotate(13deg) scale(1); opacity: 1; }
-.won:is(:focus-visible,:hover) .token { transform: rotate(-12deg) scale(1.18); }
+.project-card:is(:focus-visible,:hover) .token { transform: rotate(13deg) scale(1); opacity: 1; }
 .mail-strip {
   position: relative;
   display: flex;
