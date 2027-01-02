@@ -2,7 +2,7 @@ import { t } from './i18n.js?v=pop1';
 import { effect, motionEnabled } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=tome1';
 import { createCast } from './cast.js?v=fan1';
-import { cycle, gestureStep, charge } from './hand.js?v=fan1';
+import { cycle, gestureStep, charge } from './hand.js?v=atlas1';
 
 const ease = 'cubic-bezier(.2,.78,.2,1)';
 const bounds = node => node.getBoundingClientRect();

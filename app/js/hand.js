@@ -77,6 +77,10 @@ function makeCard(item) {
   button.setAttribute('aria-label', item.title);
   const paper = document.getElementById('spell-face').content.firstElementChild.cloneNode(true);
   paper.dataset.print = scene || 'star';
+  const cover = item.cover.cloneNode();
+  cover.draggable = false;
+  cover.alt = '';
+  paper.querySelector('.hand-art').append(cover);
   const title = paper.querySelector('.hand-title');
   title.textContent = item.title;
   // Allow the space of two Latin letters for a full-width character.

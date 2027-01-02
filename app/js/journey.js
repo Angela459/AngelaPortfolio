@@ -1,8 +1,8 @@
 import { t, translate } from './i18n.js?v=pop1';
 import { effect, motionEnabled, scrollBehavior } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=tome1';
-import { mountHand, makeDeck } from './hand.js?v=fan1';
-import { mountFlight } from './flight.js?v=fan1';
+import { mountHand, makeDeck } from './hand.js?v=atlas1';
+import { mountFlight } from './flight.js?v=atlas1';
 import { charmParticle } from './spells.js?v=motion2';
 
 const $ = s => document.querySelector(s);
@@ -19,7 +19,7 @@ const tails = flight.querySelector('.flight-tails');
 const reader = traveler.querySelector('.reader');
 const stacked = matchMedia('(max-width: 623px)');
 
-function makeBook(card, index, openProject) {
+function makeBook(card, index, openProject, discover) {
   const entry = card.closest('.entry');
   const cover = card.querySelector('.cover > img:not(.token)');
   const story = entry.querySelector('template').content;
@@ -137,7 +137,10 @@ function makeBook(card, index, openProject) {
     flipping = false;
   }
 
-  turn.addEventListener('click', () => flip());
+  turn.addEventListener('click', () => {
+    discover(card);
+    flip();
+  });
   link.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
@@ -260,8 +263,8 @@ function traceCard(x) {
   gem.style.top = gemY + 'px';
 }
 
-export function initJourney(cards, openProject) {
-  const books = cards.map((card, i) => makeBook(card, i, openProject));
+export function initJourney(cards, openProject, discover) {
+  const books = cards.map((card, i) => makeBook(card, i, openProject, discover));
   const grid = field.querySelector('.project-grid');
   const rack = field.querySelector('.hand');
   const status = field.querySelector('.hand-status');
@@ -312,6 +315,11 @@ export function initJourney(cards, openProject) {
 
   function choose(book, options = {}) {
     if (!book || !visible.includes(book)) return;
+    // Only a deliberate draw or preview counts. Filtering and restoring the hand are passive.
+    if (!options.fold) {
+      discover(book.card);
+      if (options.pair) discover(options.pair.card);
+    }
     // A hand near the top of a small viewport can have its book offscreen.
     if (options.start || document.activeElement?.matches('.hand-card')) {
       const area = grid.getBoundingClientRect();

@@ -5,8 +5,10 @@ import { posix } from 'node:path';
 import test from 'node:test';
 
 const html = readFileSync('index.html', 'utf8');
+const library = readFileSync('games.html', 'utf8');
+const pages = html + library;
 const articles = [...html.matchAll(/<article class="entry">([\s\S]*?)<\/article>/g)].map(m => m[1]);
-const assets = new Set([...html.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g)].map(match => match[1]));
+const assets = new Set([...pages.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g)].map(match => match[1]));
 const legacy = new Map([
   ['business-insight', 'dream-pirate'], ['kittle-panel', 'inverted-ring'],
   ['zerobmb', 'beat-slash-block'], ['ivpn', 'wakeuprpg'],
@@ -63,7 +65,7 @@ test('the static build can find every module, image, font and icon', () => {
       execFileSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(path) });
       for (const [, ref] of readFileSync(path, 'utf8').matchAll(/from ['"]([^'"]+)['"]/g)) {
         const url = resolve(ref);
-        assert.ok(html.includes('href="' + url + '"'), 'Missing module preload for ' + url);
+        assert.ok(pages.includes('href="' + url + '"'), 'Missing module preload for ' + url);
       }
     }
     if (path.endsWith('.css')) {
@@ -97,7 +99,7 @@ test('the album offers a hand and a draw, with no view switch or paging arrows',
   assert.equal((html.match(/\bdata-spin\b/g) || []).length, 1, 'Keep only the home capsule machine');
 });
 
-test('the printed hand uses a reusable illustrated face, with a title, number and suit', () => {
+test('the hand uses the original project covers with a title, number and suit', () => {
   const face = html.match(/<template id="spell-face">([\s\S]*?)<\/template>/)?.[1];
   assert.ok(face);
   for (const part of ['hand-art', 'hand-title', 'hand-number', 'hand-kind']) {
@@ -106,32 +108,55 @@ test('the printed hand uses a reusable illustrated face, with a title, number an
   assert.match(face, /href="#spell-frame"/);
   assert.ok(html.includes('id="spell-frame"'));
   const css = readFileSync('app/css/journey.css', 'utf8');
-  assert.match(css, /spell-cards\.webp/);
-  for (const [, name] of html.matchAll(/data-scene="([^"]+)"/g)) {
-    assert.ok(css.includes('[data-print="' + name + '"]'), 'Missing card art for ' + name);
-  }
+  const source = readFileSync('app/js/hand.js', 'utf8');
+  assert.match(source, /item\.cover\.cloneNode\(/);
+  assert.match(css, /\.hand-art img\s*\{/);
+  assert.doesNotMatch(css, /spell-cards/);
 });
 
-test('About and the game library have independent main navigation and bilingual content', () => {
+test('the games link is beside About and leads to a text-only genre index', () => {
   const nav = html.match(/<nav\b[\s\S]+?<\/nav>/)?.[0];
-  const home = html.match(/<main id="home"[^>]*>([\s\S]*?)<\/main>/)?.[1];
-  for (const id of ['about', 'games']) {
-    assert.match(nav, new RegExp('<a class="nav-link" href="#' + id + '"'));
-    assert.match(home, new RegExp('<section [^>]*id="' + id + '"[^>]*aria-labelledby="' + id + '-title"'));
-  }
-  assert.match(home, /<section id="about"[^>]*>[\s\S]*?<\/section>\s*<section [^>]*id="games"/);
-  const bio = home.split('<section id="about"')[1].split('</section>')[0];
+  assert.match(nav, /href="#about"[\s\S]+href="games\.html" data-games-link/);
+  const bio = html.split('<section id="about"')[1].split('</section>')[0];
   assert.match(bio, /class="skills"/);
   assert.doesNotMatch(bio, /<details|class="notebook"|class="principles"/);
-  const library = home.match(/<section [^>]*id="games"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-  assert.doesNotMatch(library, /class="entry"|class="project-card|data-category|data-filter/);
-  for (const [button] of library.matchAll(/<button [^>]*class="cartridge"[^>]*>[\s\S]*?<\/button>/g)) {
-    assert.match(button, /data-tape="[^"]+"/);
-    assert.match(button, /class="tape-name" data-zh="[^"]+">[^<]+</);
-    for (const [label] of button.matchAll(/<span class="tape-(?:genre|note)"[^>]*>[^<]*</g)) {
-      assert.match(label, /data-zh="[^"]+">[^<]+</);
+  assert.doesNotMatch(html, /id="games"|class="cartridge"|sample-label/);
+  assert.match(library, /class="project-menu"/);
+  assert.match(library, /<h1 data-zh="我玩过的游戏">Games I’ve played<\/h1>/);
+  assert.doesNotMatch(library, /<(?:img|canvas|video|picture|select|details)\b|class="project-card|data-filter|data-tape/);
+  const sections = [...library.matchAll(/<section class="genre" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.ok(sections.length > 1);
+  assert.equal(new Set(sections.map(m => m[1])).size, sections.length);
+  const titles = [new Set(), new Set()];
+  for (const [, id, section] of sections) {
+    assert.ok(section.includes('id="' + id + '-title"'));
+    assert.match(section, /<h2[^>]+><span data-zh="[^"]+">[^<]+<\/span><\/h2>/);
+    const games = [...section.matchAll(/<li(?: lang="zh-CN")?(?: data-zh="([^"]+)")?>([^<]+)<\/li>/g)];
+    assert.ok(games.length > 0, id);
+    assert.equal(games.length, section.match(/<li\b/g).length);
+    for (const [, zh, en] of games) {
+      for (const [i, label] of [zh || en, en].entries()) {
+        assert.ok(!titles[i].has(label), 'Duplicate title: ' + label);
+        titles[i].add(label);
+      }
     }
   }
+  for (const game of ['Slay the Spire', 'Slay the Spire 2', 'Half-Life: Alyx', 'Stardew Valley',
+    'The Legend of Zelda: Tears of the Kingdom', 'HAAK', 'Night of the Full Moon']) assert.ok(titles[1].has(game), game);
+  assert.doesNotMatch(library, /Wallpaper Engine|Digital Artworks|Digital Secret File|sample-label/);
+});
+
+test('the atlas uses the project catalogue, existing progress and all four landscapes', () => {
+  const play = readFileSync('app/js/play.js', 'utf8');
+  const guide = readFileSync('app/js/atlas.js', 'utf8');
+  assert.match(play, /Snowelle\.stickers\.v1/);
+  assert.match(play, /Snowelle\.bookmarks\.v1/);
+  assert.match(play, /makeAtlas\(atlas, items, seen,/);
+  assert.match(html, /class="atlas-entries"/);
+  assert.doesNotMatch(html, /data-post\b|明信片|贴纸邮局|class="studio"|id="save-card"/);
+  assert.deepEqual([...html.matchAll(/data-paper="([^"]+)"/g)].map(m => m[1]), ['day', 'dusk', 'night', 'aurora']);
+  for (const id of ['day', 'dusk', 'night', 'aurora']) assert.ok(guide.includes(id + ': ['));
+  assert.match(guide, /function paintScene\(/);
 });
 
 test('the visible hand arcs symmetrically and a lone card stays upright', () => {
@@ -248,7 +273,7 @@ test('the wordmark and the mage work independently from the project catalogue', 
   }
 });
 
-test('the mage has registered, transparent poses and the postcard keeps its saved IDs', () => {
+test('the mage has registered transparent poses and the share preview is ready', () => {
   const poses = new Map([
     ['hello', 1080], ['blink', 1080], ['wish', 1080], ['reader', 768],
     ['drowse', 480], ['letter', 768], ['thanks', 480], ['listen', 512]
@@ -270,10 +295,6 @@ test('the mage has registered, transparent poses and the postcard keeps its save
     assert.ok(data[20] & 0x10, file);
     assert.equal(data.readUIntLE(24, 3) + 1, size, file);
     assert.equal(data.readUIntLE(27, 3) + 1, size, file);
-  }
-  const card = readFileSync('app/js/postcard.js', 'utf8');
-  for (const id of ['@mage', '@star', '@letter', '@wish', '@hello']) {
-    assert.ok(card.includes("['" + id + "',"), id);
   }
   const preview = readFileSync('app/img/favicon/og-image.png');
   assert.deepEqual([preview.readUInt32BE(16), preview.readUInt32BE(20)], [1200, 630]);

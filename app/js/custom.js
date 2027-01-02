@@ -1,6 +1,5 @@
-import { initJourney } from './journey.js?v=fan1';
-import { initGames } from './games.js?v=fan1';
-import { initPlay } from './play.js?v=hand1';
+import { initJourney } from './journey.js?v=atlas1';
+import { initPlay } from './play.js?v=atlas1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
 import { bringStarHome, effect, initMotion, scrollBehavior } from './motion.js?v=motion2';
 import { mountGallery } from './gallery-init.js?v=motion2';
@@ -11,7 +10,9 @@ const story = document.querySelector('#story');
 const extras = document.querySelector('#extras');
 const cards = [...document.querySelectorAll('.project-card')];
 const buttons = [...document.querySelectorAll('[data-filter]')];
-const navLinks = [...document.querySelectorAll('.nav-link')];
+const gamesLink = document.querySelector('[data-games-link]');
+const navLinks = [...document.querySelectorAll('.nav-link:not([data-games-link])')];
+const homeLinks = document.querySelectorAll('.site-header a:not([data-games-link]), .actions a, .skip-link, .back');
 const sections = navLinks.map(link => document.querySelector(link.hash));
 const next = document.querySelector('.next-project');
 const previous = document.querySelector('.prev-project');
@@ -63,10 +64,11 @@ function updateLinks() {
   }
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set('lang', lang());
-  for (const a of document.querySelectorAll('.site-header a, .actions a, .skip-link, .back')) {
+  for (const a of homeLinks) {
     url.hash = a.hash;
     a.href = url;
   }
+  gamesLink.search = '?lang=' + lang();
   updateMeta(current);
 }
 
@@ -240,6 +242,7 @@ function restore(initial = false) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   if (!card) journey.refresh(findProject(state.album));
+  if (!card && url.hash === '#atlas') play.openAtlas();
   updateHeader();
 }
 
@@ -259,8 +262,7 @@ async function copy(text, success) {
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 initLanguage();
-initGames();
-const journey = initJourney(cards, openProject);
+const journey = initJourney(cards, openProject, card => play.discover(card));
 const play = initPlay(cards, openProject);
 restore(true);
 initMotion();
@@ -269,7 +271,10 @@ window.addEventListener('popstate', () => restore());
 window.addEventListener('scroll', updateHeader, { passive: true });
 window.addEventListener('resize', updateHeader);
 
-for (const link of document.querySelectorAll('.site-header a, .actions a, .skip-link, .back')) {
+gamesLink.addEventListener('click', event => {
+  if (regularClick(event)) remember();
+});
+for (const link of homeLinks) {
   link.addEventListener('click', goHome);
 }
 for (const button of buttons) {

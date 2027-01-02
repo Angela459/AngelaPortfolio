@@ -3,7 +3,7 @@ import { effect, motionEnabled, toss } from './motion.js?v=motion2';
 import { pickProject, clamp } from './kinetics.js?v=tome1';
 import { initSpells } from './spells.js?v=motion2';
 import { makeMachine } from './machine.js?v=motion2';
-import { makePostcard } from './postcard.js?v=motion2';
+import { makeAtlas } from './atlas.js?v=atlas1';
 
 const albumKey = 'Snowelle.stickers.v1';
 const bookmarkKey = 'Snowelle.bookmarks.v1';
@@ -11,7 +11,7 @@ const $ = s => document.querySelector(s);
 const dialog = $('#play-room');
 const prize = $('.prize');
 const machine = $('.capsules');
-const studio = $('.studio');
+const atlas = $('.atlas');
 
 function unfold(node, origin) {
   if (!motionEnabled()) return;
@@ -136,10 +136,11 @@ export function initPlay(cards, openProject) {
     bindPeel(item, take);
     return item;
   });
+  const byId = new Map(items.map(item => [item.id, item]));
   function restore(key) {
     let ids;
     try { ids = JSON.parse(preference(key)); } catch { /* Ignore invalid browser data. */ }
-    return new Set(items.filter(item => Array.isArray(ids) && ids.includes(item.id)));
+    return new Set(Array.isArray(ids) ? ids.map(id => byId.get(id)).filter(Boolean) : []);
   }
   const seen = restore(albumKey);
   const marked = restore(bookmarkKey);
@@ -147,7 +148,8 @@ export function initPlay(cards, openProject) {
   const choose = choices => pickProject(choices, seen, last);
   const launcher = initSpells();
   const dispenser = makeMachine(machine, { choose, award: openTicket });
-  const post = makePostcard(studio, items, seen, card => {
+  const byCard = new Map(items.map(item => [item.card, item]));
+  const guide = makeAtlas(atlas, items, seen, card => {
     leave();
     openProject(card, false);
   });
@@ -171,20 +173,20 @@ export function initPlay(cards, openProject) {
   updateAlbum();
   document.addEventListener('languagechange', updateAlbum);
 
-  // A bookmark can be undone without losing the sticker earned for postcards.
+  // Removing a bookmark keeps the project lit in the atlas.
   function take(item, rect) {
     if (marked.has(item)) {
       marked.delete(item);
       $('.flying-seal')?.remove();
       updateAlbum();
-      $('.mail-receipt').textContent = item.title + t(' · Bookmark removed', ' · 已移除书签');
+      $('.bookmark-receipt').textContent = item.title + t(' · Bookmark removed', ' · 已移除书签');
     } else {
       marked.add(item);
       const fresh = collect(item);
       if (!fresh) updateAlbum();
       const label = fresh && seen.size === items.length
-        ? t('Aurora unlocked!', '极光已解锁！') : t('Bookmarked', '已贴上书签');
-      $('.mail-receipt').textContent = item.title + ' · ' + label;
+        ? t('Atlas complete!', '图鉴已集齐！') : t('Bookmarked', '已贴上书签');
+      $('.bookmark-receipt').textContent = item.title + ' · ' + label;
       const seal = item.thumb.querySelector('.hand-seal');
       const rack = item.thumb.closest('.hand');
       const { left, right } = item.thumb.getBoundingClientRect();
@@ -210,7 +212,7 @@ export function initPlay(cards, openProject) {
   function show(view, focus) {
     launcher.reset();
     if (view !== machine) dispenser.stop();
-    for (const section of [machine, prize, studio]) section.hidden = section !== view;
+    for (const section of [machine, prize, atlas]) section.hidden = section !== view;
     dialog.dataset.view = view.className;
     dialog.setAttribute('aria-labelledby', view.getAttribute('aria-labelledby'));
     if (!dialog.open) dialog.showModal();
@@ -229,8 +231,8 @@ export function initPlay(cards, openProject) {
     $('#prize-title').textContent = item.title;
     $('.prize-hook').textContent = item.card.querySelector('.teaser')?.textContent || item.card.querySelector('.kind [data-zh]')?.textContent || item.title;
     $('.ticket-earned').textContent = fresh && seen.size === items.length
-      ? t('Aurora unlocked!', '解锁极光！')
-      : (fresh ? t('New sticker!', '新贴纸！') : t('Collected', '已收集')) + ' ' + seen.size + '/' + items.length;
+      ? t('Atlas complete!', '图鉴已集齐！')
+      : (fresh ? t('Atlas updated!', '图鉴点亮！') : t('In the atlas', '已点亮')) + ' ' + seen.size + '/' + items.length;
     $('.visit').href = item.card.href;
     $('.try-again span').textContent = t('Spin again', '再扭一个');
     show(prize, '.visit');
@@ -245,16 +247,18 @@ export function initPlay(cards, openProject) {
     unfold(machine);
   }
 
-  function openStudio(item) {
-    show(studio, '.postcard');
-    post.open(item);
-    unfold(studio);
+  function openAtlas(item) {
+    show(atlas, '#atlas-title');
+    guide.open(item || last);
+    unfold(atlas);
   }
 
   function leave() {
     dispenser.stop();
     launcher.reset();
-    post.close();
+    if (dialog.open && !atlas.hidden && location.hash === '#atlas') {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
     if (dialog.open) dialog.close();
   }
 
@@ -268,10 +272,10 @@ export function initPlay(cards, openProject) {
       openMachine();
     });
   }
-  document.querySelectorAll('[data-post]').forEach(btn => {
-    btn.addEventListener('click', () => openStudio(btn.classList.contains('my-stamp') ? active : undefined));
+  document.querySelectorAll('[data-atlas]').forEach(btn => {
+    btn.addEventListener('click', () => openAtlas(btn.classList.contains('my-stamp') ? active : undefined));
   });
-  $('.post-prize').addEventListener('click', () => openStudio(ticket));
+  $('.atlas-prize').addEventListener('click', () => openAtlas(ticket));
   $('.visit').addEventListener('click', event => {
     if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -285,9 +289,14 @@ export function initPlay(cards, openProject) {
   dialog.addEventListener('click', event => { if (event.target === dialog) leave(); });
 
   return {
+    openAtlas,
+    discover(card) {
+      const item = byCard.get(card);
+      if (item) collect(item);
+    },
     changePage(card, origin) {
       leave();
-      active = items.find(item => item.card === card);
+      active = byCard.get(card);
       if (!active) return;
       const stamp = $('.my-stamp img');
       stamp.src = active.stamp;

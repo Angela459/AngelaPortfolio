@@ -1,145 +1,83 @@
-import { effect, motionEnabled } from './motion.js?v=motion2';
+import { initLanguage, lang, t } from './i18n.js?v=pop1';
 
-// The cartridges in the page are the catalogue. Read their translated labels
-// after each language change, keeping the selected cover and its position.
-export function initGames() {
-  const section = document.querySelector('#games');
-  const link = document.querySelector('.nav-link[href="#games"]');
-  const shelf = section.querySelector('.game-carts');
-  const carts = [...shelf.querySelectorAll('.cartridge')];
-  const desk = section.querySelector('.game-desk');
-  const display = desk.querySelector('.lcd .tape-art');
-  const port = desk.querySelector('.inserted-tape');
-  const pad = desk.querySelector('.handheld');
-  const note = desk.querySelector('.game-info');
-  const counter = section.querySelector('.tape-counter');
-  const total = carts.length;
-  let index = 0;
-  const effects = new Set();
-  const digits = value => String(value).padStart(2, '0');
+const index = document.querySelector('.genre-index');
+const summary = document.querySelector('.library-totals');
+const share = document.querySelector('#share');
+const homeLinks = document.querySelectorAll('a[href^="./#"]');
+let games = 0;
+let notice;
 
-  function describe() {
-    const item = carts[index];
-    if (!item) return;
-    note.querySelector('h3').textContent = item.querySelector('.tape-name').textContent;
-    note.querySelector('.game-genre').textContent = item.querySelector('.tape-genre')?.textContent || '';
-    note.querySelector('p').textContent = item.querySelector('.tape-note')?.textContent || '';
-    counter.textContent = digits(index + 1) + ' / ' + digits(total);
-  }
+// All titles stay in the document for browser search, printing and direct links.
+const genres = [...document.querySelectorAll('.genre')].map(section => {
+  const title = section.querySelector('h2 span');
+  const count = section.querySelectorAll('li').length;
+  games += count;
+  const amount = document.createElement('small');
+  amount.textContent = count;
+  title.after(amount);
+  const link = document.createElement('a');
+  link.href = '#' + section.id;
+  link.append(title.cloneNode(true));
+  index.append(link);
+  return { section, link };
+});
 
-  function move(node, frames, duration, delay = 0, easing = 'ease-out') {
-    const playing = effect(node, frames, { duration, delay, easing, fill: 'backwards' });
-    if (!playing) return;
-    effects.add(playing);
-    playing.onfinish = playing.oncancel = () => {
-      effects.delete(playing);
-      if (node.classList.contains('tape-flight')) node.remove();
-    };
-  }
+function updateLanguage() {
+  document.title = t('Games I’ve played | Snowelle', '我玩过的游戏｜Snowelle');
+  document.querySelector('meta[name="description"]').content =
+    t('Snowelle’s game list, grouped by genre.', 'Snowelle 玩过的游戏，按游戏类型整理。');
+  summary.textContent = t(games + ' games · ' + genres.length + ' genres', games + ' 款游戏 · ' + genres.length + ' 个类型');
+  for (const link of homeLinks) link.search = '?lang=' + lang();
+}
 
-  function stop() {
-    for (const playing of effects) playing.cancel();
-    effects.clear();
-    section.querySelector('.tape-flight')?.remove();
-  }
+const header = document.querySelector('.site-header');
+let current;
+function markGenre() {
+  const line = header.offsetHeight + 55;
+  const end = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
+  const active = end ? genres.at(-1) : genres.findLast(g => g.section.getBoundingClientRect().top <= line) || genres[0];
+  if (current === active) return;
+  current?.link.removeAttribute('aria-current');
+  current = active;
+  current?.link.setAttribute('aria-current', 'location');
+}
 
-  function insert(item) {
-    const from = item.getBoundingClientRect(), to = port.getBoundingClientRect();
-    const base = section.getBoundingClientRect();
-    const x = to.left - base.left + to.width / 2;
-    const y = to.top - base.top;
-    const dx = from.left + from.width / 2 - base.left - x;
-    const dy = from.top + from.height / 2 - base.top - y;
-    const unit = Math.min(165, from.width);
-    const flying = item.cloneNode(true);
-    flying.classList.add('tape-flight');
-    flying.inert = true;
-    flying.removeAttribute('aria-pressed');
-    flying.setAttribute('aria-hidden', 'true');
-    flying.style.width = unit + 'px';
-    flying.style.left = x + 'px';
-    flying.style.top = y + 'px';
-    section.append(flying);
-    const pose = (x, y, tilt, size) =>
-      'translate(' + x + 'px,' + y + 'px) rotate(' + tilt + 'deg) scale(' + size + ')';
-    // Drop the lower edge through the slot. The real cartridge remains
-    // available on the shelf for a second selection throughout the move.
-    const size = to.width / unit;
-    move(flying, [
-      { transform: pose(dx, dy, 0, from.width / unit), clipPath: 'inset(0)' },
-      { transform: pose(dx * .62, Math.min(0, dy * .16) - unit * .2, -27, 1.16), offset: .35 },
-      { transform: pose(0, -unit * .38, 4, size), clipPath: 'inset(0)', offset: .68 },
-      { transform: pose(0, unit * .43, 0, size), clipPath: 'inset(0 0 100% 0)' }
-    ], 508, 0, 'cubic-bezier(.26,.05,.25,1)');
-    move(pad, [
-      { translate: '0 0', rotate: '0deg' }, { translate: '0 9px', rotate: '1.9deg', offset: .28 },
-      { translate: '0 -6px', rotate: '-1deg', offset: .63 }, { translate: '0 0', rotate: '0deg' }
-    ], 375, 334);
-    move(port, [{ translate: '0 110%' }, { translate: '0 -9%', offset: .69 }, { translate: '0 0' }], 250, 365);
-    move(display, [
-      { clipPath: 'inset(48% 50%)', filter: 'brightness(1.4)' },
-      { clipPath: 'inset(48% 0)', offset: .24 },
-      { clipPath: 'inset(0)', filter: 'brightness(1)' }
-    ], 250, 360, 'steps(8, end)');
-    move(note, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], 210, 340);
-    move(desk.querySelector('.pad-sparks'), [
-      { scale: 0, rotate: '14deg' }, { scale: 1.46, rotate: '-10deg', offset: .62 }, { scale: 1, rotate: '0deg' }
-    ], 395, 365);
-  }
+document.addEventListener('languagechange', () => {
+  const offset = current?.section.getBoundingClientRect().top;
+  updateLanguage();
+  if (offset < header.offsetHeight + 55) window.scrollBy(0, current.section.getBoundingClientRect().top - offset);
+  markGenre();
+});
+initLanguage();
+window.addEventListener('scroll', markGenre, { passive: true });
+window.addEventListener('resize', markGenre);
 
-  function show(next, animate = true) {
-    stop();
-    carts[index].setAttribute('aria-pressed', 'false');
-    index = (next + total) % total;
-    const chosen = carts[index];
-    chosen.setAttribute('aria-pressed', 'true');
-    for (const el of [display, port]) el.dataset.tape = chosen.dataset.tape;
-    describe();
-    if (animate && motionEnabled() && chosen.animate && chosen.offsetWidth) insert(chosen);
-  }
+// Jump within this one list without making visitors step back through every genre.
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    history.replaceState(history.state, '', link.hash);
+    const heading = target.querySelector('h1,h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+}
 
-  if (!total) {
-    section.hidden = true;
-    link.hidden = true;
+share.addEventListener('click', async () => {
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang());
+  try {
+    await navigator.clipboard.writeText(url.href);
+  } catch {
+    window.prompt(t('Copy this link', '复制下面的链接'), url.href);
     return;
   }
-  // Don't compete with the portfolio covers on a cold visit. A direct link
-  // loads the sheet via :target, even before this module starts.
-  if (window.IntersectionObserver) {
-    const nearby = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      section.classList.add('nearby');
-      nearby.disconnect();
-    }, { rootMargin: '900px 0px' });
-    nearby.observe(section);
-  } else {
-    section.classList.add('nearby');
-  }
-  for (const [i, cart] of carts.entries()) {
-    cart.setAttribute('aria-pressed', 'false');
-    cart.addEventListener('click', () => show(i));
-  }
-  for (const key of pad.querySelectorAll('button')) {
-    key.disabled = total < 2;
-    key.addEventListener('click', () => {
-      const step = key.dataset.skip ? Number(key.dataset.skip) : 1 + Math.floor(Math.random() * (total - 1));
-      show(index + step);
-    });
-  }
-  shelf.addEventListener('keydown', event => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    const i = carts.indexOf(event.target.closest('.cartridge'));
-    if (i < 0) return;
-    const columns = getComputedStyle(shelf).gridTemplateColumns.split(' ').length;
-    const keys = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - columns, ArrowDown: i + columns,
-      Home: 0, End: total - 1 };
-    if (!Object.hasOwn(keys, event.key)) return;
-    event.preventDefault();
-    show(keys[event.key]);
-    carts[index].focus();
-  });
-  document.addEventListener('languagechange', describe);
-  document.addEventListener('motionchange', stop);
-  window.addEventListener('resize', stop);
-  show(0, false);
-}
+  const label = share.querySelector('span');
+  label.textContent = t('Link copied!', '链接已复制！');
+  clearTimeout(notice);
+  notice = setTimeout(() => label.textContent = t('Copy link', '复制链接'), 1800);
+});

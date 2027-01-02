@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Games I’ve played | Snowelle</title>
+  <meta name="description" content="Snowelle’s game list, grouped by genre.">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="author" content="Snowelle">
+  <link rel="canonical" href="https://snowelleportfolio.github.io/games.html">
+  <link rel="icon" href="app/img/favicon/color-1/icon.svg?v=tome1" type="image/svg+xml">
+  <link rel="preload" href="app/fonts/snowelle/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app/css/main.css?v=fan1">
+  <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
+  <link rel="stylesheet" href="app/css/games.css?v=list1">
+  <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
+  <script type="module" src="app/js/games.js?v=list1"></script>
+</head>
+<body class="in-project">
+  <a class="skip-link" href="#list" data-zh="跳到游戏清单">Skip to the list</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main" data-zh-aria-label="主导航">
+      <a class="logo" translate="no" href="./#home">
+        <svg viewBox="-25 -25 50 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round">
+          <path id="arm" d="M0 0V-21M-6 -17L0 -12L6 -17"/>
+          <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+        </svg>Snowelle
+      </a>
+      <a class="nav-link" href="./#works" data-zh="作品">Work</a>
+      <a class="nav-link" href="./#about" data-zh="关于我">About</a>
+      <a class="nav-link" href="#detail" aria-current="page" aria-label="Games I’ve played" data-zh-aria-label="我玩过的游戏"><span data-zh="玩过的游戏">Games</span></a>
+      <button type="button" id="language-switch" lang="zh-CN" aria-label="切换到中文">中文</button>
+    </nav>
+  </header>
+
+  <main id="detail" class="lime">
+    <div class="wrap">
+      <div class="project-menu">
+        <a class="back" href="./#home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4 21 12 13 20"/></svg><span data-zh="返回首页">Back to home</span></a>
+        <button type="button" id="share" aria-live="polite"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15 15 9M14 6 15 5A4 4 0 0 1 21 11L17 15Q15 17 13 16M10 18 9 19A4 4 0 0 1 3 13L7 9Q9 7 11 8"/></svg><span data-zh="复制链接">Copy link</span></button>
+      </div>
+      <div class="library">
+        <div class="contents">
+          <h1 data-zh="我玩过的游戏">Games I’ve played</h1>
+          <p class="library-totals"></p>
+          <nav class="genre-index" aria-label="Game genres" data-zh-aria-label="游戏类型目录"></nav>
+        </div>
+        <div id="list">
+          <section class="genre" id="cards" aria-labelledby="cards-title">
+            <h2 id="cards-title" tabindex="-1"><span data-zh="卡牌与构筑">Deckbuilders</span></h2>
+            <ul>
+              <li data-zh="杀戮尖塔">Slay the Spire</li>
+              <li data-zh="杀戮尖塔 2">Slay the Spire 2</li>
+              <li data-zh="怪物火车 2">Monster Train 2</li>
+              <li data-zh="邪恶冥刻">Inscryption</li>
+              <li data-zh="超时空方舟">Chrono Ark</li>
+              <li data-zh="月圆之夜">Night of the Full Moon</li>
+              <li data-zh="吸血鬼爬行者：屠戮地牢的吸血鬼幸存者">Vampire Crawlers: The Turbo Wildcard from Vampire Survivors</li>
+              <li lang="zh-CN">魔堡：最后的仪式（测试版）</li>
+              <li lang="zh-CN">命运岛</li>
+              <li data-zh="恶魔召唤（试玩版）">Evocation (Demo)</li>
+            </ul>
+          </section>
+          <section class="genre" id="action" aria-labelledby="action-title">
+            <h2 id="action-title" tabindex="-1"><span data-zh="动作冒险">Action &amp; adventure</span></h2>
+            <ul>
+              <li data-zh="黑神话：悟空">Black Myth: Wukong</li>
+              <li data-zh="只狼：影逝二度">Sekiro: Shadows Die Twice</li>
+              <li data-zh="鬼泣 5">Devil May Cry 5</li>
+              <li data-zh="影之刃零">Phantom Blade Zero</li>
+              <li data-zh="怪物猎人：世界">Monster Hunter: World</li>
+              <li data-zh="怪物猎人：崛起">Monster Hunter Rise</li>
+              <li data-zh="武士 零">Katana ZERO</li>
+              <li data-zh="茶杯头">Cuphead</li>
+              <li data-zh="毁灭战士：永恒">DOOM Eternal</li>
+              <li data-zh="恶魔猎手：暗影世界">Demon Hunter: Shadow World</li>
+            </ul>
+          </section>
+          <section class="genre" id="roleplay" aria-labelledby="roleplay-title">
+            <h2 id="roleplay-title" tabindex="-1"><span data-zh="角色扮演">Role-playing</span></h2>
+            <ul>
+              <li data-zh="博德之门 3">Baldur’s Gate 3</li>
+              <li data-zh="极乐迪斯科">Disco Elysium</li>
+              <li data-zh="逸剑风云决">Wandering Sword</li>
+              <li data-zh="神之天平">ASTLIBRA Revision</li>
+              <li data-zh="宝可梦 紫">Pokémon Violet</li>
+              <li>OMORI</li>
+              <li>West of Loathing</li>
+              <li>Vampire’s Fall 2 RPG</li>
+            </ul>
+          </section>
+          <section class="genre" id="roguelike" aria-labelledby="roguelike-title">
+            <h2 id="roguelike-title" tabindex="-1"><span data-zh="Roguelike">Roguelikes</span></h2>
+            <ul>
+              <li data-zh="哈迪斯">Hades</li>
+              <li data-zh="以撒的结合：重生">The Binding of Isaac: Rebirth</li>
+              <li data-zh="苍翼：混沌效应">BlazBlue Entropy Effect</li>
+              <li data-zh="球比伦战记">BALL x PIT</li>
+              <li data-zh="土豆兄弟">Brotato</li>
+              <li lang="zh-CN">追迹迷城</li>
+              <li lang="zh-CN">女娲捏人 2：AI</li>
+              <li lang="zh-CN">另一个幸存者</li>
+              <li lang="zh-CN">传说之旅</li>
+              <li lang="zh-CN">疾风骑士</li>
+              <li data-zh="幸存者传奇">Legend of Survivors</li>
+            </ul>
+          </section>
+          <section class="genre" id="platform" aria-labelledby="platform-title">
+            <h2 id="platform-title" tabindex="-1"><span data-zh="平台跳跃与探索">Platformers</span></h2>
+            <ul>
+              <li data-zh="空洞骑士">Hollow Knight</li>
+              <li data-zh="空洞骑士：丝之歌">Hollow Knight: Silksong</li>
+              <li data-zh="奥日与黑暗森林">Ori and the Blind Forest</li>
+              <li data-zh="奥日与萤火意志">Ori and the Will of the Wisps</li>
+              <li data-zh="动物井">ANIMAL WELL</li>
+              <li data-zh="勇敢的哈克">HAAK</li>
+              <li data-zh="信使">The Messenger</li>
+              <li data-zh="雨世界">Rain World</li>
+              <li data-zh="超级马里奥：奥德赛">Super Mario Odyssey</li>
+              <li data-zh="脑航员 2">Psychonauts 2</li>
+              <li data-zh="镜之边缘">Mirror’s Edge</li>
+              <li>Sheepy: A Short Adventure</li>
+            </ul>
+          </section>
+          <section class="genre" id="worlds" aria-labelledby="worlds-title">
+            <h2 id="worlds-title" tabindex="-1"><span data-zh="探索与生存">Exploration</span></h2>
+            <ul>
+              <li data-zh="塞尔达传说：旷野之息">The Legend of Zelda: Breath of the Wild</li>
+              <li data-zh="塞尔达传说：王国之泪">The Legend of Zelda: Tears of the Kingdom</li>
+              <li data-zh="星际拓荒">Outer Wilds</li>
+              <li data-zh="深海迷航">Subnautica</li>
+              <li>SEASON: A letter to the future</li>
+              <li data-zh="方舟：适者生存">ARK: Survival of the Fittest</li>
+            </ul>
+          </section>
+          <section class="genre" id="puzzles" aria-labelledby="puzzles-title">
+            <h2 id="puzzles-title" tabindex="-1"><span data-zh="解谜与逻辑">Puzzles</span></h2>
+            <ul>
+              <li data-zh="传送门">Portal</li>
+              <li data-zh="传送门 2">Portal 2</li>
+              <li data-zh="超阈限空间">Superliminal</li>
+              <li data-zh="取景器">Viewfinder</li>
+              <li data-zh="时空幻境：周年纪念版">Braid, Anniversary Edition</li>
+              <li data-zh="沉星之序">Order of the Sinking Star</li>
+              <li data-zh="巴别塔圣歌">Chants of Sennaar</li>
+              <li data-zh="密室逃脱模拟器">Escape Simulator</li>
+              <li data-zh="奇愈地下城">Cureocity</li>
+              <li data-zh="买个可乐饼吧！">Buy a Croquette!</li>
+              <li lang="zh-CN">密室逃脱 8 红色豪宅</li>
+              <li>Please, Touch The Artwork 2</li>
+              <li>The Mr. Rabbit Magic Show</li>
+              <li>The Artisan of Glimmith</li>
+              <li>Travellin Cats in Paris</li>
+              <li>Picross Luna – A Forgotten Tale</li>
+              <li lang="zh-CN">2048清</li>
+            </ul>
+          </section>
+          <section class="genre" id="mystery" aria-labelledby="mystery-title">
+            <h2 id="mystery-title" tabindex="-1"><span data-zh="悬疑推理">Mysteries</span></h2>
+            <ul>
+              <li data-zh="幽灵诡计">Ghost Trick: Phantom Detective</li>
+              <li data-zh="逆转裁判 123 成步堂精选集">Phoenix Wright: Ace Attorney Trilogy</li>
+              <li data-zh="大逆转裁判 2：成步堂龙之介的觉悟">The Great Ace Attorney 2: Resolve</li>
+              <li data-zh="奥伯拉丁的回归">Return of the Obra Dinn</li>
+              <li data-zh="金偶像谜案">The Case of the Golden Idol</li>
+              <li data-zh="探案法：侦探大赛">Methods: The Detective Competition</li>
+              <li data-zh="魔法少女的魔女审判">Magical Girl Witch Trials</li>
+              <li data-zh="海默2000">Hymer 2000</li>
+              <li>IMMORTALITY</li>
+              <li data-zh="隐迹渐现">Pentiment</li>
+              <li lang="zh-CN">黑石</li>
+            </ul>
+          </section>
+          <section class="genre" id="stories" aria-labelledby="stories-title">
+            <h2 id="stories-title" tabindex="-1"><span data-zh="互动叙事">Interactive stories</span></h2>
+            <ul>
+              <li data-zh="十三机兵防卫圈">13 Sentinels: Aegis Rim</li>
+              <li data-zh="艾迪芬奇的记忆">What Remains of Edith Finch</li>
+              <li data-zh="VA-11 Hall-A：赛博朋克酒保行动">VA-11 Hall-A: Cyberpunk Bartender Action</li>
+              <li data-zh="Outcore：桌面冒险">Outcore: Desktop Adventure</li>
+              <li data-zh="人狼村之谜">Raging Loop</li>
+              <li lang="zh-CN">圣歌德嘉的晚钟</li>
+              <li lang="zh-CN">异次元通讯：次元复苏</li>
+              <li>Z.A.T.O. // I Love the World and Everything In It</li>
+            </ul>
+          </section>
+          <section class="genre" id="horror" aria-labelledby="horror-title">
+            <h2 id="horror-title" tabindex="-1"><span data-zh="恐怖惊悚">Horror</span></h2>
+            <ul>
+              <li data-zh="小小梦魇（含强化版）">Little Nightmares (incl. Enhanced Edition)</li>
+              <li data-zh="小小梦魇 2">Little Nightmares II</li>
+              <li data-zh="烟火">Firework</li>
+              <li>Slay the Princess — The Pristine Cut</li>
+              <li data-zh="达贡">Dagon</li>
+              <li>Wretched Depths</li>
+              <li>Raccoon on a boat</li>
+            </ul>
+          </section>
+          <section class="genre" id="tactics" aria-labelledby="tactics-title">
+            <h2 id="tactics-title" tabindex="-1"><span data-zh="策略与潜行">Strategy &amp; stealth</span></h2>
+            <ul>
+              <li data-zh="影子战术：将军之刃">Shadow Tactics: Blades of the Shogun</li>
+              <li data-zh="影子诡局：被诅咒的海盗">Shadow Gambit: The Cursed Crew</li>
+              <li data-zh="赏金奇兵 III">Desperados III</li>
+              <li data-zh="耻辱 2">Dishonored 2</li>
+              <li data-zh="皮克敏 4（体验版）">Pikmin 4 (Demo)</li>
+              <li data-zh="展翅翱翔">WINGSPAN</li>
+              <li data-zh="世界游戏大全 51：便携版">Clubhouse Games: 51 Worldwide Classics (Guest Pass)</li>
+              <li data-zh="桌游模拟器">Tabletop Simulator</li>
+            </ul>
+          </section>
+          <section class="genre" id="together" aria-labelledby="together-title">
+            <h2 id="together-title" tabindex="-1"><span data-zh="合作与派对">Co-op &amp; party</span></h2>
+            <ul>
+              <li data-zh="双人成行">It Takes Two</li>
+              <li data-zh="双影奇境">Split Fiction</li>
+              <li data-zh="胡闹厨房 2">Overcooked! 2</li>
+              <li data-zh="速速上菜！">PlateUp!</li>
+              <li data-zh="胡闹搬家 2">Moving Out 2</li>
+              <li data-zh="胡闹装修 终极版">Tools Up! Ultimate Edition</li>
+              <li data-zh="知只大冒险">Biped</li>
+              <li>Chained Together</li>
+              <li data-zh="锈湖：内在昔日">The Past Within</li>
+              <li data-zh="三位一体 2">Trine 2</li>
+              <li data-zh="三位一体 4：梦魇王子">Trine 4: The Nightmare Prince</li>
+              <li data-zh="三位一体 5：发条阴谋">Trine 5: A Clockwork Conspiracy</li>
+              <li data-zh="糖豆人：终极淘汰赛">Fall Guys</li>
+            </ul>
+          </section>
+          <section class="genre" id="simulation" aria-labelledby="simulation-title">
+            <h2 id="simulation-title" tabindex="-1"><span data-zh="模拟经营">Simulation</span></h2>
+            <ul>
+              <li data-zh="星露谷物语">Stardew Valley</li>
+              <li data-zh="集合啦！动物森友会">Animal Crossing: New Horizons</li>
+              <li data-zh="星布谷地">Petit Planet</li>
+              <li data-zh="地渊珠宝匠">Abyssal Lapidary</li>
+              <li data-zh="异形工厂">shapez</li>
+              <li data-zh="孢子（含惊悚与可爱组件包、银河大冒险）">Spore (incl. Creepy &amp; Cute Parts Pack and Galactic Adventures)</li>
+              <li data-zh="龟龟潜海记">Shelldiver</li>
+              <li data-zh="冲就完事模拟器 2">PowerWash Simulator 2</li>
+              <li data-zh="犯罪现场清洁员">Crime Scene Cleaner</li>
+              <li data-zh="山羊模拟器 3">Goat Simulator 3</li>
+              <li>FPV Kamikaze Drone</li>
+              <li data-zh="附带导航！一做就上手 第一次的游戏程式设计（体验版）">Game Builder Garage (Demo)</li>
+              <li>TAP! DIG! MY MUSEUM!</li>
+            </ul>
+          </section>
+          <section class="genre" id="casual" aria-labelledby="casual-title">
+            <h2 id="casual-title" tabindex="-1"><span data-zh="休闲与养成">Casual &amp; idle</span></h2>
+            <ul>
+              <li data-zh="捣蛋鹅">Untitled Goose Game</li>
+              <li>Kind Words</li>
+              <li>Bongo Cat</li>
+              <li data-zh="虚拟桌宠模拟器">VPet-Simulator</li>
+              <li lang="zh-CN">我的小鲨鱼</li>
+              <li data-zh="早安我的少年">MakeS</li>
+              <li lang="zh-CN">钓鱼时光</li>
+              <li data-zh="钓鱼天堂">Fishing Paradiso</li>
+              <li lang="zh-CN">钓鱼佬净化海洋</li>
+              <li lang="zh-CN">听说这里有怪兽</li>
+              <li data-zh="从细胞到奇点：进化永无止境">Cell to Singularity: Evolution Never Ends</li>
+            </ul>
+          </section>
+          <section class="genre" id="rhythm" aria-labelledby="rhythm-title">
+            <h2 id="rhythm-title" tabindex="-1"><span data-zh="音乐与运动">Rhythm &amp; sports</span></h2>
+            <ul>
+              <li data-zh="节奏医生">Rhythm Doctor</li>
+              <li>Hi-Fi RUSH</li>
+              <li>Sayonara Wild Hearts</li>
+              <li>NBA 2K25</li>
+              <li data-zh="健身环大冒险">Ring Fit Adventure</li>
+            </ul>
+          </section>
+          <section class="genre" id="vr" aria-labelledby="vr-title">
+            <h2 id="vr-title" tabindex="-1"><span data-zh="虚拟现实">Virtual reality</span></h2>
+            <ul>
+              <li data-zh="半衰期：爱莉克斯">Half-Life: Alyx</li>
+              <li data-zh="节奏光剑">Beat Saber</li>
+              <li data-zh="剑与魔法">Blade &amp; Sorcery</li>
+              <li>The Lab</li>
+              <li>Deisim</li>
+              <li>Subside</li>
+              <li>The Utility Room</li>
+              <li>Virtual Virtual Reality</li>
+              <li>VRChat</li>
+            </ul>
+          </section>
+          <a class="back-to-index" href="#detail" data-zh="回到目录 ↑">Back to index ↑</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

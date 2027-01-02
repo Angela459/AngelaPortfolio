@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Keep bookmarks to the former home section working.
+    if (location.hash === '#games') {
+      const target = new URL('games.html', location.href);
+      const language = new URL(location.href).searchParams.get('lang');
+      if (language) target.searchParams.set('lang', language);
+      location.replace(target);
+    }
+  </script>
   <title>Snowelle | Gamer &amp; Developer</title>
   <meta name="description" content="Explore Snowelle’s games, VR experiences and mobile apps through screenshots, design boards and video demos.">
   <meta name="theme-color" content="#ffb114">
@@ -29,25 +38,23 @@
   <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="app/css/main.css?v=fan1">
   <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
-  <link rel="stylesheet" href="app/css/play.css?v=hand1">
-  <link rel="stylesheet" href="app/css/journey.css?v=fan2">
+  <link rel="stylesheet" href="app/css/play.css?v=atlas1">
+  <link rel="stylesheet" href="app/css/journey.css?v=atlas1">
   <link rel="stylesheet" href="app/css/cast.css?v=fan1">
-  <link rel="stylesheet" href="app/css/games.css?v=fan2">
-  <link rel="modulepreload" href="app/js/games.js?v=fan1">
   <link rel="modulepreload" href="app/js/spells.js?v=motion2">
-  <link rel="modulepreload" href="app/js/hand.js?v=fan1">
+  <link rel="modulepreload" href="app/js/hand.js?v=atlas1">
   <link rel="modulepreload" href="app/js/scenes.js?v=cast1">
   <link rel="modulepreload" href="app/js/cast.js?v=fan1">
-  <link rel="modulepreload" href="app/js/flight.js?v=fan1">
-  <link rel="modulepreload" href="app/js/journey.js?v=fan1">
+  <link rel="modulepreload" href="app/js/flight.js?v=atlas1">
+  <link rel="modulepreload" href="app/js/journey.js?v=atlas1">
   <link rel="modulepreload" href="app/js/kinetics.js?v=tome1">
   <link rel="modulepreload" href="app/js/machine.js?v=motion2">
-  <link rel="modulepreload" href="app/js/postcard.js?v=motion2">
-  <link rel="modulepreload" href="app/js/play.js?v=hand1">
+  <link rel="modulepreload" href="app/js/atlas.js?v=atlas1">
+  <link rel="modulepreload" href="app/js/play.js?v=atlas1">
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
   <link rel="modulepreload" href="app/js/gallery-init.js?v=motion2">
   <link rel="modulepreload" href="app/js/motion.js?v=motion2">
-  <script type="module" src="app/js/custom.js?v=fan1"></script>
+  <script type="module" src="app/js/custom.js?v=atlas1"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -174,11 +181,6 @@
       <path d="M7 4h13q3 0 3 3v11M4 18l5-5 5 5 3-3 3 3"/>
       <circle cx="15" cy="11.5" r="1" fill="currentColor" stroke="none"/>
     </symbol>
-    <symbol id="i-wand" viewBox="0 0 32 32">
-      <path d="M5 27 21 11" stroke-width="7"/><path d="M5 27 21 11" stroke="#d4baff" stroke-width="2.7"/>
-      <path d="M18 3 22 6 27 5 26 10 29 14 24 15 21 20 18 15 13 14 16 9Z" fill="#ffe05a"/>
-      <path d="M6 4V10M3 7H9M25 23V29M22 26H28"/>
-    </symbol>
     <g id="sd-gem" stroke="#2f2444" stroke-width="4" stroke-linejoin="round">
       <path d="M32 3Q37 23 59 32Q38 40 32 61Q26 39 5 32Q26 24 32 3Z" fill="#ffc648"/>
       <path d="M32 13 45 32 32 51 19 32Z" fill="#b785ff" stroke-width="2.6"/>
@@ -218,21 +220,12 @@
       <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4.5"/></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 4Q15 3 13 3H6Q3 3 3 6V13Q3 15 4 15"/></symbol>
       <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15 15 9M14 6 15 5A4 4 0 0 1 21 11L17 15Q15 17 13 16M10 18 9 19A4 4 0 0 1 3 13L7 9Q9 7 11 8"/></symbol>
-      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.05m8 0h.05M12 12h.05M8 16h.05m8 0h.05" stroke-width="3.1"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M4 14V20H10M14 20H20V14"/></symbol>
       <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15 21 21M7 10H13M10 7V13"/></symbol>
       <symbol id="i-zoomout" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15 21 21M7 10H13"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12 10 18 20 6"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8A5.5 5.5 0 0 1 12 5A5.5 5.5 0 0 1 22 8C22 14 15 18 12 21Z" stroke="none" fill="currentColor"/></symbol>
-      <symbol id="i-letter" viewBox="0 0 32 30">
-        <g transform="rotate(-10 16 15)">
-          <rect x="2" y="5" width="28" height="21" rx="3.5" fill="#fff7dc" stroke-width="2.3"/>
-          <path d="M4 23 13 15M28 23 19 15M3 8 14 17Q16 19 18 17L29 8" stroke-width="2.1"/>
-          <path d="M16 22C8 18 11 12 16 15C21 11 25 18 16 22Z" fill="#fe6c68" stroke-width="1.6"/>
-        </g>
-      </symbol>
       <symbol id="i-ball" viewBox="0 0 32 32">
         <g transform="rotate(-32 16 16)">
           <circle cx="16" cy="16" r="13" fill="#fff8e9" stroke-width="2.4"/>
@@ -242,10 +235,6 @@
         </g>
       </symbol>
       <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 9A8.5 8.5 0 1 1 5 17M4 3V10H11"/></symbol>
-      <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3V15M6 10L12 16 18 10M3 16V21H21V16"/></symbol>
-      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12H20"/></symbol>
-      <symbol id="i-bin" viewBox="0 0 24 24"><path d="M3 6H21M6 6 7.5 21H16.5L18 6M9 5V3H15V5M12 10V17"/></symbol>
-      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7A5 5 0 0 1 17 7V10M12 14V16"/><rect x="4" y="10" width="16" height="11" rx="2"/></symbol>
     </defs>
   </svg>
 
@@ -257,7 +246,7 @@
       </a>
       <a class="nav-link" href="#works" data-zh="作品">Work</a>
       <a class="nav-link" href="#about" data-zh="关于我">About</a>
-      <a class="nav-link" href="#games" aria-label="Games I’ve played" data-zh-aria-label="我玩过的游戏"><span data-zh="玩过的游戏">Games</span></a>
+      <a class="nav-link" href="games.html" data-games-link aria-label="Games I’ve played" data-zh-aria-label="我玩过的游戏"><span data-zh="玩过的游戏">Games</span></a>
       <button type="button" id="language-switch" lang="zh-CN" aria-label="切换到中文">中文</button>
     </nav>
   </header>
@@ -368,7 +357,7 @@
           <div class="actions">
             <a class="button" href="#works"><span data-zh="看作品">My work</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
             <button type="button" class="show-capsules" data-spin><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg><span data-zh="扭蛋机">Spin</span></button>
-            <button type="button" class="show-mail" data-post><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="明信片">Postcard</span><small class="post-count" data-count></small></button>
+            <button type="button" class="show-atlas" data-atlas><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="游戏图鉴">Game Atlas</span><small class="atlas-count" data-count></small></button>
           </div>
         </div>
       </div>
@@ -952,19 +941,19 @@
           <div class="dealing" aria-hidden="true"></div>
           <div class="sr-only hand-status" role="status" aria-atomic="true"></div>
         </div>
-        <button type="button" class="mail-strip" data-post>
+        <button type="button" class="atlas-strip" data-atlas>
           <span class="postkeeper" aria-hidden="true">
             <img src="app/img/mage/letter.webp?v=violet1" loading="lazy" width="768" height="768" alt="">
             <img src="app/img/mage/thanks.webp?v=violet1" loading="lazy" width="480" height="480" alt="">
             <svg class="letter-heart icon"><use href="#i-heart"/></svg>
           </span>
-          <span class="mail-heading"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴纸邮局">Sticker post</span> <small data-count></small></span>
+          <span class="atlas-heading"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="游戏图鉴">Game Atlas</span> <small data-count></small></span>
           <span class="stamp-rail" aria-hidden="true"></span>
-          <span class="make-one"><span data-zh="做张明信片">Make a postcard</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+          <span class="atlas-open"><span data-zh="查看图鉴">Open atlas</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
         </button>
       </div>
     </section>
-    <div class="sr-only mail-receipt" role="status"></div>
+    <div class="sr-only bookmark-receipt" role="status"></div>
     <template id="pop-book">
       <div class="pop-book">
         <div class="scenery" aria-hidden="true">
@@ -1043,115 +1032,13 @@
         </figure>
       </div>
     </section>
-
-    <section class="game-library" id="games" aria-labelledby="games-title">
-      <div class="wrap">
-        <div class="library-heading">
-          <h2 class="title" id="games-title">
-            <span data-zh="我玩过的游戏">Games I’ve played</span>
-            <svg viewBox="0 0 100 88" aria-hidden="true" stroke="#27223f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-              <g transform="rotate(15 50 44)">
-                <path d="M46 36Q62 14 42 12C30 9 33 22 47 19Q68 16 67 4" fill="none"/>
-                <path d="M23 32Q9 33 5 65C2 85 15 86 28 72L38 63H63L77 78Q94 89 94 66Q91 32 75 32Z" fill="#9769ec"/>
-                <path d="M29 26Q11 24 7 54C3 74 14 79 26 67L38 57H63L77 69Q93 79 93 60Q88 26 72 26Z" fill="#fffdf2"/>
-                <path d="M19 45H38M28.5 36V54" fill="none" stroke-width="8"/>
-                <circle cx="64" cy="45" r="6" fill="#ff7177" stroke-width="3.5"/><circle cx="78" cy="38" r="6" fill="#ffd149" stroke-width="3.5"/>
-              </g>
-            </svg>
-          </h2>
-          <span class="sample-label" data-zh="示例清单">Sample games</span>
-        </div>
-        <div class="game-room">
-          <div class="game-desk">
-            <div class="handheld">
-              <div class="tape-port" aria-hidden="true"><span class="inserted-tape"></span></div>
-              <div class="console-body">
-                <div class="d-pad">
-                  <button type="button" data-skip="-1" aria-label="Previous game" data-zh-aria-label="上一款游戏"></button>
-                  <button type="button" data-skip="1" aria-label="Next game" data-zh-aria-label="下一款游戏"></button>
-                </div>
-                <div class="display-glass" aria-hidden="true">
-                  <span class="lcd"><span class="tape-art"></span></span>
-                  <span class="shell-logo" translate="no"><svg viewBox="-25 -25 50 50"><use href="#sd-snowflake"/></svg>Snowelle</span>
-                </div>
-                <button class="dice-key" type="button" aria-label="Choose a random game" data-zh-aria-label="随机换一款游戏">
-                  <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
-                    <rect x="4" y="4" width="40" height="40" rx="9" fill="none" stroke="currentColor" stroke-width="4"/>
-                    <circle cx="14" cy="14" r="3.4"/><circle cx="34" cy="14" r="3.4"/>
-                    <circle cx="24" cy="24" r="3.4"/>
-                    <circle cx="14" cy="34" r="3.4"/><circle cx="34" cy="34" r="3.4"/>
-                  </svg>
-                </button>
-                <span class="speaker" aria-hidden="true"></span>
-                <svg class="console-star" aria-hidden="true" viewBox="0 0 58 58">
-                  <path d="M25 7Q29 1 33 7L39 18 52 20Q58 21 54 27L44 36 46 49Q46 55 40 52L29 46 17 52Q11 55 12 48L14 36 4 27Q0 21 6 20L19 18Z" stroke="#302649" stroke-width="4" fill="#ffdb51"/>
-                  <path d="M23 26V29M35 26V29M27 33Q29 36 31 33" stroke="#302649" stroke-linecap="round" stroke-width="3" fill="none"/>
-                </svg>
-              </div>
-              <svg class="pad-sparks" aria-hidden="true" viewBox="0 0 70 70" fill="#ff6b58">
-                <path d="M19 57 0 41 7 34 29 48ZM35 39 18 14 29 8 43 34ZM54 31 50 1 64 1 64 30Z"/>
-              </svg>
-            </div>
-            <div class="game-info" aria-live="polite" aria-atomic="true">
-              <h3></h3>
-              <span class="game-genre"></span>
-              <p></p>
-            </div>
-          </div>
-          <div class="shelf">
-            <div class="shelf-head">
-              <span data-zh="挑一盘卡带">Pick a cartridge</span>
-              <span class="tape-counter" aria-hidden="true"></span>
-            </div>
-            <div class="game-carts" role="group" aria-label="Game cartridges" data-zh-aria-label="游戏卡带">
-              <button type="button" class="cartridge" data-tape="night">
-                <span class="tape-art" aria-hidden="true"></span>
-                <span class="tape-name" data-zh="星夜便利店">Midnight Mart</span>
-                <span class="tape-genre" hidden data-zh="模拟经营">Shop sim</span>
-                <span class="tape-note" hidden data-zh="末班车开走后，月亮来买一瓶牛奶。">The moon stops by for milk after the last train leaves.</span>
-              </button>
-              <button type="button" class="cartridge" data-tape="cloud">
-                <span class="tape-art" aria-hidden="true"></span>
-                <span class="tape-name" data-zh="云海快车">Cloudliner</span>
-                <span class="tape-genre" hidden data-zh="冒险">Adventure</span>
-                <span class="tape-note" hidden data-zh="载着一车晴天，开往下雨的小镇。">Take a train full of sunshine to a town where it always rains.</span>
-              </button>
-              <button type="button" class="cartridge" data-tape="soda">
-                <span class="tape-art" aria-hidden="true"></span>
-                <span class="tape-name" data-zh="汽水冲浪">Soda Surf</span>
-                <span class="tape-genre" hidden data-zh="竞速">Racing</span>
-                <span class="tape-note" hidden data-zh="趁气泡还在，冲过柠檬味的浪尖！">Surf a wave of lemon soda before it goes flat!</span>
-              </button>
-              <button type="button" class="cartridge" data-tape="forest">
-                <span class="tape-art" aria-hidden="true"></span>
-                <span class="tape-name" data-zh="蘑菇勇者">Mushroom Quest</span>
-                <span class="tape-genre" hidden data-zh="角色扮演">RPG</span>
-                <span class="tape-note" hidden data-zh="拔出石中剑，替森林找回春天。">Pull the sword from the stone and bring spring back to the forest.</span>
-              </button>
-              <button type="button" class="cartridge" data-tape="bloom">
-                <span class="tape-art" aria-hidden="true"></span>
-                <span class="tape-name" data-zh="花火来信">Summer Letters</span>
-                <span class="tape-genre" hidden data-zh="叙事解谜">Story puzzle</span>
-                <span class="tape-note" hidden data-zh="每朵烟花里，都藏着一封未寄出的信。">Every firework holds a letter someone never sent.</span>
-              </button>
-              <button type="button" class="cartridge" data-tape="deep">
-                <span class="tape-art" aria-hidden="true"></span>
-                <span class="tape-name" data-zh="深海电台">Deep Sea Radio</span>
-                <span class="tape-genre" hidden data-zh="探索">Exploration</span>
-                <span class="tape-note" hidden data-zh="潜入深海，听一场水母点播的音乐会。">Dive in for a concert requested by jellyfish.</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <main id="detail" aria-label="Project" data-zh-aria-label="作品详情" hidden>
     <div class="wrap">
       <div class="project-menu">
         <a class="back" href="#works"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span data-zh="返回作品">Back to work</span></a>
-        <button class="my-stamp" type="button" data-post><img src="app/img/mage/letter.webp?v=violet1" alt="" width="768" height="768"><span data-zh="贴纸邮局">Sticker post</span><small data-count></small></button>
+        <button class="my-stamp" type="button" data-atlas><img src="app/img/mage/letter.webp?v=violet1" alt="" width="768" height="768"><span data-zh="游戏图鉴">Game Atlas</span><small data-count></small></button>
         <button type="button" id="share"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span data-zh="复制链接">Copy link</span></button>
       </div>
       <div class="overview">
@@ -1297,53 +1184,35 @@
         <img class="prize-stamp" src="app/img/stickers/star.svg" width="160" height="160" alt="">
         <div class="prize-actions">
           <a class="button visit" href="#works"><span data-zh="打开作品">Open project</span><svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
-          <button type="button" class="post-prize"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴到明信片">Add to postcard</span></button>
+          <button type="button" class="atlas-prize"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="查看图鉴">Open atlas</span></button>
           <button type="button" class="try-again"><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg><span></span></button>
         </div>
       </section>
-      <section class="studio" hidden aria-labelledby="post-title">
-        <div class="studio-top">
-          <h2 id="post-title"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span data-zh="贴纸邮局">Sticker post</span></h2>
-          <span class="post-tally" data-count></span>
+      <section class="atlas" hidden aria-labelledby="atlas-title">
+        <div class="atlas-head">
+          <h2 id="atlas-title" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="游戏图鉴">Game Atlas</span></h2>
+          <span class="atlas-tally" data-count></span>
         </div>
-        <div class="studio-grid">
-          <div class="desk">
-            <div class="print">
-              <canvas class="postcard" width="1800" height="1200" tabindex="0" aria-label="Arrange your postcard" data-zh-aria-label="布置你的明信片" aria-describedby="post-help key-help"></canvas>
-              <span id="key-help" class="sr-only" data-zh="按空格切换贴纸，方向键移动，加减号调整大小，R 旋转，删除键移除。">Space selects a sticker. Move with arrow keys, resize with plus and minus, rotate with R, remove with Delete.</span>
+        <div class="atlas-pages">
+          <div class="atlas-landscape">
+            <div class="atlas-print" aria-hidden="true">
+              <canvas width="1800" height="1200"></canvas>
+              <img class="atlas-reader" src="app/img/mage/reader.webp?v=violet1" alt="" width="768" height="768" draggable="false">
+              <img class="atlas-medal" src="app/img/stickers/star.svg" alt="" width="160" height="160" draggable="false">
+              <span class="atlas-caption"></span>
             </div>
-            <div class="edit-tools" role="group" aria-label="Sticker tools" data-zh-aria-label="贴纸工具">
-              <button type="button" data-edit="smaller" aria-label="Shrink sticker" data-zh-aria-label="缩小贴纸"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
-              <button type="button" data-edit="larger" aria-label="Enlarge sticker" data-zh-aria-label="放大贴纸"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-              <button type="button" data-edit="turn" aria-label="Rotate sticker" data-zh-aria-label="旋转贴纸"><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg></button>
-              <button type="button" data-edit="remove" aria-label="Remove sticker" data-zh-aria-label="移除贴纸"><svg class="icon" aria-hidden="true"><use href="#i-bin"/></svg></button>
-              <button type="button" data-edit="arrange"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg><span data-zh="重排">Shuffle</span></button>
-              <button type="button" data-edit="undo" data-zh="撤销">Undo</button>
+            <div class="papers" role="group" aria-label="Scenery" data-zh-aria-label="风景底图">
+              <button type="button" data-paper="day" aria-pressed="true" data-zh="晴空">Day</button>
+              <button type="button" data-paper="dusk" aria-pressed="false" data-zh="晚霞">Sunset</button>
+              <button type="button" data-paper="night" aria-pressed="false" data-zh="星夜">Night</button>
+              <button type="button" data-paper="aurora" aria-pressed="false" data-zh="极光">Aurora</button>
             </div>
           </div>
-          <div class="supply">
-            <div class="papers" role="group" aria-label="Postcard scenes" data-zh-aria-label="明信片风景">
-              <button type="button" data-paper="day" aria-pressed="true"><span data-zh="晴空">Day</span></button>
-              <button type="button" data-paper="dusk" aria-pressed="false"><span data-zh="晚霞">Sunset</span></button>
-              <button type="button" data-paper="night" aria-pressed="false"><span data-zh="星夜">Night</span></button>
-              <button type="button" data-paper="aurora" aria-pressed="false"><span data-zh="极光">Aurora</span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></button>
-            </div>
-            <div class="palette" role="group" aria-label="Sticker sheet" data-zh-aria-label="可选贴纸"></div>
-            <p class="post-help" id="post-help" data-zh="点一下贴纸，或把它拖到明信片上。集齐作品贴纸解锁极光。">Tap or drag stickers onto the postcard. Collect all project stickers to unlock Aurora.</p>
-            <label class="post-label" for="lettering" data-zh="给明信片写一句话">Write a message</label>
-            <input id="lettering" name="greeting" type="text" maxlength="32" autocomplete="off">
-            <button type="button" id="save-card" class="button"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-zh="生成明信片">Make postcard</span></button>
+          <div class="atlas-catalog">
+            <p class="atlas-help" id="atlas-help"></p>
+            <ul class="atlas-entries" aria-label="Snowelle’s projects" data-zh-aria-label="Snowelle 的作品" aria-describedby="atlas-help"></ul>
           </div>
         </div>
-        <div class="printout" hidden>
-          <div class="proof"></div>
-          <p data-zh="PNG 原图 · 1800 × 1200 · 手机上也可以长按图片保存">PNG · 1800 × 1200 · On mobile, press and hold the image to save it.</p>
-          <div class="proof-actions">
-            <button class="edit-again" type="button" data-zh="继续编辑">Keep editing</button>
-            <a class="button download-card" download="Snowelle-postcard.png" href="#post-title"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-zh="下载原图">Download PNG</span></a>
-          </div>
-        </div>
-        <div class="post-notice" role="status"></div>
       </section>
     </div>
   </dialog>

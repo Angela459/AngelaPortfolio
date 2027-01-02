@@ -7,6 +7,7 @@ const [, , output, previous] = process.argv;
 if (!output || existsSync(output)) throw new Error('Provide a new output directory');
 mkdirSync(output, { recursive: true });
 
+const library = readFileSync('games.html', 'utf8');
 let html = readFileSync('index.html', 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 let bytes = 0;
 function record(path) {
@@ -59,7 +60,7 @@ function video(source) {
 
 // Package only tracked assets used by HTML, CSS and the app manifest.
 const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', 'app'], { encoding: 'utf8' }).split('\0'));
-const assets = new Set(Array.from(html.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g), m => m[1]));
+const assets = new Set(Array.from((html + library).matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g), m => m[1]));
 assets.add('app/img/favicon/og-image.png');
 for (const path of assets) {
   if (!tracked.has(path) || !/^app\/(css|fonts|img|js|videos)\//.test(path)) {
@@ -103,13 +104,14 @@ for (const path of assets) {
   }
 }
 
+copy('games.html');
 copy('LICENSE');
 for (const font of ['fredoka', 'lilita-one', 'zcool-titles']) {
   copy('app/fonts/snowelle/' + font + '-OFL.txt');
 }
 writeFileSync(join(output, 'index.html'), html);
 record('index.html');
-for (const [, path] of html.matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g)) {
+for (const [, path] of (html + library).matchAll(/(?:href|src|poster)="(app\/[^"?#]+)/g)) {
   if (!existsSync(join(output, path))) throw new Error('Missing asset: ' + path);
 }
 console.log('Total site size: ' + Math.ceil(bytes / 1000000) + ' MB');
