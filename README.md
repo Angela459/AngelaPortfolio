@@ -51,11 +51,13 @@
 
 ## 更新「我玩过的游戏」
 
-[games.html](games.html) 直接列出按类型分组的文字清单。它与「关于我」同级，旧的 `#games` 链接会跳到这个独立页面。这里的游戏不参与作品抽卡或图鉴收集。
+首页「看作品」旁的手柄按钮和顶部导航都能打开 [我玩过的游戏](games.html)，旧的 `#games` 链接也会跳到这个独立页面。这里的游戏不参与作品抽卡或图鉴收集。
+
+清单优先排在一页。屏幕空间不足时按完整分类分成两页，可以点页码、左右滑动或按左右方向键翻页。要分享某一类，在网址末尾加上分类短名，例如 [GBA / NDS 模拟器游戏](https://snowelleportfolio.github.io/games.html?lang=zh#handheld)。
 
 - 在对应类型的 `<ul>` 中增减或移动一行。例如 `<li data-zh="杀戮尖塔">Slay the Spire</li>`。中英文名称相同时只写 `<li>OMORI</li>`。
-- 新增类型时复制整个 `section.genre`，修改类型标题和唯一的英文短名。章节的 `aria-labelledby` 与标题的 `id` 保持相同，格式为类型短名加 `-title`。
-- 目录、序号和数量根据正文自动计算。同一款游戏只放在一个主要类型下，跨平台的记录合并，扩展和强化版随本体列出。
+- 新增类型时在 `#sheet-1` 中复制整个 `section.genre`，修改类型标题和唯一的英文短名。章节的 `aria-labelledby` 与标题的 `id` 保持相同，格式为类型短名加 `-title`。
+- 序号、总数和分页根据正文自动计算。每类末尾会自动加上「等」或「etc.」。同一款游戏只放在一个主要类型下，跨平台的记录合并，扩展和强化版随本体列出。
 
 ## 互动玩法
 
@@ -81,8 +83,9 @@
 
 ## 文件位置
 
-- `app/img/mage/` 中的透明 WebP 角色图按场景配套使用。首页用 `hello`、`blink` 和 `wish`，旅行册用 `reader` 和 `drowse`，邮局用 `letter` 和 `thanks`，页脚用 `listen`。替换图像时保持同组人物位置一致，并检查 `journey.css` 中眼睛、法杖和掌心的定位。站外分享图是 `app/img/favicon/og-image.png`。
+- `app/img/mage/` 中的透明 WebP 角色图按场景配套使用。首页用 `hello`、`blink` 和 `wish`，旅行册用 `reader` 和 `drowse`，图鉴入口用 `letter` 和 `thanks`，页脚用 `listen`。替换图像时保持同组人物位置一致，并检查 `journey.css` 中眼睛、法杖和掌心的定位。站外分享图是 `app/img/favicon/og-image.png`。
+- 网站图标在 `app/img/favicon/color-1/icon.svg`。导航和首页按钮共用其中的 `#gamepad`。换图标时同步更新同目录的 32、180、192、512 像素 PNG、根目录的 `favicon.ico` 和两个页面的图标版本号。
 - 夏雪儿的头发用鲜紫色（参照 `#9930F8`），黑斗篷配奶白色宽滚边和紫色细线。法杖和掌心发出淡紫白光。替换角色图后，同步更新 `index.html` 里所有角色图的 `?v=` 版本号，避免眨眼时闪回旧配色。
 - `app/js/journey.js` 处理单页、双页和路线，`hand.js` 处理手牌、蓄力与洗牌，`flight.js` 处理手势和键盘操作，`cast.js` 编排发牌、翻牌与落牌，`scenes.js` 绘制漫画场景。`spells.js` 处理星星与符文，`motion.js` 处理角色动作和动效偏好。
-- `app/js/custom.js` 处理导航，`games.js` 处理游戏清单的目录、计数和分享，`gallery-init.js` 处理画廊，`i18n.js` 处理语言。`play.js`、`machine.js`、`kinetics.js`、`atlas.js` 分别处理收集进度、扭蛋、物理和图鉴风景。更新模块的缓存版本时同步修改 HTML 中的预加载链接和脚本中的导入地址。
+- `app/js/custom.js` 处理导航，`games.js` 处理游戏清单的分页、计数和分享，`gallery-init.js` 处理画廊，`i18n.js` 处理语言。`play.js`、`machine.js`、`kinetics.js`、`atlas.js` 分别处理收集进度、扭蛋、物理和图鉴风景。更新模块的缓存版本时同步修改 HTML 中的预加载链接和脚本中的导入地址。
 - `app/css/` 存放页面样式，`app/img/stickers/` 存放贴纸，`app/fonts/snowelle/` 包含本地字体和 OFL 许可。

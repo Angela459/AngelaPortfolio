@@ -10,9 +10,9 @@ const story = document.querySelector('#story');
 const extras = document.querySelector('#extras');
 const cards = [...document.querySelectorAll('.project-card')];
 const buttons = [...document.querySelectorAll('[data-filter]')];
-const gamesLink = document.querySelector('[data-games-link]');
+const gamesLinks = document.querySelectorAll('[data-games-link]');
 const navLinks = [...document.querySelectorAll('.nav-link:not([data-games-link])')];
-const homeLinks = document.querySelectorAll('.site-header a:not([data-games-link]), .actions a, .skip-link, .back');
+const homeLinks = document.querySelectorAll('.site-header a:not([data-games-link]), .actions a:not([data-games-link]), .skip-link, .back');
 const sections = navLinks.map(link => document.querySelector(link.hash));
 const next = document.querySelector('.next-project');
 const previous = document.querySelector('.prev-project');
@@ -68,7 +68,7 @@ function updateLinks() {
     url.hash = a.hash;
     a.href = url;
   }
-  gamesLink.search = '?lang=' + lang();
+  for (const link of gamesLinks) link.search = '?lang=' + lang();
   updateMeta(current);
 }
 
@@ -271,7 +271,7 @@ window.addEventListener('popstate', () => restore());
 window.addEventListener('scroll', updateHeader, { passive: true });
 window.addEventListener('resize', updateHeader);
 
-gamesLink.addEventListener('click', event => {
+for (const link of gamesLinks) link.addEventListener('click', event => {
   if (regularClick(event)) remember();
 });
 for (const link of homeLinks) {

@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <rect width="128" height="128" rx="32" fill="#ffb114"/>
-  <g transform="rotate(-9 64 64)" stroke="#282141" stroke-width="5" stroke-linejoin="round">
-    <path d="M64 17Q72 49 113 64Q79 75 64 114Q52 79 16 64Q52 54 64 17Z" fill="#282141" transform="translate(1 5)"/>
-    <path d="M64 12Q72 49 113 64Q77 75 64 111Q51 78 15 64Q51 53 64 12Z" fill="#fffbea"/>
-    <path d="M64 28 90 63 64 98 38 63Z" fill="#8662da"/>
-    <path d="M64 33V91L85 63Z" fill="#b388ff" stroke="none"/>
-    <path d="M62 36 45 61 63 56Z" fill="#fff" stroke="none"/>
-    <path d="M94 15 99 27 110 31 99 35 94 46 90 35 79 31 90 27Z" fill="#ffe25f" stroke-width="3.7"/>
+  <rect width="128" height="128" rx="30" fill="#ffb114"/>
+  <g id="gamepad" transform="rotate(-9 64 64)" stroke="#22223f" stroke-width="7" stroke-linejoin="round">
+    <path d="M16 54Q20 34 39 34H89Q108 34 112 54L119 88C123 108 103 116 91 101L79 86H49L37 101C25 116 5 108 9 88Z" fill="#9464e8"/>
+    <path d="M16 46Q20 26 39 26H89Q108 26 112 46L119 80C123 100 103 108 91 93L79 78H49L37 93C25 108 5 100 9 80Z" fill="#fffaf0"/>
+    <path d="M29 53H53M41 41V65" fill="none" stroke-width="10" stroke-linecap="round"/>
+    <g stroke-width="4">
+      <circle cx="81" cy="60" r="8" fill="#9265f3"/>
+      <circle cx="96" cy="45" r="8" fill="#ff6387"/>
+    </g>
   </g>
 </svg>

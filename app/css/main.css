@@ -132,7 +132,7 @@ button:disabled { cursor: default; }
   font: 400 clamp(29px,3.12vw,48px)/1 var(--display);
   letter-spacing: -.025em;
 }
-.logo svg { width: 1.05em; transition: transform .7s var(--spring); }
+.logo svg { width: 1.16em; height: 1.015em; transition: transform .42s var(--spring); }
 .nav-link { position: relative; display: inline-flex; align-items: center; height: 44px; white-space: nowrap; }
 .nav-link::after {
   content: "";
@@ -583,7 +583,7 @@ button:disabled { cursor: default; }
 @media (hover:hover) {
   .icon-button:hover, #language-switch:hover { background: #fff9; transform: scale(1.09); }
   .nav-link:hover::after { transform: scaleX(1) rotate(-3deg); }
-  .logo:hover svg { transform: rotate(180deg); }
+  .logo:hover svg { transform: rotate(20deg) scale(1.1); }
   .button:hover { transform: translateY(-4px); background: #454099; }
   .button:hover .icon, .text-link:hover .icon, .social a:hover .icon { transform: translate(13%,-13%); }
   #replay:hover .play-ring { transform: rotate(-12deg) scale(1.17); background: var(--cream); }

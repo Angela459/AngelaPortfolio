@@ -105,6 +105,7 @@ for (const path of assets) {
 }
 
 copy('games.html');
+copy('favicon.ico');
 copy('LICENSE');
 for (const font of ['fredoka', 'lilita-one', 'zcool-titles']) {
   copy('app/fonts/snowelle/' + font + '-OFL.txt');

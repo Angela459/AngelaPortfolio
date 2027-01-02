@@ -8,24 +8,24 @@
   <meta name="theme-color" content="#fffaf0">
   <meta name="author" content="Snowelle">
   <link rel="canonical" href="https://snowelleportfolio.github.io/games.html">
-  <link rel="icon" href="app/img/favicon/color-1/icon.svg?v=tome1" type="image/svg+xml">
+  <link rel="icon" href="app/img/favicon/color-1/favicon.png?v=pad1" type="image/png" sizes="32x32">
+  <link rel="icon" href="app/img/favicon/color-1/icon.svg?v=pad1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="app/img/favicon/color-1/apple-touch-icon.png?v=pad1">
+  <link rel="manifest" href="app/img/favicon/color-1/manifest.webmanifest?v=pad1">
   <link rel="preload" href="app/fonts/snowelle/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="app/css/main.css?v=fan1">
+  <link rel="stylesheet" href="app/css/main.css?v=pad1">
   <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
-  <link rel="stylesheet" href="app/css/games.css?v=list1">
+  <link rel="stylesheet" href="app/css/games.css?v=spread1">
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
-  <script type="module" src="app/js/games.js?v=list1"></script>
+  <script type="module" src="app/js/games.js?v=spread1"></script>
 </head>
 <body class="in-project">
   <a class="skip-link" href="#list" data-zh="跳到游戏清单">Skip to the list</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main" data-zh-aria-label="主导航">
       <a class="logo" translate="no" href="./#home">
-        <svg viewBox="-25 -25 50 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round">
-          <path id="arm" d="M0 0V-21M-6 -17L0 -12L6 -17"/>
-          <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
-        </svg>Snowelle
+        <svg viewBox="0 8 128 112" aria-hidden="true"><use href="app/img/favicon/color-1/icon.svg?v=pad1#gamepad"/></svg>Snowelle
       </a>
       <a class="nav-link" href="./#works" data-zh="作品">Work</a>
       <a class="nav-link" href="./#about" data-zh="关于我">About</a>
@@ -37,16 +37,19 @@
   <main id="detail" class="lime">
     <div class="wrap">
       <div class="project-menu">
-        <a class="back" href="./#home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4 21 12 13 20"/></svg><span data-zh="返回首页">Back to home</span></a>
-        <button type="button" id="share" aria-live="polite"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15 15 9M14 6 15 5A4 4 0 0 1 21 11L17 15Q15 17 13 16M10 18 9 19A4 4 0 0 1 3 13L7 9Q9 7 11 8"/></svg><span data-zh="复制链接">Copy link</span></button>
-      </div>
-      <div class="library">
-        <div class="contents">
+        <a class="back" href="./#home" aria-label="Back to home" data-zh-aria-label="返回首页"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4 21 12 13 20"/></svg><span data-zh="返回首页">Back to home</span></a>
+        <div class="library-heading">
           <h1 data-zh="我玩过的游戏">Games I’ve played</h1>
           <p class="library-totals"></p>
-          <nav class="genre-index" aria-label="Game genres" data-zh-aria-label="游戏类型目录"></nav>
         </div>
-        <div id="list">
+        <nav class="library-pages" aria-label="List pages" data-zh-aria-label="清单页码" hidden>
+          <button type="button" aria-label="Page 1" data-zh-aria-label="第 1 页" aria-controls="sheet-1">1</button>
+          <button type="button" aria-label="Page 2" data-zh-aria-label="第 2 页" aria-controls="sheet-2">2</button>
+        </nav>
+        <button type="button" id="share" aria-label="Copy link" data-zh-aria-label="复制链接"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15 15 9M14 6 15 5A4 4 0 0 1 21 11L17 15Q15 17 13 16M10 18 9 19A4 4 0 0 1 3 13L7 9Q9 7 11 8"/></svg><span data-zh="复制链接">Copy link</span></button>
+      </div>
+      <div id="list" tabindex="0" role="region" aria-label="Games by genre" data-zh-aria-label="按类型分类的游戏清单">
+        <div class="sheet" id="sheet-1">
           <section class="genre" id="cards" aria-labelledby="cards-title">
             <h2 id="cards-title" tabindex="-1"><span data-zh="卡牌与构筑">Deckbuilders</span></h2>
             <ul>
@@ -286,9 +289,22 @@
               <li>VRChat</li>
             </ul>
           </section>
-          <a class="back-to-index" href="#detail" data-zh="回到目录 ↑">Back to index ↑</a>
+          <section class="genre" id="handheld" aria-labelledby="handheld-title">
+            <h2 id="handheld-title" tabindex="-1"><span data-zh="GBA / NDS 模拟器游戏">GBA / NDS emulation</span></h2>
+            <ul>
+              <li data-zh="节奏天国">Rhythm Tengoku</li>
+              <li data-zh="太鼓达人">Taiko no Tatsujin</li>
+              <li data-zh="火焰纹章">Fire Emblem</li>
+              <li data-zh="任天狗">Nintendogs</li>
+              <li data-zh="马力欧">Mario</li>
+              <li data-zh="马里奥&amp;路易吉RPG">Mario &amp; Luigi RPG</li>
+              <li data-zh="超执刀系列">Trauma Center series</li>
+            </ul>
+          </section>
         </div>
+        <div class="sheet" id="sheet-2" hidden></div>
       </div>
+      <p class="sr-only page-status" role="status"></p>
     </div>
   </main>
 </body>

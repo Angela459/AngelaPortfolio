@@ -114,15 +114,19 @@ test('the hand uses the original project covers with a title, number and suit', 
   assert.doesNotMatch(css, /spell-cards/);
 });
 
-test('the games link is beside About and leads to a text-only genre index', () => {
+test('the home actions and navigation both lead to the text-only games list', () => {
   const nav = html.match(/<nav\b[\s\S]+?<\/nav>/)?.[0];
   assert.match(nav, /href="#about"[\s\S]+href="games\.html" data-games-link/);
+  const actions = html.match(/<div class="actions">([\s\S]+?)<\/div>/)?.[1];
+  assert.match(actions, /<a [^>]*href="games\.html" data-games-link[^>]*>[\s\S]*?data-zh="我玩过的游戏">Games I’ve played<\/span><\/a>/);
   const bio = html.split('<section id="about"')[1].split('</section>')[0];
   assert.match(bio, /class="skills"/);
   assert.doesNotMatch(bio, /<details|class="notebook"|class="principles"/);
   assert.doesNotMatch(html, /id="games"|class="cartridge"|sample-label/);
   assert.match(library, /class="project-menu"/);
   assert.match(library, /<h1 data-zh="我玩过的游戏">Games I’ve played<\/h1>/);
+  assert.deepEqual([...library.matchAll(/class="sheet" id="([^"]+)"/g)].map(m => m[1]), ['sheet-1', 'sheet-2']);
+  assert.deepEqual([...library.matchAll(/aria-controls="(sheet-\d+)"/g)].map(m => m[1]), ['sheet-1', 'sheet-2']);
   assert.doesNotMatch(library, /<(?:img|canvas|video|picture|select|details)\b|class="project-card|data-filter|data-tape/);
   const sections = [...library.matchAll(/<section class="genre" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
   assert.ok(sections.length > 1);
@@ -143,7 +147,30 @@ test('the games link is beside About and leads to a text-only genre index', () =
   }
   for (const game of ['Slay the Spire', 'Slay the Spire 2', 'Half-Life: Alyx', 'Stardew Valley',
     'The Legend of Zelda: Tears of the Kingdom', 'HAAK', 'Night of the Full Moon']) assert.ok(titles[1].has(game), game);
+  const handheld = sections.find(m => m[1] === 'handheld')?.[2];
+  assert.match(handheld, /GBA \/ NDS 模拟器游戏/);
+  for (const game of ['节奏天国', '太鼓达人', '火焰纹章', '任天狗', '马力欧', '马里奥&amp;路易吉RPG', '超执刀系列']) {
+    assert.ok(handheld.includes('data-zh="' + game + '"'), game);
+  }
   assert.doesNotMatch(library, /Wallpaper Engine|Digital Artworks|Digital Secret File|sample-label/);
+});
+
+test('both pages use the gamepad mark and ship browser and home-screen icons', () => {
+  const dir = 'app/img/favicon/color-1/';
+  assert.match(readFileSync(dir + 'icon.svg', 'utf8'), /id="gamepad"/);
+  for (const page of [html, library]) {
+    const icon = page.match(/<link rel="icon" href="([^"]+\.svg[^"]*)"/)?.[1];
+    assert.ok(icon?.startsWith(dir + 'icon.svg'));
+    assert.ok(page.includes('<use href="' + icon + '#gamepad"'));
+  }
+  for (const [name, size] of [['favicon', 32], ['apple-touch-icon', 180], ['android-icon-192', 192], ['android-icon-512', 512]]) {
+    const png = readFileSync(dir + name + '.png');
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size], name);
+  }
+  const ico = readFileSync('favicon.ico');
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.ok(ico.readUInt16LE(4) > 0);
+  assert.match(readFileSync('.github/scripts/build-pages.mjs', 'utf8'), /copy\('favicon\.ico'\)/);
 });
 
 test('the atlas uses the project catalogue, existing progress and all four landscapes', () => {
