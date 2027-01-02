@@ -1,4 +1,5 @@
-import { initJourney } from './journey.js?v=cast1';
+import { initJourney } from './journey.js?v=fan1';
+import { initGames } from './games.js?v=fan1';
 import { initPlay } from './play.js?v=hand1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
 import { bringStarHome, effect, initMotion, scrollBehavior } from './motion.js?v=motion2';
@@ -11,6 +12,7 @@ const extras = document.querySelector('#extras');
 const cards = [...document.querySelectorAll('.project-card')];
 const buttons = [...document.querySelectorAll('[data-filter]')];
 const navLinks = [...document.querySelectorAll('.nav-link')];
+const sections = navLinks.map(link => document.querySelector(link.hash));
 const next = document.querySelector('.next-project');
 const previous = document.querySelector('.prev-project');
 const theme = document.querySelector('[name="theme-color"]');
@@ -71,10 +73,10 @@ function updateLinks() {
 function updateHeader() {
   document.body.classList.toggle('scrolled', scrollY > 24);
   const line = document.querySelector('.site-header').offsetHeight + 50;
-  let index = -1;
-  if (current) index = 0;
-  else if (document.querySelector('#about').getBoundingClientRect().top < line) index = 1;
-  else if (document.querySelector('#works').getBoundingClientRect().top < line) index = 0;
+  // The final section may be shorter than a tall screen, even with the footer.
+  const bottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
+  const index = current ? 0 : sections.findLastIndex(section =>
+    !section.hidden && (bottom || section.getBoundingClientRect().top < line));
   if (activeLink !== navLinks[index]) {
     activeLink?.removeAttribute('aria-current');
     activeLink = navLinks[index];
@@ -257,11 +259,12 @@ async function copy(text, success) {
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 initLanguage();
+initGames();
 const journey = initJourney(cards, openProject);
 const play = initPlay(cards, openProject);
 restore(true);
 initMotion();
-document.addEventListener('languagechange', updateLinks);
+document.addEventListener('languagechange', () => { updateLinks(); updateHeader(); });
 window.addEventListener('popstate', () => restore());
 window.addEventListener('scroll', updateHeader, { passive: true });
 window.addEventListener('resize', updateHeader);

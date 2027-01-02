@@ -35,7 +35,7 @@ export function createCast(field, animate) {
     node.className = 'playing-card';
     node.classList.toggle('marked', item.thumb.classList.contains('marked'));
     node.style.setProperty('--accent', item.color);
-    node.style.setProperty('--slot', width / 1.056 + 'px');
+    node.style.width = width + 'px';
     place(node, position);
     const rotor = document.createElement('div');
     rotor.className = 'card-rotor';

@@ -1,8 +1,8 @@
 import { t, translate } from './i18n.js?v=pop1';
 import { effect, motionEnabled, scrollBehavior } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=tome1';
-import { mountHand, makeDeck } from './hand.js?v=cast1';
-import { mountFlight } from './flight.js?v=cast1';
+import { mountHand, makeDeck } from './hand.js?v=fan1';
+import { mountFlight } from './flight.js?v=fan1';
 import { charmParticle } from './spells.js?v=motion2';
 
 const $ = s => document.querySelector(s);

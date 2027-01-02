@@ -40,15 +40,25 @@ export function charge(pull, elapsed, distance, returning = false) {
   return { armed, power: armed ? strength : 0 };
 }
 
-// Keep cover titles legible. Beyond this capacity, the same hand pans sideways.
+// Width of each grip, not the painted face. Give the tilted outer cards room
+// for their top corners even in a hand that scrolls past the screen edges.
 export function dimensions(count, width, height) {
-  const inset = Math.min(23, Math.round(width * .037));
-  const min = width >= 590 && width < 750 ? 76 : 82;
-  const max = Math.min(146, Math.max(90, height * .13), Math.max(91, width * .132));
+  const min = width >= 590 && width < 750 ? 76 : 85;
+  const max = Math.min(146, Math.max(90, height * .13), Math.max(92, width * .131));
+  const inset = count * min > width ? min * .5 : Math.max(30, Math.min(max * .5, (width - count * min) / 2));
   const step = Math.min(max, Math.max(min, (width - 2 * inset) / Math.max(1, count)));
   const space = Math.floor(step * 2) / 2;
   const length = Math.max(width, count * space + 2 * inset);
   return { step: space, length, inset: (length - count * space) / 2 };
+}
+
+// Shape a fan around the middle of the visible hand. A short suit has a
+// shallower arc. When panning, an individual card passes through the crown.
+export function fanPose(position, count, width, step) {
+  const span = Math.max(0, Math.min(count - 1, width / step - 1.76));
+  const x = span ? Math.max(-1, Math.min(1, (position - width / 2) / (span * step * .5))) : 0;
+  const angle = Math.min(20, span * 4.75);
+  return { tilt: angle * x, bow: x * x * step * Math.min(.41, span * .076) };
 }
 
 export function gestureStep(pixels, width, velocity) {
@@ -58,27 +68,27 @@ export function gestureStep(pixels, width, velocity) {
 }
 
 function makeCard(item) {
+  const { slug, category, scene } = item.card.dataset;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'hand-card';
-  button.dataset.slug = item.card.dataset.slug;
+  button.dataset.slug = slug;
   button.style.setProperty('--accent', item.color);
   button.setAttribute('aria-label', item.title);
-  const paper = document.createElement('span');
-  paper.className = 'hand-paper';
-  paper.setAttribute('aria-hidden', 'true');
-  paper.innerHTML =
-    '<span class="hand-picture"></span><span class="hand-title" translate="no"></span>' +
-    '<span class="hand-number"></span>' +
-    '<svg class="hand-flash" viewBox="0 0 50 44"><path fill="#ff765d" d="M1 26 4 0l12 2-7 25ZM17 29 30 6l9 9-16 19ZM28 38l18-10 2 12-19 3Z"/></svg>';
-  const cover = item.cover.cloneNode();
-  cover.draggable = false;
-  cover.alt = '';
-  paper.querySelector('.hand-picture').append(cover);
-  paper.querySelector('.hand-title').textContent = item.title;
-  paper.querySelector('.hand-number').textContent = item.number;
+  const paper = document.getElementById('spell-face').content.firstElementChild.cloneNode(true);
+  paper.dataset.print = scene || 'star';
+  const title = paper.querySelector('.hand-title');
+  title.textContent = item.title;
+  // Allow the space of two Latin letters for a full-width character.
+  const labelWidth = item.title.replace(/[^\x00-\x7f]/g, 'xx').length;
+  title.classList.toggle('long-name', labelWidth > 17);
+  const number = paper.querySelector('.hand-number');
+  number.textContent = item.number;
+  number.classList.toggle('hundreds', item.number.length > 2);
+  paper.querySelector('.hand-kind').textContent = { games: 'GAME', vr: 'VR', apps: 'APP' }[category] || 'POP';
   const sticker = item.card.querySelector('.token').cloneNode();
   sticker.className = 'hand-seal';
+  sticker.alt = '';
   paper.append(sticker);
   button.append(paper);
   return button;
@@ -104,16 +114,14 @@ export function mountHand(viewport, books, route) {
     pending = 0;
     if (!layout || !active || !viewport.clientWidth) return;
     const w = viewport.clientWidth;
-    const radius = Math.max(layout.step * 1.5,
-      Math.min(w / 2 - layout.step / 2 - 10, layout.step * (items.length - 1) / 2));
     // Only the visible portion of a long hand needs to move as it scrolls.
     const first = Math.max(0, Math.floor((viewport.scrollLeft - layout.inset) / layout.step) - 1);
     const last = Math.min(items.length, first + Math.ceil(w / layout.step) + 3);
     for (let i = first; i < last; i++) {
-      const x = Math.max(-1, Math.min(1, (center(i) - w / 2) / radius));
+      const { tilt, bow } = fanPose(center(i), items.length, w, layout.step);
       const style = items[i].thumb.style;
-      style.setProperty('--tilt', (x * 12).toFixed(2) + 'deg');
-      style.setProperty('--bow', (x * x * layout.step * .18).toFixed(2) + 'px');
+      style.setProperty('--tilt', tilt.toFixed(2) + 'deg');
+      style.setProperty('--bow', bow.toFixed(2) + 'px');
     }
     route(center(items.indexOf(active)));
   }
@@ -123,7 +131,7 @@ export function mountHand(viewport, books, route) {
     if (i < 0 || !layout) return;
     const x = center(i);
     const w = viewport.clientWidth;
-    if (x < layout.step * .55 || x > w - layout.step * .55) {
+    if (x < layout.step * .68 || x > w - layout.step * .68) {
       viewport.scrollLeft += x - w / 2;
     }
   }
@@ -132,7 +140,7 @@ export function mountHand(viewport, books, route) {
     if (!active || !viewport.clientWidth) return;
     layout = dimensions(items.length, viewport.clientWidth, window.innerHeight);
     row.style.width = layout.length + 'px';
-    viewport.style.setProperty('--slot', layout.step + 'px');
+    viewport.parentElement.style.setProperty('--slot', layout.step + 'px');
     locate(active);
     arrange();
   }

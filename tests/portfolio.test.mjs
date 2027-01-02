@@ -97,6 +97,60 @@ test('the album offers a hand and a draw, with no view switch or paging arrows',
   assert.equal((html.match(/\bdata-spin\b/g) || []).length, 1, 'Keep only the home capsule machine');
 });
 
+test('the printed hand uses a reusable illustrated face, with a title, number and suit', () => {
+  const face = html.match(/<template id="spell-face">([\s\S]*?)<\/template>/)?.[1];
+  assert.ok(face);
+  for (const part of ['hand-art', 'hand-title', 'hand-number', 'hand-kind']) {
+    assert.ok(face.includes('class="' + part + '"'), part);
+  }
+  assert.match(face, /href="#spell-frame"/);
+  assert.ok(html.includes('id="spell-frame"'));
+  const css = readFileSync('app/css/journey.css', 'utf8');
+  assert.match(css, /spell-cards\.webp/);
+  for (const [, name] of html.matchAll(/data-scene="([^"]+)"/g)) {
+    assert.ok(css.includes('[data-print="' + name + '"]'), 'Missing card art for ' + name);
+  }
+});
+
+test('About and the game library have independent main navigation and bilingual content', () => {
+  const nav = html.match(/<nav\b[\s\S]+?<\/nav>/)?.[0];
+  const home = html.match(/<main id="home"[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  for (const id of ['about', 'games']) {
+    assert.match(nav, new RegExp('<a class="nav-link" href="#' + id + '"'));
+    assert.match(home, new RegExp('<section [^>]*id="' + id + '"[^>]*aria-labelledby="' + id + '-title"'));
+  }
+  assert.match(home, /<section id="about"[^>]*>[\s\S]*?<\/section>\s*<section [^>]*id="games"/);
+  const bio = home.split('<section id="about"')[1].split('</section>')[0];
+  assert.match(bio, /class="skills"/);
+  assert.doesNotMatch(bio, /<details|class="notebook"|class="principles"/);
+  const library = home.match(/<section [^>]*id="games"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.doesNotMatch(library, /class="entry"|class="project-card|data-category|data-filter/);
+  for (const [button] of library.matchAll(/<button [^>]*class="cartridge"[^>]*>[\s\S]*?<\/button>/g)) {
+    assert.match(button, /data-tape="[^"]+"/);
+    assert.match(button, /class="tape-name" data-zh="[^"]+">[^<]+</);
+    for (const [label] of button.matchAll(/<span class="tape-(?:genre|note)"[^>]*>[^<]*</g)) {
+      assert.match(label, /data-zh="[^"]+">[^<]+</);
+    }
+  }
+});
+
+test('the visible hand arcs symmetrically and a lone card stays upright', () => {
+  for (const count of [1, 2, 3, 8, 39, 105]) {
+    for (const width of [320, 390, 720, 1440]) {
+      const { step } = hand.dimensions(count, width, 844);
+      const center = hand.fanPose(width / 2, count, width, step);
+      assert.equal(center.bow, 0);
+      assert.equal(center.tilt, 0);
+      const a = hand.fanPose(0, count, width, step);
+      const b = hand.fanPose(width, count, width, step);
+      assert.equal(a.bow, b.bow);
+      assert.equal(a.tilt + b.tilt, 0);
+      assert.ok(a.bow < step / 2 && b.tilt < 25);
+      assert.equal(a.bow > 0 && a.tilt < 0, count > 1);
+    }
+  }
+});
+
 test('each shuffle visits the whole category before repeating, including across rounds', () => {
   const deck = hand.makeDeck(() => .37);
   assert.equal(deck.draw([], null), undefined);

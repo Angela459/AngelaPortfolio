@@ -49,12 +49,6 @@
   .works .title { font-size: 9.64vw; }
   .draw-label small { font-size: 10px; }
 }
-.hand-card:hover .hand-picture, .hand-card.highlighted .hand-picture {
-  background: #fff;
-  box-shadow: 0 0 0 1.5px var(--ink),0 0 0 4px #fff9;
-}
-.hand-card:hover .hand-seal { animation: pop-seal .36s var(--spring); }
-@keyframes pop-seal { 0% { scale: .84; rotate: -22deg; } 75% { scale: 1.14; } }
 .hand-card.lifting .hand-paper { opacity: .3; scale: .82; translate: 0 5%; rotate: 0deg; }
 .hand-card.lifting .hand-flash { display: none; }
 .hand-card .hand-paper::after {
@@ -70,8 +64,6 @@
   max-width: none; pointer-events: none;
 }
 .playing-card {
-  --slot: 113px;
-  width: calc(var(--slot) * 1.056);
   aspect-ratio: 200 / 274;
   position: absolute; translate: -50% -50%;
   perspective: 1100px;
@@ -89,7 +81,6 @@
 }
 .card-rotor .hand-paper { transform: translateZ(1.25px); transition: none; }
 .card-rotor .card-back { transform: rotateY(180deg) translateZ(1.25px); }
-.card-rotor .hand-title { font-size: clamp(10px,calc(var(--slot) * .132),24px); }
 .card-rotor .hand-flash { display: none; }
 .card-rotor > *::after, .mystery .card-back::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
@@ -128,17 +119,14 @@
    project links. The spine fits between them in place of the flight path. */
 .double-binding, .hand-tip, .paired :is(.waypoint,.route,.hand-tip) { display: none; }
 [data-layout="journey"] .journey-field:not(.single,.paired) .hand-tip {
-  position: absolute; top: 100%; left: 50%; translate: -50% 0;
+  position: absolute; top: calc(100% - var(--slot) * .53); left: 50%; translate: -50% 0; pointer-events: none;
   display: flex; align-items: center; gap: .55em;
   width: max-content; font: 600 clamp(12px,1.1vw,17px)/1.2 var(--text);
   color: #4e426c; white-space: nowrap; user-select: none;
 }
 .hand-tip svg { width: 2.15em; flex: none; animation: sway-cards 3s infinite; }
-@media (min-width: 930px) and (min-aspect-ratio: 29/20) {
-  [data-layout="journey"] .journey-field:not(.single,.paired) .hand-tip {
-    top: calc(100% - min(2.2svh,24px));
-    pointer-events: none;
-  }
+@media (max-width: 929px) {
+  [data-layout="journey"] .journey-field:not(.single,.paired) .hand-tip { top: calc(100% - var(--slot) * .14); }
 }
 @keyframes sway-cards { 0%,60%,100% { rotate: -5deg; } 70% { rotate: 6deg; } 78% { rotate: -8deg; } 88% { rotate: 4deg; } }
 .drawing .traveler { z-index: 6; }
@@ -190,8 +178,8 @@
   margin: 0; grid-area: link; align-self: center; justify-self: center;
   padding: .51em .8em; font-size: clamp(13px,1.4cqw,17px); min-height: 39px;
 }
-.paired .hand-card[aria-pressed=true]:has(+ [aria-pressed=true]) .hand-paper { translate: -4% -13%; }
-.paired .hand-card[aria-pressed=true] + [aria-pressed=true] .hand-paper { translate: 4% -13%; }
+.paired .hand-card[aria-pressed=true]:where(:has(~ [aria-pressed=true])) .hand-paper { translate: -5% -13%; }
+.paired :where(.hand-card[aria-pressed=true]) ~ .hand-card[aria-pressed=true] .hand-paper { translate: 5% -13%; }
 .paired .traveler { width: 12%; left: 50%; }
 .paired .traveler .tug { white-space: nowrap; }
 .paired .hand-card[aria-pressed="true"] .hand-paper {
