@@ -90,6 +90,8 @@ const hand = await import('data:text/javascript;base64,' +
 test('the hand keeps its gestures and drops the blind draw and the capsule machine', () => {
   const album = html.slice(html.indexOf('<section id="works"'), html.indexOf('<section id="games"'));
   assert.match(album, /class="hand-row"/);
+  assert.doesNotMatch(album, /traveler|class="reader"|class="doze"|travel-help/);
+  assert.match(album, /class="split-pair"/);
   assert.match(album, /class="double-binding"/);
   assert.match(album, /class="cast-stage" aria-hidden="true"/);
   assert.match(album, /aria-describedby="hand-help"/);
@@ -113,7 +115,7 @@ test('the hand uses the original project covers with a title, number and suit', 
   assert.doesNotMatch(css, /spell-cards/);
 });
 
-test('both home links lead to a separate section with two routes to the two-page text list', () => {
+test('both home links lead to a separate section with two routes to a continuous text list', () => {
   const nav = html.match(/<nav\b[\s\S]+?<\/nav>/)?.[0];
   assert.match(nav, /href="#works"[\s\S]+href="#games"[\s\S]+href="#about"/);
   const actions = html.match(/<div class="actions">([\s\S]+?)<\/div>/)?.[1];
@@ -127,14 +129,17 @@ test('both home links lead to a separate section with two routes to the two-page
   assert.match(library, /class="back" href="\.\/#games"/);
   assert.match(library, /class="project-menu"/);
   assert.match(library, /<h1 data-zh="我玩过的游戏">Games I’ve played<\/h1>/);
-  assert.deepEqual([...library.matchAll(/class="sheet" id="([^"]+)"/g)].map(m => m[1]), ['sheet-1', 'sheet-2']);
-  assert.deepEqual([...library.matchAll(/aria-controls="(sheet-\d+)"/g)].map(m => m[1]), ['sheet-1', 'sheet-2']);
-  assert.doesNotMatch(library, /<(?:img|canvas|video|picture|select|details)\b|class="project-card|data-filter|data-tape/);
-  const sections = [...library.matchAll(/<section class="genre" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.doesNotMatch(library, /class="sheet"|library-pages|swipe-cue|sheet-\d|data-pages/);
+  assert.match(library, /class="bookmark" role="slider"[^>]*aria-controls="list"/);
+  assert.match(library, /class="rider"[\s\S]*?class="magic-seat"[\s\S]*?class="reader"[\s\S]*?class="doze"/);
+  const list = library.slice(library.indexOf('<div id="list"'));
+  assert.doesNotMatch(list, /<(?:img|canvas|video|picture|select|details)\b|class="project-card|data-filter|data-tape/);
+  const script = readFileSync('app/js/games.js', 'utf8');
+  assert.doesNotMatch(script, /scrollLeft|addEventListener\('wheel'|scrollTo\(\{\s*left:/);
+  assert.match(script, /window\.addEventListener\('scroll'/);
+  assert.match(script, /bookmark\.setAttribute\('aria-valuenow'/);
+  const sections = [...list.matchAll(/<section class="genre" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
   assert.ok(sections.length > 1);
-  const groups = library.split(/<div class="sheet" /).slice(1);
-  for (const sheet of groups) assert.match(sheet, /class="spread">\s*<section class="genre"/);
-  assert.ok(groups[1].includes('id="handheld"'));
   assert.equal(new Set(sections.map(m => m[1])).size, sections.length);
   const titles = [new Set(), new Set()];
   for (const [, id, section] of sections) {
@@ -209,7 +214,8 @@ test('each hidden game has a title in the library, its own icon, and exactly one
   }
   const targets = [...pages.matchAll(/<button [^>]*data-find="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(targets.sort(), games.map(g => g.id).sort());
-  for (const sheet of library.split(/<div class="sheet" /).slice(1)) assert.match(sheet, /data-find=/);
+  assert.match(library, /id="puzzles"[\s\S]*?data-find="portal"/);
+  assert.match(library, /id="handheld"[\s\S]*?data-find="rhythm"/);
   assert.equal(new Set(games.map(item => item.stamp)).size, games.length);
   for (const item of games) {
     const [en, zh] = item.title;
@@ -246,6 +252,73 @@ test('stamp progress survives reordering, restores across pages and never counts
   assert.deepEqual([...home.seen], [games[0], games.at(-1)]);
   assert.equal(collection('portraits', portraits).seen.size, 0);
   assert.equal(shelf.seen.size, 2);
+});
+
+const puzzle = await import('data:text/javascript;base64,' +
+  readFileSync('app/js/puzzles.js').toString('base64'));
+
+test('a portal must pass through all nine cells without wrapping around a row', () => {
+  const { trace, setup, bends } = puzzle;
+  assert.deepEqual(trace(setup), { path: [0], solved: false });
+  const route = [1, 2, 1, 1, 3, 0, 0, 1, 3];
+  assert.deepEqual(trace(route), { path: [0, 1, 4, 3, 6, 7, 8, 5, 2], solved: true });
+  // Verify every physically distinct board, including wall exits and loops.
+  let solutions = 0;
+  function enumerate(cells) {
+    if (cells.length === 9) {
+      const { path, solved } = trace(cells);
+      if (solved) solutions++;
+      if (path.length > 9 || new Set(path).size !== path.length) assert.fail('repeated cell');
+      for (let i = 1; i < path.length; i++) {
+        if (Math.abs(path[i] - path[i - 1]) === 1) {
+          assert.equal(Math.floor(path[i] / 3), Math.floor(path[i - 1] / 3));
+        }
+      }
+      return;
+    }
+    const turns = bends[cells.length] === 2 ? 2 : 4;
+    for (let i = 0; i < turns; i++) enumerate([...cells, i]);
+  }
+  enumerate([]);
+  assert.equal(solutions, 1);
+});
+
+test('fire progresses through real wordmark spells and retains the completed star lock', () => {
+  const { constellation, skies } = puzzle;
+  const spellSource = readFileSync('app/js/spells.js', 'utf8');
+  let step = 0;
+  for (const spell of skies.slice(0, 3)) {
+    assert.ok(spellSource.includes("['" + spell + "'"));
+    assert.equal(constellation(step, 'paper', 'day'), step);
+    step = constellation(step, 'spell', spell);
+  }
+  assert.equal(constellation(1, 'spell', skies[0]), 1);
+  assert.equal(constellation(2, 'spell', 'petal'), 0);
+  assert.equal(step, 3);
+  for (const paper of skies.slice(3)) {
+    assert.ok(html.includes('data-paper="' + paper + '"'));
+    assert.equal(constellation(step, 'paper', 'day'), 3);
+    assert.equal(constellation(step, 'spell', 'crystal'), step);
+    step = constellation(step, 'paper', paper);
+  }
+  assert.equal(step, 6);
+  assert.equal(constellation(step, 'paper', 'day'), 6);
+});
+
+test('partial puzzle saves are independent, validated and safe to replay', () => {
+  const { restorePuzzle, setup, mirror } = puzzle;
+  assert.equal(mirror(0), 'RLRR');
+  assert.equal(mirror(1), 'RLRRL');
+  assert.deepEqual(restorePuzzle('rhythm', { round: 1, taps: 'RLR' }), { replay: false, round: 1, taps: 'RLR' });
+  assert.equal(restorePuzzle('rhythm', { round: 0, taps: 'LR' }).taps, '');
+  assert.equal(restorePuzzle('fire', { step: 18 }).step, 0);
+  assert.equal(restorePuzzle('fire', { step: 4 }).step, 4);
+  assert.deepEqual(restorePuzzle('spire', { actions: ['pair', 'turn', 'turn', 'removed'] }).actions, ['turn', 'pair']);
+  const restored = restorePuzzle('portal', { replay: true, cells: [0, 1, null, -1] });
+  assert.equal(restored.replay, true);
+  assert.deepEqual(restored.cells, setup);
+  restored.cells[0] = 0;
+  assert.notEqual(setup[0], 0);
 });
 
 test('the visible hand arcs symmetrically and a lone card stays upright', () => {
@@ -322,7 +395,7 @@ test('the mage has registered transparent poses and the share preview is ready',
   ]);
   const exported = [...assets].filter(path => path.startsWith('app/img/mage/'));
   assert.equal(exported.length, poses.size);
-  const tags = html.match(/<img [^>]*src="app\/img\/mage\/[^>]+>/g);
+  const tags = pages.match(/<img [^>]*src="app\/img\/mage\/[^>]+>/g);
   // The blink and expression frames must refresh along with the base artwork.
   const version = tags[0].match(/\.webp(\?v=[\w-]+)"/)?.[1];
   assert.ok(version && tags.every(tag => tag.includes('.webp' + version + '"')));

@@ -1,22 +1,21 @@
 import { t } from './i18n.js?v=pop1';
 import { effect, motionEnabled } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=stamp1';
-import { createCast } from './cast.js?v=stamp1';
-import { cycle, gestureStep, charge } from './hand.js?v=stamp1';
+import { createCast } from './cast.js?v=arc1';
+import { cycle, gestureStep, charge } from './hand.js?v=arc1';
 
 const ease = 'cubic-bezier(.2,.78,.2,1)';
 const bounds = node => node.getBoundingClientRect();
-const middle = rect => ({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
 
-export function mountFlight({ field, traveler, hand, getBooks, current, choose, sparkle }) {
+export function mountFlight({ field, hand, getBooks, current, choose }) {
   const grid = field.querySelector('.project-grid');
   const rack = field.querySelector('.hand');
   const cast = createCast(field, animate);
-  const hint = traveler.querySelector('.tug');
-  const nap = traveler.querySelector('.doze');
+  const hint = field.querySelector('.cast-hint');
+  const split = field.querySelector('.split-pair');
   const byButton = new Map(getBooks().map(item => [item.thumb, item]));
   const running = new Set();
-  let grip, suppress, sleep, swoop, edgeTimer, preview;
+  let grip, suppress, edgeTimer, preview;
   let press, chargeFrame;
 
   function animate(node, frames, duration, delay = 0, easing = ease) {
@@ -36,32 +35,6 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
     grid.querySelector('.departing')?.classList.remove('departing');
   }
 
-  function wake() {
-    clearTimeout(sleep);
-    traveler.classList.remove('napping');
-    if (motionEnabled() && !grip && !traveler.matches(':focus-visible')) {
-      sleep = setTimeout(() => {
-        if (nap.naturalWidth) traveler.classList.add('napping');
-      }, 9600);
-    }
-  }
-
-  function update() {
-    const items = getBooks();
-    traveler.hidden = items.length < 2;
-    if (items.length > 1) {
-      const pair = field.classList.contains('paired');
-      traveler.setAttribute('aria-label', pair ? t('Separate the cards', '拆开双卡') : t('Fly to ', '飞往') + cycle(items, current()).title);
-      hint.textContent = pair ? t('Split', '拆牌') : t('Swipe', '左右滑');
-    }
-    wake();
-  }
-
-  function drawHint(item) {
-    if (field.classList.contains('paired')) return;
-    hint.textContent = item ? t('Hold to cast', '按住蓄力') : t('Swipe', '左右滑');
-  }
-
   function throwOut(old, dir, dx) {
     if (!old) return;
     old.entry.classList.add('departing');
@@ -76,23 +49,9 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
 
   function show(old, item, options = {}) {
     clearFlight();
-    update();
     if (!motionEnabled() || !field.offsetWidth) return;
-    const { start, dir = 1, dx = 0, flight } = options;
-    if (!start && old !== item) throwOut(old, dir, dx);
-    const impact = cast.play(item, options);
-    const flying = flight || { x: dir * -12, y: -8 };
-    const landing = animate(traveler, [
-      { translate: flying.x + 'px ' + flying.y + 'px', rotate: '0deg' },
-      { translate: '0 -18px', rotate: '-5deg', offset: .63 },
-      { translate: '0 5px', rotate: '3deg', offset: .81 },
-      { translate: '0 0', rotate: '0deg' }
-    ], impact + 267);
-    const at = bounds(item.book), base = bounds(field);
-    if (landing) landing.onfinish = () => sparkle(at.right - base.left - 30, at.top - base.top + 13, 5);
-    clearTimeout(swoop);
-    traveler.classList.add('swoop');
-    swoop = setTimeout(() => traveler.classList.remove('swoop'), impact + 267);
+    if (!options.start && old !== item) throwOut(old, options.dir || 1, options.dx || 0);
+    cast.play(item, options);
   }
 
   function indicate(item) {
@@ -116,19 +75,10 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
       const old = rack.scrollLeft;
       rack.scrollLeft += dir * current().thumb.offsetWidth;
       if (old === rack.scrollLeft) return;
-      if (d.lift) pointStack(d);
-      else pointGuide(d);
+      pointStack(d);
       if (d.edge === dir) edgeTimer = setTimeout(advance, 230);
     }
-    edgeTimer = setTimeout(advance, d.lift ? 345 : 230);
-  }
-
-  function pointGuide(d) {
-    const x = d.lastX;
-    const item = hand.atPointer(x);
-    indicate(item);
-    hint.textContent = item.number + ' · ' + item.title;
-    followEdge(d);
+    edgeTimer = setTimeout(advance, 345);
   }
 
   function pointStack(d) {
@@ -167,10 +117,8 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
         d.book.card.style.translate = '';
       }
     }
-    field.classList.remove('drawing', 'swiping', 'guiding', 'linking');
-    traveler.style.translate = '';
+    field.classList.remove('drawing', 'swiping', 'linking');
     indicate();
-    update();
   }
 
   function energize(d) {
@@ -200,20 +148,16 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
       d.item.thumb.classList.add('lifting');
       field.classList.add('drawing');
       energize(d);
-    } else if (d.kind === 'guide') {
-      wake();
-      d.start = middle(bounds(traveler));
-      field.classList.add('guiding');
     } else field.classList.add('swiping');
   }
 
   function begin(e) {
     suppress = false;
-    if (grip || e.button || !e.isPrimary || e.target.closest('.peel,.turn-page,[data-find]')) return;
+    if (grip || e.button || !e.isPrimary || e.target.closest('.peel,.turn-page,.split-pair,[data-find]')) return;
     const thumb = e.target.closest('.hand-card');
-    const area = e.target.closest('.project-grid,.traveler,.hand');
+    const area = e.target.closest('.project-grid,.hand');
     if (!area || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (!thumb && getBooks().length < 2)) return;
-    const kind = area === grid ? 'slide' : area === traveler ? 'guide' : 'hand';
+    const kind = area === grid ? 'slide' : 'hand';
     if (kind === 'hand' && field.querySelector('.dealing .entering')) clearFlight();
     const now = performance.now();
     const d = grip = {
@@ -252,12 +196,7 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
     d.lastTime = now;
     d.lastX = e.clientX;
     d.lastY = e.clientY;
-    if (d.kind === 'guide') {
-      const limit = Math.min(115, innerWidth * .29);
-      d.flight = { x: clamp(dx, limit - d.start.x, innerWidth - limit - d.start.x), y: clamp(dy, -31, 36) };
-      traveler.style.translate = d.flight.x + 'px ' + d.flight.y + 'px';
-      pointGuide(d);
-    } else if (d.kind === 'lift') {
+    if (d.kind === 'lift') {
       if (dy < -26) d.retracted = true;
       pointStack(d);
     } else if (d.kind === 'hand') {
@@ -297,15 +236,14 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
     } else if (origin && d.armed) {
       choose(d.item, { start: origin, power: Math.max(.48, d.power) });
     } else if (pick && pick !== d.book) {
-      choose(pick, { start: bounds(pick.paper), flight: d.flight });
+      choose(pick, { start: bounds(pick.paper) });
     }
   }
 
   function cancel() {
     reset();
+    cast.resetChain();
     clearFlight();
-    clearTimeout(swoop);
-    traveler.classList.remove('swoop');
   }
 
   document.addEventListener('keydown', e => {
@@ -334,16 +272,10 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
   field.addEventListener('lostpointercapture', e => {
     if (grip?.id === e.pointerId && e.target === field) reset();
   });
-  traveler.addEventListener('click', () => {
-    if (field.classList.contains('paired')) choose(current(), { fold: true });
-    else choose(cycle(getBooks(), current()));
+  split.addEventListener('click', () => {
+    choose(current(), { fold: true });
+    current().thumb.focus({ preventScroll: true });
   });
-  traveler.addEventListener('focus', wake);
-  traveler.addEventListener('pointerenter', wake);
-  rack.addEventListener('pointerover', e => {
-    if (!grip && e.pointerType === 'mouse') drawHint(byButton.get(e.target.closest('.hand-card')));
-  });
-  rack.addEventListener('pointerleave', () => { if (!grip) drawHint(); });
   rack.addEventListener('click', e => {
     const item = byButton.get(e.target.closest('.hand-card'));
     if (item) choose(item, {
@@ -354,9 +286,14 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const items = getBooks();
     if (grip) return;
+    const focused = byButton.get(e.target.closest('.hand-card'));
+    if (e.shiftKey && e.key === ' ' && focused) {
+      e.preventDefault();
+      if (!e.repeat) choose(focused, { start: bounds(focused.paper), power: 1 });
+      return;
+    }
     if (items.length < 2) return;
     let target, dir = 1;
-    const focused = byButton.get(e.target.closest('.hand-card'));
     if (e.shiftKey && e.key === 'Enter' && focused && focused !== current()) {
       e.preventDefault();
       choose(focused, { start: bounds(focused.paper), pair: current(), power: 1 });
@@ -397,10 +334,14 @@ export function mountFlight({ field, traveler, hand, getBooks, current, choose, 
     const box = bounds(card);
     const x = Math.round((e.clientX - box.left) * 100 / box.width);
     const y = Math.round((e.clientY - box.top) * 100 / box.height);
+    if (motionEnabled()) {
+      card.style.setProperty('--pitch', (50 - y) * .19 + 'deg');
+      card.style.setProperty('--yaw', (x - 50) * .25 + 'deg');
+    }
     card.style.setProperty('--light', x + '% ' + y + '%');
   });
   document.addEventListener('motionchange', cancel);
-  return { show, update, cancel, dealHand() {
+  return { show, cancel, dealHand() {
     if (!grip) cast.dealHand(getBooks());
   } };
 }

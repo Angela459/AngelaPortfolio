@@ -70,7 +70,7 @@ function makeCard(item) {
   return button;
 }
 
-export function mountHand(viewport, books, route) {
+export function mountHand(viewport, books) {
   const row = viewport.querySelector('.hand-row');
   let items = [];
   let layout;
@@ -99,7 +99,6 @@ export function mountHand(viewport, books, route) {
       style.setProperty('--tilt', tilt.toFixed(2) + 'deg');
       style.setProperty('--bow', bow.toFixed(2) + 'px');
     }
-    route(center(items.indexOf(active)));
   }
 
   function locate(item) {

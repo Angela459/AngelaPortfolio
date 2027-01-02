@@ -1,10 +1,11 @@
 import { preference, t } from './i18n.js?v=pop1';
 import { effect, motionEnabled, toss } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=stamp1';
-import { initSpells } from './spells.js?v=stamp1';
-import { collection, portraits, games, readIds, hideGames } from './collection.js?v=stamp1';
-import { ticketRoom } from './ticket.js?v=stamp1';
-import { makeAtlas } from './atlas.js?v=stamp1';
+import { initSpells } from './spells.js?v=arc1';
+import { collection, portraits, games, readIds } from './collection.js?v=arc1';
+import { initHunt } from './hunt.js?v=arc1';
+import { ticketRoom } from './ticket.js?v=arc1';
+import { makeAtlas } from './atlas.js?v=arc1';
 
 const bookmarkKey = 'Snowelle.bookmarks.v1';
 const $ = s => document.querySelector(s);
@@ -130,7 +131,7 @@ export function initPlay(cards) {
   const marked = new Set(readIds(bookmarkKey).map(id => byId.get(id)).filter(Boolean));
   const byCard = new Map(items.map(item => [item.card, item]));
   let active;
-  const launcher = initSpells();
+  const launcher = initSpells(spell => hunt.sky('spell', spell));
   const room = ticketRoom({
     onAtlas: openAtlas,
     reset: () => launcher.reset(),
@@ -139,6 +140,7 @@ export function initPlay(cards) {
     }
   });
   const guide = makeAtlas(atlas, shelves, (shelf, item, origin) => {
+    if (shelf === shelves.games) return hunt.inspect(item, origin);
     const fresh = shelf.group === 'portraits' && shelf.collect(item);
     if (fresh) updateAlbum();
     room.ticket(shelf, item, fresh, origin);
@@ -206,9 +208,7 @@ export function initPlay(cards) {
   document.querySelectorAll('[data-atlas]').forEach(btn => {
     btn.addEventListener('click', () => openAtlas(btn.classList.contains('my-stamp') ? active : undefined));
   });
-  hideGames(shelves.games, (game, fresh, button) => {
-    room.ticket(shelves.games, game, fresh, button.getBoundingClientRect());
-  }, () => {
+  const hunt = initHunt(shelves.games, room, () => {
     shelves.works.restore();
     shelves.portraits.restore();
     updateAlbum();
@@ -216,6 +216,7 @@ export function initPlay(cards) {
 
   return {
     openAtlas,
+    onMove: hunt.move,
     discover(card) {
       const item = byCard.get(card);
       if (item) collect(item);

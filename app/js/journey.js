@@ -1,25 +1,20 @@
 import { t, translate } from './i18n.js?v=pop1';
 import { effect, motionEnabled, scrollBehavior } from './motion.js?v=motion2';
 import { clamp } from './kinetics.js?v=stamp1';
-import { mountHand } from './hand.js?v=stamp1';
-import { mountFlight } from './flight.js?v=stamp1';
-import { charmParticle } from './spells.js?v=stamp1';
+import { mountHand } from './hand.js?v=arc1';
+import { mountFlight } from './flight.js?v=arc1';
+import { charmParticle } from './spells.js?v=arc1';
 
 const $ = s => document.querySelector(s);
 const works = $('#works');
 const field = $('.journey-field');
 const plate = $('#pop-book');
-const traveler = $('.traveler');
+const tower = $('.tower');
 const trail = $('.route-trail');
-const gem = $('.waypoint');
-const path = $('.route');
 const flight = $('.page-flight');
 const glider = flight.querySelector('.glider');
 const tails = flight.querySelector('.flight-tails');
-const reader = traveler.querySelector('.reader');
-const stacked = matchMedia('(max-width: 623px)');
-
-function makeBook(card, index, openProject, discover) {
+function makeBook(card, index, openProject, discover, onMove) {
   const entry = card.closest('.entry');
   const cover = card.querySelector('.cover > img:not(.token)');
   const story = entry.querySelector('template').content;
@@ -110,6 +105,7 @@ function makeBook(card, index, openProject, discover) {
   async function flip(direction = 1) {
     if (flipping || total < 2) return;
     flipping = true;
+    onMove('turn');
     const next = (current + direction + total) % total;
     const outgoing = image.lastElementChild;
     const incoming = spread(next);
@@ -170,7 +166,7 @@ function sparkle(x, y, count = 1) {
   }
 }
 
-// A flipped photo sends a paper plane back to the reader.
+// A flipped photo sends a paper plane to the card tower.
 let trip;
 function stopFlight() {
   trip?.cancel();
@@ -180,9 +176,9 @@ function stopFlight() {
 
 function sendPage(book) {
   if (!motionEnabled() || !glider.animate || !CSS.supports('offset-path', 'path("M0 0L1 1")')) return;
-  const a = reader.getBoundingClientRect();
+  const a = tower.getBoundingClientRect();
   const b = book.getBoundingClientRect();
-  if (!a.width || !b.width || b.bottom < 0 || b.top > innerHeight || traveler.hidden) return;
+  if (!a.width || !b.width || b.bottom < 0 || b.top > innerHeight || a.bottom < 0) return;
   if (Math.abs(a.y - b.y) > b.height * 1.3) return;
   stopFlight();
   const base = field.getBoundingClientRect();
@@ -229,57 +225,20 @@ function sendPage(book) {
   };
 }
 
-// Connect the courier to the selected card, including when the hand is scrolling.
-function traceCard(x) {
-  if (!field.offsetWidth || traveler.hidden || field.classList.contains('paired')) return;
-  const w = field.clientWidth;
-  const left = traveler.offsetLeft;
-  const top = traveler.offsetTop + traveler.offsetHeight * .38;
-  const card = field.querySelector('.hand-card[aria-pressed="true"]');
-  if (!card) return;
-  const rack = field.querySelector('.hand');
-  const y = rack.offsetTop + card.offsetTop + 7;
-  const bend = field.querySelector('.project-grid').offsetHeight;
-  const end = clamp(x + rack.offsetLeft, -30, w + 30);
-  let d, gemX, gemY;
-  if (stacked.matches) {
-    const edge = w * 1.034;
-    d = 'M' + left + ' ' + top + ' C' + [edge, top + 5, edge, top + 17, edge, top + 62] +
-      ' V' + (bend - 10) + ' Q' + [edge, bend + 15, edge - 30, bend + 15] +
-      ' C' + [edge - 46, bend + 15, end, bend + 12, end, y];
-    gemX = edge;
-    gemY = top + 78;
-  } else {
-    const mid = bend - w * .026;
-    const span = mid - top;
-    d = 'M' + left + ' ' + top + ' C' + [left + w * .037, top + span * .36,
-      left, top + span * .76, left, mid] +
-      ' C' + [left, bend + w * .046, end, bend + 2, end, y];
-    gemX = left + w * .009;
-    gemY = top + span * .69;
-  }
-  path.querySelectorAll('path').forEach(line => line.setAttribute('d', d));
-  gem.style.left = gemX + 'px';
-  gem.style.top = gemY + 'px';
-}
-
-export function initJourney(cards, openProject, discover) {
-  const books = cards.map((card, i) => makeBook(card, i, openProject, discover));
+export function initJourney(cards, openProject, discover, onMove) {
+  const books = cards.map((card, i) => makeBook(card, i, openProject, discover, onMove));
   const grid = field.querySelector('.project-grid');
   const rack = field.querySelector('.hand');
   const status = field.querySelector('.hand-status');
-  const hand = mountHand(rack, books, traceCard);
+  const hand = mountHand(rack, books);
   let visible = books;
   let active, partner;
   const controls = mountFlight({
-    field, hand, traveler, getBooks: () => visible, current: () => active, choose, sparkle
+    field, hand, getBooks: () => visible, current: () => active, choose
   });
 
   function resize() {
     if (!active || !field.offsetWidth) return;
-    traveler.style.top = (partner ? grid.offsetHeight * (stacked.matches ? .48 : .39) : stacked.matches
-      ? active.book.offsetTop + active.book.offsetHeight * .39
-      : grid.offsetHeight * .415) + 'px';
     hand.resize();
   }
 
@@ -316,7 +275,10 @@ export function initJourney(cards, openProject, discover) {
     // Only a deliberate card selection or preview counts. Filtering and restoring the hand are passive.
     if (!options.fold) {
       discover(book.card);
-      if (options.pair) discover(options.pair.card);
+      if (options.pair) {
+        discover(options.pair.card);
+        onMove('pair');
+      } else if (options.power >= .98) onMove('charge');
     }
     // A hand near the top of a small viewport can have its book offscreen.
     if (options.start || document.activeElement?.matches('.hand-card')) {
@@ -371,7 +333,6 @@ export function initJourney(cards, openProject, discover) {
     if (book) present(book);
     hand.filter(visible, book);
     if (preferred && !animate) pairWith(visible.find(p => p.card.dataset.slug === history.state?.companion));
-    controls.update();
     resize();
     if (!animate || !book) return;
     controls.dealHand();
@@ -384,7 +345,6 @@ export function initJourney(cards, openProject, discover) {
 
   document.addEventListener('languagechange', () => {
     for (const book of books) book.numberPage();
-    controls.update();
     resize();
   });
   document.fonts?.ready.then(resize);

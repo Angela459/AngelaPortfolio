@@ -311,7 +311,7 @@ function splitPanel(view, leftItem, leftFocus, right, elapsed, amount, reveal) {
     const slash = new Path2D();
     trace(slash); paint(c, slash, null, ink, 12); paint(c, slash, null, cream, 7);
     const r = Math.min(w * .095, h * .15) * easeOut(unit((elapsed - 110) / 160));
-    at(c, middle, h * .43, r / 50, -.17, () => {
+    at(c, middle, h * (view.mobile ? .15 : .43), r / 50, -.17, () => {
       paint(c, burst(0, 0, 54, 11, .68), gold, ink, 4.5);
       const cross = path('M-13 -16L13 16M-13 16L13 -16');
       paint(c, cross, null, ink, 18); paint(c, cross, null, '#fe675f', 10);
@@ -323,7 +323,7 @@ function splitPanel(view, leftItem, leftFocus, right, elapsed, amount, reveal) {
 function lettering(view, item, t, phase, side) {
   const { c, w, h, mobile } = view;
   const x = side?.x ?? w * (mobile ? .5 : .711);
-  const y = h * (side ? .803 : mobile ? .798 : .59);
+  const y = h * (side ? .819 : mobile ? .845 : .63);
   const area = w * (side ? .42 : mobile ? .93 : .49);
   const scale = easeOut(unit((phase - .14) / .32));
   if (!scale) return;
@@ -338,7 +338,7 @@ function lettering(view, item, t, phase, side) {
   c.rotate(-.092 + .015 * Math.sin(t / 58));
   c.scale(scale, scale);
   c.font = '100px "Lilita One", Fredoka, sans-serif';
-  const size = Math.min(h * (side ? .133 : mobile ? .106 : .204), area * 100 / Math.max(1, ...lines.map(line => c.measureText(line).width)));
+  const size = Math.min(h * (side ? .128 : mobile ? .097 : .192), area * 100 / Math.max(1, ...lines.map(line => c.measureText(line).width)));
   c.font = size + 'px "Lilita One", Fredoka, sans-serif';
   c.textAlign = 'center'; c.textBaseline = 'middle';
   c.strokeStyle = ink; c.lineWidth = size * .151;
@@ -350,11 +350,67 @@ function lettering(view, item, t, phase, side) {
     c.fillText(lines[i], 0, pos);
   }
   c.restore();
-  if (side) return;
-  const r = Math.min(h * (mobile ? .117 : .176), w * .14) * scale;
-  const badge = { x: mobile ? w * .8 : x, y: h * (mobile ? .46 : .235) };
+  if (side || mobile) return;
+  const r = Math.min(h * .158, w * .14) * scale;
+  const badge = { x, y: h * .217 };
   paint(c, burst(badge.x, badge.y, r * 1.14, 13, .67, t / 1600), gold, ink, 2.7);
   drawToken(c, item, badge, r, Math.sin(t / 93) * .25);
+}
+
+// A paper wing unfolds from each side of the airborne card. The two
+// outer wings of a linked cast share the lightning seam as their hinge.
+function spreadWings(view, focus, span, phase, charged, right) {
+  const { c, mobile } = view;
+  const rise = easeOut(unit((phase - .32) / .21));
+  const fold = ramp(phase, .8, .99);
+  const open = rise * (1 - fold);
+  if (!open) return;
+  const pen = charged ? gold : '#ff87b5';
+  const twist = ramp(phase, .52, .75);
+  const size = span / 200;
+  for (const direction of [-1, 1]) {
+    const pivot = direction === 1 && right ? right.focus : focus;
+    c.save();
+    c.translate(pivot.x, pivot.y);
+    c.scale(direction * size, size);
+    c.translate(73, 14);
+    c.rotate(.98 - open * 1.32 + twist * .28);
+    c.scale(open * (mobile ? .8 : 1), open);
+    const shape = path('M-36 64Q-30 -5 18 -33C54 -57 97 -36 174 -100Q193 -115 188 -91Q184 -44 146 -21L173 -27Q162 13 111 25L143 26Q120 56 65 58Q56 76 10 82Z');
+    c.save();
+    c.translate(0, 9);
+    paint(c, shape, pen, ink, 8);
+    c.restore();
+    paint(c, shape, cream, ink, 6);
+    paint(c, path('M20 35Q42 -5 91 -10M12 61Q38 30 80 28M92 -32Q141 -43 163 -65'), null, '#d9b7f7', 8);
+    paint(c, burst(61, -26, 24, 4, .38, .17), gold, ink, 4);
+    paint(c, burst(125, 9, 13, 4, .38, -.21), pen, ink, 3);
+    c.restore();
+  }
+}
+
+function impactLines(view, point, span, phase, color) {
+  const { c } = view;
+  const grow = unit((phase - .4) / .25);
+  const fade = 1 - ramp(phase, .67, .93);
+  if (!grow || !fade) return;
+  c.save();
+  c.translate(point.x, point.y);
+  c.scale(span, span);
+  c.rotate(phase * .39);
+  c.globalAlpha = fade;
+  // The thin white ring rushes ahead of the ink and confetti.
+  const r = easeOut(grow);
+  circle(c, 0, 0, r * .88, null, cream, (1 - grow) * .08 + .004);
+  c.setLineDash([.13, .049]);
+  circle(c, 0, 0, r * .737, null, color, .023);
+  c.setLineDash([]);
+  for (let i = 0; i < 14; i++) {
+    c.rotate(tau / 14);
+    const d = (.79 + .23 * Math.cos(i * 7)) * r;
+    paint(c, burst(0, -d, .034 + i % 3 * .021, i % 2 ? 4 : 5, .4, phase * 3), i % 3 ? gold : cream, ink, .013);
+  }
+  c.restore();
 }
 
 function shower(view, item, target, elapsed, power) {
@@ -463,6 +519,7 @@ export function createStage(field) {
     if (!c || !field.offsetWidth) return;
     const w = field.clientWidth, width = document.documentElement.clientWidth;
     const h = field.querySelector('.project-grid').offsetHeight;
+    if (!width || !h) return;
     const margin = Math.round(h * .27);
     const height = h + margin * 2;
     const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2400000 / (width * height)));
@@ -489,7 +546,8 @@ export function createStage(field) {
     aim(item, target, state) {
       run((view, t) => chargeCircle(view, target, state.point, item, t, state.power, state.partner));
     },
-    reveal(item, focus, target, impact, power, right) {
+    reveal(item, focus, target, impact, power, right, width) {
+      const charged = !right && power >= .98;
       run((view, t) => {
         const hit = t - impact;
         if (hit < 310) {
@@ -497,6 +555,12 @@ export function createStage(field) {
           const amount = easeOut(unit(t / 116));
           if (right) splitPanel(view, item, focus, right, t, amount, reveal);
           else panel(view, item.card.dataset.scene, t, amount, focus, reveal);
+          if (hit < 0) {
+            const phase = t / impact;
+            impactLines(view, focus, width, phase, item.color);
+            if (right) impactLines(view, right.focus, width, phase, right.item.color);
+            spreadWings(view, focus, width, phase, charged, right);
+          }
           if (hit < 75) {
             c.globalAlpha = 1 - ramp(hit, -30, 75);
             lettering(view, item, t, t / impact, right ? focus : undefined);

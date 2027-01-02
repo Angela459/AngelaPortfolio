@@ -29,28 +29,30 @@
   <link rel="preload" href="app/fonts/snowelle/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="app/css/main.css?v=stamp1">
   <link rel="stylesheet" href="app/css/project-styles.css?v=tome1">
-  <link rel="stylesheet" href="app/css/ticket.css?v=stamp1">
+  <link rel="stylesheet" href="app/css/ticket.css?v=arc1">
   <link rel="stylesheet" href="app/css/play.css?v=stamp1">
-  <link rel="stylesheet" href="app/css/journey.css?v=stamp1">
-  <link rel="stylesheet" href="app/css/cast.css?v=stamp1">
-  <link rel="stylesheet" href="app/css/trail.css?v=stamp2">
+  <link rel="stylesheet" href="app/css/journey.css?v=arc1">
+  <link rel="stylesheet" href="app/css/cast.css?v=arc1">
+  <link rel="stylesheet" href="app/css/trail.css?v=arc1">
   <link rel="preload" as="image" href="app/img/treasures/glider.svg">
   <link rel="preload" as="image" href="app/img/treasures/parcel.svg">
-  <link rel="modulepreload" href="app/js/spells.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/hand.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/scenes.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/cast.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/flight.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/journey.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/spells.js?v=arc1">
+  <link rel="modulepreload" href="app/js/hand.js?v=arc1">
+  <link rel="modulepreload" href="app/js/scenes.js?v=arc1">
+  <link rel="modulepreload" href="app/js/cast.js?v=arc1">
+  <link rel="modulepreload" href="app/js/flight.js?v=arc1">
+  <link rel="modulepreload" href="app/js/journey.js?v=arc1">
   <link rel="modulepreload" href="app/js/kinetics.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/atlas.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/play.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/collection.js?v=stamp1">
-  <link rel="modulepreload" href="app/js/ticket.js?v=stamp1">
+  <link rel="modulepreload" href="app/js/atlas.js?v=arc1">
+  <link rel="modulepreload" href="app/js/play.js?v=arc1">
+  <link rel="modulepreload" href="app/js/puzzles.js?v=arc1">
+  <link rel="modulepreload" href="app/js/hunt.js?v=arc1">
+  <link rel="modulepreload" href="app/js/collection.js?v=arc1">
+  <link rel="modulepreload" href="app/js/ticket.js?v=arc1">
   <link rel="modulepreload" href="app/js/i18n.js?v=pop1">
   <link rel="modulepreload" href="app/js/gallery-init.js?v=motion2">
   <link rel="modulepreload" href="app/js/motion.js?v=motion2">
-  <script type="module" src="app/js/custom.js?v=stamp1"></script>
+  <script type="module" src="app/js/custom.js?v=arc1"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -185,10 +187,6 @@
       <path d="M471 86 486 137" stroke="#ffca9c" stroke-width="3"/>
       <path d="M287 137Q321 158 353 137L348 161Q319 187 292 161Z" fill="#ffbd49" stroke-width="5"/>
       <use href="#sd-gem" transform="translate(297 133) scale(.72)"/>
-    </g>
-    <g id="sd-wing" stroke="#392a50" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
-      <path d="M116 78C80 68 21 65 6 11Q4-1 18 6Q49 24 69 24Q116 28 116 78Z" fill="#fffdf2"/>
-      <path d="M34 32Q47 44 63 47Q80 52 91 59M54 52Q66 57 72 59" fill="none" stroke="#ceabda" stroke-width="4"/>
     </g>
     <g id="sd-cloud" fill="#fffef5">
       <path d="M3 77Q2 53 42 56Q49 20 91 29C118-17 200 0 207 49Q239 29 257 60Q292 57 307 80Q308 88 289 88H22Q5 87 3 77Z"/>
@@ -374,25 +372,6 @@
         <p class="empty-shelf" data-zh="下一站正在准备中。" hidden>Our next stop is in the works.</p>
         <div class="journey-field" role="region" aria-label="Project album" data-zh-aria-label="作品旅行册">
           <div class="flight-map">
-            <svg class="route" aria-hidden="true" fill="none" stroke-linecap="round">
-              <path class="route-bed"/><path class="route-ink"/>
-            </svg>
-            <svg class="waypoint" aria-hidden="true" viewBox="0 0 64 64"><use href="#sd-gem"/></svg>
-            <button type="button" class="traveler" aria-describedby="travel-help" aria-label="Fly to the next stop">
-              <span class="courier" aria-hidden="true">
-                <svg viewBox="0 0 256 142" class="magic-seat">
-                  <g class="wing-l"><use href="#sd-wing" transform="translate(8 0) scale(.73)"/></g>
-                  <g class="wing-r"><use href="#sd-wing" transform="translate(248 0) scale(-.73 .73)"/></g>
-                  <use href="#sd-tome" transform="translate(23 35) scale(.33)"/>
-                </svg>
-                <img class="reader" src="app/img/mage/reader.webp?v=violet1" width="768" height="768" draggable="false" alt="">
-                <img class="doze" src="app/img/mage/drowse.webp?v=violet1" fetchpriority="low" width="480" height="480" alt="" draggable="false">
-                <span class="dream"><i>z</i><i>z</i><i>z</i></span>
-                <span class="rune"></span>
-              </span>
-              <span class="tug" aria-hidden="true" data-zh="左右滑">Swipe</span>
-            </button>
-            <span class="sr-only" id="travel-help" data-zh="左右滑动切换作品。点夏雪儿看下一个，或横向拖动她选作品。按左右键切换，Home 和 End 到首尾。">Swipe to change projects. Tap Snowelle for the next one or drag her sideways to choose. Use the left and right keys to browse, Home and End to jump.</span>
             <div class="route-trail" aria-hidden="true"></div>
             <div class="page-flight" aria-hidden="true" hidden>
               <svg class="flight-tails" width="1" height="1" fill="none" stroke-linecap="round">
@@ -409,6 +388,7 @@
           </div>
           <button type="button" class="find knot" data-find="thread"></button>
           <div class="project-grid">
+            <button type="button" class="split-pair" data-zh="拆牌" data-zh-aria-label="拆开双卡" aria-label="Separate the cards">Split</button>
             <svg class="double-binding" aria-hidden="true" viewBox="0 0 1000 380" preserveAspectRatio="none" fill="none" stroke="#262141" stroke-width="4" stroke-linejoin="round">
               <path fill="#312454" d="M4 33Q243 0 500 35Q737 0 996 33V372Q750 340 500 378Q245 340 4 372Z"/>
               <path fill="#ffb849" d="M5 26Q240 3 500 32Q740 3 995 26V364Q749 332 500 371Q247 332 5 364Z"/>
@@ -900,7 +880,7 @@
             </article>
           </div>
           <div class="hand" role="group" aria-label="Choose a project" data-zh-aria-label="选择作品" aria-describedby="hand-help" hidden>
-            <span class="sr-only" id="hand-help" data-zh="点按出牌，也可以按住蓄力或向上甩牌。拖回原位取消。拖到另一张牌上可以展开双页。按 Shift 加回车与当前作品配对。再次点选中的卡片可以翻照片。左右键切换作品，Home 和 End 跳到首尾。">Tap to play a card, hold to charge or flick it up. Pull back to cancel. Stack two cards or press Shift and Enter to pair one with the current work. Tap the selected card to flip photos. Browse with the left and right keys, Home or End.</span>
+            <span class="sr-only" id="hand-help" data-zh="点按出牌，也可以按住蓄力或向上甩牌。拖回原位取消。拖到另一张牌上可以展开双页。按 Shift 加空格满蓄力出牌，Shift 加回车与当前作品配对。再次点选中的卡片可以翻照片。左右键切换作品，Home 和 End 跳到首尾。">Tap to play a card, hold to charge or flick it up. Pull back to cancel. Press Shift and Space for a full charge. Stack two cards or press Shift and Enter to pair one with the current work. Tap the selected card to flip photos. Browse with the left and right keys, Home or End.</span>
             <div class="hand-row"></div>
           </div>
           <p class="hand-tip" aria-hidden="true">
@@ -911,6 +891,7 @@
             </svg>
             <span data-zh="按住蓄力，叠两张牌看双页">Hold to cast · Stack two cards to pair</span>
           </p>
+          <span class="cast-hint" aria-hidden="true"></span>
           <div class="cast-stage" aria-hidden="true"></div>
           <div class="dealing" aria-hidden="true"></div>
           <div class="sr-only hand-status" role="status" aria-atomic="true"></div>

@@ -1,5 +1,5 @@
-import { initJourney } from './journey.js?v=stamp1';
-import { initPlay } from './play.js?v=stamp1';
+import { initJourney } from './journey.js?v=arc1';
+import { initPlay } from './play.js?v=arc1';
 import { initLanguage, lang, t, translate, updateMeta } from './i18n.js?v=pop1';
 import { bringStarHome, effect, initMotion, scrollBehavior } from './motion.js?v=motion2';
 import { mountGallery } from './gallery-init.js?v=motion2';
@@ -262,7 +262,7 @@ async function copy(text, success) {
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 initLanguage();
-const journey = initJourney(cards, openProject, card => play.discover(card));
+const journey = initJourney(cards, openProject, card => play.discover(card), action => play.onMove(action));
 const play = initPlay(cards);
 restore(true);
 initMotion();

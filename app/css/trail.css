@@ -155,6 +155,22 @@
 .breeze { position: absolute; --size: clamp(52px,6.5cqw,99px); --tilt: -10deg; top: 49%; left: 39%; }
 .works > .wrap { position: relative; }
 .tower { position: absolute; --tilt: 11deg; right: 0; top: 0; }
+.tower .hunt-note {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  right: 108%;
+  left: auto;
+  translate: 0 -50%;
+  max-width: 35vw;
+  padding: .54em .94em;
+  font-size: clamp(12px,1.24vw,18px);
+  animation: tower-msg .38s var(--spring);
+}
+@keyframes tower-msg { from { scale: .28; } }
+@media (min-width: 930px) and (min-aspect-ratio: 5/4) {
+  .tower .hunt-note { left: 108%; right: auto; max-width: 21vw; }
+}
 .knot {
   position: absolute;
   display: none;

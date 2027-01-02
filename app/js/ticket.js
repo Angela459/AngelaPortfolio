@@ -1,5 +1,5 @@
 import { lang, t } from './i18n.js?v=pop1';
-import { label } from './collection.js?v=stamp1';
+import { label } from './collection.js?v=arc1';
 import { effect, motionEnabled } from './motion.js?v=motion2';
 
 function unfold(node, origin) {
@@ -50,7 +50,7 @@ export function ticketRoom({ onAtlas, reset, onClose } = {}) {
   const back = get('.atlas-prize');
   const resume = get('.keep-looking');
   const title = get('#prize-title');
-  let item;
+  let item, nextStep;
 
   function show(section, origin) {
     reset?.();
@@ -72,6 +72,9 @@ export function ticketRoom({ onAtlas, reset, onClose } = {}) {
 
   function ticket(shelf, selected, fresh = false, origin) {
     const { items, group, seen } = shelf;
+    nextStep = undefined;
+    prize.querySelectorAll('.challenge, .quest-status, .replay-puzzle, .extra-clue').forEach(node => node.remove());
+    delete prize.dataset.puzzle;
     const lit = seen.has(selected);
     const portrait = group === 'portraits';
     const game = group === 'games';
@@ -106,6 +109,7 @@ export function ticketRoom({ onAtlas, reset, onClose } = {}) {
       { transform: 'rotate(6deg) scale(1.12)', offset: .8 },
       { transform: 'none' }
     ], { delay: 230, duration: 380, easing: 'ease-in', fill: 'backwards' });
+    return prize;
   }
 
   function close() {
@@ -119,7 +123,10 @@ export function ticketRoom({ onAtlas, reset, onClose } = {}) {
     if (onAtlas) onAtlas(item);
     else location.href = './?lang=' + lang() + '#atlas';
   });
-  resume.addEventListener('click', close);
+  resume.addEventListener('click', () => {
+    close();
+    nextStep?.();
+  });
   dialog.querySelector('.leave-play').addEventListener('click', close);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
@@ -127,5 +134,11 @@ export function ticketRoom({ onAtlas, reset, onClose } = {}) {
     else close();
   });
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
-  return { ticket, show, close };
+  return {
+    ticket, show, close,
+    guide(text, action) {
+      resume.textContent = text;
+      nextStep = action;
+    }
+  };
 }

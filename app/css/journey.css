@@ -168,7 +168,7 @@ body[data-spell] .hero {
   display: grid;
   grid-area: 1 / 1;
   position: relative;
-  grid-template-columns: 49.5% 13% 37.5%;
+  grid-template-columns: 50% 8% 42%;
   align-items: center;
   visibility: hidden;
   pointer-events: none;
@@ -465,9 +465,9 @@ body[data-spell] .hero {
   .turn-page:hover { scale: 1.08; rotate: -5deg; }
 }
 
-/* A single trail links the reader and the selected cover. */
+/* A turned photo sends a paper plane to the tower. */
 [data-layout="journey"] .flight-map { display: block; }
-.flight-map, .route, .route-trail { position: absolute; inset: 0; pointer-events: none; }
+.flight-map, .route-trail { position: absolute; inset: 0; pointer-events: none; }
 .page-flight {
   position: absolute;
   z-index: 1;
@@ -477,36 +477,6 @@ body[data-spell] .hero {
 .flight-tails, .glider { position: absolute; top: 0; left: 0; max-width: none; overflow: visible; }
 .flight-tails { stroke-dasharray: .28 1; }
 .glider { width: clamp(30px,3.7vw,62px); filter: drop-shadow(0 3px 0 #27215d40); offset-anchor: center; }
-.route { width: 100%; height: 100%; overflow: visible; }
-.route-bed { stroke: #fffefa; stroke-width: 8; }
-.route-ink { stroke: #a988d2; stroke-width: 3.1; stroke-dasharray: 3 8; animation: ink-flow 6s linear infinite; }
-@keyframes ink-flow { to { stroke-dashoffset: 66; } }
-.waypoint { position: absolute; width: clamp(18px,2.45vw,40px); translate: -50% -50%; }
-.single .route, .single .waypoint { display: none; }
-.traveler { position: absolute; width: 13.7%; left: 55%; top: 30%; z-index: 4; transform: translate(-50%,-50%); }
-.courier {
-  display: block;
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-  animation: soar 4.1s ease-in-out infinite;
-  filter: drop-shadow(0 4px 0 #714d9430);
-}
-@keyframes soar { 50% { transform: translateY(-2.5%) rotate(-1deg); } }
-.courier img { width: 79%; position: absolute; left: 10.5%; bottom: 18.5%; }
-.courier .rune {
-  width: 16%;
-  position: absolute;
-  top: 14%;
-  right: 8%;
-  filter: drop-shadow(0 0 4px #fff6bd);
-  animation: glint 2s ease-in-out infinite;
-}
-.magic-seat { position: absolute; overflow: visible; width: 100%; left: 0; bottom: 3%; }
-.wing-l, .wing-r { transform-origin: 50% 60%; animation: flap .96s ease-in-out infinite alternate; }
-.wing-r { animation-name: flap-back; }
-@keyframes flap { from { transform: rotate(-6deg); } to { transform: rotate(14deg); } }
-@keyframes flap-back { from { transform: rotate(6deg); } to { transform: rotate(-14deg); } }
 /* The mail stop and a small receipt when the reader takes a souvenir. */
 .atlas-stop { position: relative; margin-top: clamp(122px,11.7vw,194px); }
 .postkeeper {
@@ -538,64 +508,6 @@ body[data-spell] .hero {
   .cast-gem { right: -1%; width: 16%; }
   .spell-tag { right: -2%; }
 }
-.traveler {
-  display: block;
-  pointer-events: auto;
-  touch-action: none;
-  user-select: none;
-  cursor: grab;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  border-radius: 50%;
-}
-.traveler > * { pointer-events: none; }
-.traveler:active { cursor: grabbing; }
-.courier .doze, .dream { display: none; }
-.napping :is(.doze,.dream) { display: block; }
-.napping :is(.reader,.rune) { visibility: hidden; }
-.dream {
-  position: absolute;
-  top: 15%;
-  right: 21%;
-  color: #674bb7;
-  font: 400 clamp(12px,1.5vw,24px)/1 var(--display);
-  text-shadow: 0 2px white;
-}
-.dream i { position: absolute; animation: drift-off 3s linear infinite backwards; }
-.dream i:nth-child(2) { animation-delay: 1s; }
-.dream i:nth-child(3) { animation-delay: 2s; }
-@keyframes drift-off {
-  0% { transform: translate(0,0) scale(.5); opacity: 0; }
-  34%,66% { opacity: 1; }
-  100% { transform: translate(1.2em,-1.95em) scale(1.18) rotate(16deg); opacity: 0; }
-}
-.napping .courier { animation-duration: 5s; }
-.napping .wing-l, .napping .wing-r { animation-play-state: paused; }
-.swoop .wing-l, .swoop .wing-r { animation-duration: .22s; }
-.tug {
-  display: inline-flex;
-  align-items: center;
-  gap: .17em;
-  position: absolute;
-  left: 50%;
-  bottom: 3%;
-  translate: -50% 20%;
-  padding: .28em .6em;
-  color: white;
-  background: #7051c2;
-  border: 2px solid var(--cream);
-  border-radius: 3em;
-  white-space: nowrap;
-  font-size: clamp(12px,1.09vw,17px);
-  font-weight: 600;
-  box-shadow: .1em .16em #432f75;
-  transition: scale .32s var(--spring), rotate .32s var(--spring);
-}
-.traveler:is(:focus-visible,:hover) .tug { scale: 1.14; rotate: -5deg; }
-.guiding .tug { width: max-content; max-width: min(53vw,210px); text-wrap: balance; white-space: normal; overflow-wrap: anywhere; }
-.guiding .traveler .tug { scale: 1; rotate: -2deg; }
-.guiding .route, .guiding .waypoint { opacity: .25; }
-
 /* The grip stays still when the painted card rises out of the fan. */
 .journey-field { --slot: 100px; }
 .hand {
@@ -746,14 +658,15 @@ body[data-spell] .hero {
 @media (hover:hover) and (pointer:fine) {
   .hand-card:hover { z-index: 5; }
   .hand-card:hover .hand-paper {
-    translate: 0 calc(-17% - var(--bow));
+    transform: perspective(580px) translateY(var(--bow)) rotate(var(--tilt)) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+    translate: 0 calc(-24% - var(--bow));
     rotate: calc(-1 * var(--tilt));
-    scale: 1.21;
+    scale: 1.29;
     box-shadow: 0 0 0 2.5px white,0 2px 0 5px #ffbf2b,0 8px 0 5.5px #39214d,0 13px 28px #38214755;
   }
   .hand-card:hover .hand-art::after { animation: foil .68s ease-out; opacity: .66; }
-  .hand-card:hover + .hand-card .hand-paper { translate: 19% 2%; rotate: 9deg; }
-  .hand-card:has(+ .hand-card:hover) .hand-paper { translate: -19% 2%; rotate: -9deg; }
+  .hand-card:hover + .hand-card .hand-paper { translate: 24% 2%; rotate: 12deg; }
+  .hand-card:has(+ .hand-card:hover) .hand-paper { translate: -24% 2%; rotate: -12deg; }
   .hand-card:hover + .hand-card + .hand-card .hand-paper { translate: 8% 1%; rotate: 4deg; }
   .hand-card:has(+ .hand-card + .hand-card:hover) .hand-paper { translate: -8% 1%; rotate: -4deg; }
 }
@@ -810,9 +723,6 @@ body[data-spell] .hero {
   .turn-page { min-height: 38px; gap: .35em; font-size: 13px; }
   .peel { width: 29%; }
   .peel-label { padding: .25em .54em; bottom: -14%; }
-  .tug { font-size: clamp(11px,2.8vw,13px); padding: .25em .48em; border-width: 1.5px; }
-  .route-bed { stroke-width: 6; }
-  .route-ink { stroke-width: 2.45; }
   .atlas-stop { margin-top: 126px; }
   .postkeeper { right: 5%; width: 120px; }
 }
@@ -828,7 +738,7 @@ body[data-spell] .hero {
     grid-template-rows: auto 1fr;
     gap: clamp(23px,6vw,33px);
   }
-  [data-layout="journey"] .pop-book { width: 77%; justify-self: start; margin-left: 4%; }
+  [data-layout="journey"] .pop-book { width: 84%; justify-self: center; }
   [data-layout="journey"] .project-card {
     display: grid;
     grid-area: 2 / 1;
@@ -861,9 +771,6 @@ body[data-spell] .hero {
     margin: 0;
   }
   .turn-page { left: 49%; bottom: -4%; }
-  .traveler { width: 21.5%; left: 91.5%; }
-  .courier img { width: 88%; left: 6%; }
-  .courier .rune { width: 18%; top: 2%; right: 1%; }
   .hand-row { padding-block: calc(var(--slot) * 1.07) calc(var(--slot) * .68); }
 }
 @media (max-width: 374px) {

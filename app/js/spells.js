@@ -82,7 +82,7 @@ function atmosphere({ name }, x, y) {
   }
 }
 
-export function initSpells() {
+export function initSpells(onCast) {
   const items = [...document.querySelectorAll('#word [data-letter]')].map((letter, index) => {
     const [name, cell, color, en, zh] = spells[index % spells.length];
     const badge = document.createElement('span');
@@ -119,6 +119,7 @@ export function initSpells() {
   function cast(item, x, y) {
     dress(item);
     preference(key, item.name);
+    onCast(item.name);
     announcement.textContent = item.title + '!';
     atmosphere(item, x, y);
     clearTimeout(timeout);

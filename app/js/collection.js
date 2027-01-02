@@ -100,14 +100,14 @@ export const games = [
     id: 'portal', color: '#8ed9ff',
     title: ['Portal 2', '传送门 2'],
     clue: ['One way in, one way out', '一进一出'],
-    hint: ['On page one of the full game list, look for two colours under a puzzle game.', '打开完整游戏清单，第一页的「解谜与逻辑」里，有个名字下面藏着两种颜色。'],
+    hint: ['Look for a two-colour underline in Puzzles in the full game list. The two ends need connecting.', '打开完整清单。在「解谜与逻辑」里，有个名字下面藏着两种颜色，等你把两头连起来。'],
     note: ['Out through orange, back through blue. The box lands before you do.', '从橙色那头出去，再从蓝色这头回来。箱子比你早一步落地。']
   },
   {
     id: 'rhythm', color: '#ffcf54',
     title: ['Rhythm Tengoku', '节奏天国'],
     clue: ['A tiny beat', '藏起来的节拍'],
-    hint: ['On page two of the full game list, one GBA / NDS title is keeping time.', '完整清单的第二页，GBA / NDS 模拟器游戏里，有个名字在打拍子。'],
+    hint: ['Near the end of the full game list, one GBA / NDS title is keeping time. Watch for the dotted line.', '翻到完整清单末尾，在 GBA / NDS 模拟器游戏里找找，哪个名字下面的虚线在打拍子？'],
     note: ['A pause, a tap, then another. Even the spaces between the notes count.', '空一拍，敲一下。原来没有声音的地方，也藏着节奏。']
   }
 ].map(item => ({ ...item, group: 'games', stamp: 'app/img/treasures/' + item.id + '.svg' }));
@@ -142,43 +142,4 @@ export function collection(group, items) {
   }
 
   return { group, items, seen, restore, collect };
-}
-
-// The clues on the list are real game titles. Only the home page uses pictorial buttons.
-export function hideGames(shelf, found, refresh) {
-  const buttons = [...document.querySelectorAll('button[data-find]')];
-  const entries = buttons.map(button => {
-    const game = games.find(item => item.id === button.dataset.find);
-    if (!button.closest('#list')) {
-      const picture = new Image();
-      picture.src = game.stamp;
-      picture.alt = '';
-      picture.draggable = false;
-      button.append(picture);
-    }
-    button.addEventListener('click', () => {
-      const fresh = shelf.collect(game);
-      update();
-      found(game, fresh, button);
-    });
-    return { button, game };
-  });
-
-  function update() {
-    for (const { button, game } of entries) {
-      const seen = shelf.seen.has(game);
-      button.classList.toggle('found', seen);
-      const name = seen || button.closest('#list') ? label(game) : t(...game.clue);
-      button.setAttribute('aria-label', name + (seen ? t(' · View stamp', ' · 查看邮票') : t(' · Collect stamp', ' · 收集邮票')));
-    }
-    refresh?.();
-  }
-  function sync() {
-    shelf.restore();
-    update();
-  }
-  window.addEventListener('storage', sync);
-  window.addEventListener('pageshow', sync);
-  document.addEventListener('languagechange', update);
-  update();
 }
